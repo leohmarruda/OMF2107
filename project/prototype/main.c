@@ -480,7 +480,7 @@ static int poll_shared_source_state(char *error, size_t error_size) {
        snapshot.block_mask < 0 || snapshot.block_mask > 3 ||
        snapshot.round_winner < -1 || snapshot.round_winner > 1 ||
        snapshot.projectile_count < 0 ||
-       snapshot.projectile_count > OMF3K_LIVE_PROJECTILE_MAX) return 0;
+       snapshot.projectile_count > ML2100_LIVE_PROJECTILE_MAX) return 0;
     uint32_t tick=(uint32_t)snapshot.tick;
     if(source_replay.count && tick<=source_replay.frames[source_replay.count-1].tick) {
         // After a requested rematch, a fresh arena may restart the source tick count.
@@ -640,7 +640,7 @@ static void vertex(float x, float y, float z, float r, float g, float b) {
 #define CAMERA_NEAR 0.4f
 #define CAMERA_FAR 60.0f
 static bool camera_dynamic=true;
-// The viewer's own adjustments on top of the automatic framing, set with the mouse (OMF3K_CAMERA_USER=yaw,pitch,zoom
+// The viewer's own adjustments on top of the automatic framing, set with the mouse (ML2100_CAMERA_USER=yaw,pitch,zoom
 // in degrees, degrees and a factor sets them for captures). Drag turns, the wheel zooms, a middle click resets.
 static float camera_user_yaw, camera_user_pitch, camera_user_zoom=1.0f;
 static bool camera_snap;                   // captures jump straight to the camera's target, with no easing
@@ -840,12 +840,12 @@ static void robot_placeholder(Fighter *f, float r, float g, float b, float t) {
 typedef struct { float y,z; } RigPoint;
 typedef struct { RigPoint shoulder,elbow,wrist,hip,knee,ankle; } RigSide;
 
-// OMF3K_MESHY=1 swaps the blockouts for the decimated Meshy meshes: the Robot Mascot
+// ML2100_MESHY=1 swaps the blockouts for the decimated Meshy meshes: the Robot Mascot
 // for Jaguar and the Rocket Jester for Shadow.
 static bool use_meshy_model(void) {
     static int enabled=-1;
     if(enabled<0) {
-        const char *v=getenv("OMF3K_MESHY");
+        const char *v=getenv("ML2100_MESHY");
         enabled=v && v[0] && v[0]!='0';
     }
     return enabled;
@@ -1392,7 +1392,7 @@ static void label(float x,float y,float size,const char *s,float r,float g,float
 static void selection_hud(void) {
     quad(-1,-1,2,2,.015f,.025f,.065f);
     quad(-.78f,.62f,1.56f,.20f,.04f,.10f,.18f);
-    label(-.70f,.71f,.018f,"OMF2107 / CHOOSE YOUR FIGHTER",.65f,.92f,1);
+    label(-.70f,.71f,.018f,"ML2100 / CHOOSE YOUR FIGHTER",.65f,.92f,1);
     label(-.72f,.43f,.012f,"UP DOWN ROBOT",.55f,.70f,.84f);
     label(-.72f,.34f,.012f,"LEFT RIGHT PILOT",.55f,.70f,.84f);
     label(-.72f,.18f,.011f,"ROBOT",.48f,.60f,.72f);
@@ -2148,7 +2148,7 @@ static void story_setup_hud(void) {
     static const char *har_names[3]={"JAGUAR","SHADOW","KATANA"};
     char lines[8][80],upper[STORY_NAME];
     quad(-1,-1,2,2,.015f,.025f,.065f);
-    label(-.94f,.985f,.008f,"OMF2107 / STORY",.65f,.92f,1);
+    label(-.94f,.985f,.008f,"ML2100 / STORY",.65f,.92f,1);
     label(-.94f,.90f,.014f,story_data.has_route ? "PILOT AND HAR" : "CHOOSE YOUR HAR",.80f,.88f,.96f);
     // The player's pilot, large, with the card text beside it and the OpenOMF stats under it when the pilot has them.
     const char *pilot=story_data.player_pilot;
@@ -2483,7 +2483,7 @@ static void story_hud_body(void) {
     story_draw_speakers(speaker_name,story_run.event!=STORY_EVENT_SAY);
     if(story_run.event==STORY_EVENT_FIGHT && story_art_tex.id) story_draw_hangar_life();
     quad(-1,.86f,2,.14f,.03f,.07f,.14f);   // header band
-    label(-.94f,.985f,.008f,"OMF2107 / STORY",.65f,.92f,1);
+    label(-.94f,.985f,.008f,"ML2100 / STORY",.65f,.92f,1);
     char scene_label[64];
     snprintf(scene_label,sizeof(scene_label),"SCENE %.10s",story_data.scenes[story_run.scene].id);
     label(.10f,.985f,.008f,scene_label,.48f,.60f,.72f);
@@ -3393,7 +3393,7 @@ static void hud(void) {
         const char *pose[]={"IDLE","PUNCH","KICK","GUARD","CROUCH",
                             "WALK","JUMP","HIT","SPECIAL"};
         quad(-1,.80f,2,.20f,.02f,.04f,.10f);
-        label(-.92f,.94f,.014f,"OMF2107 / MODEL BLOCKOUTS",.72f,.90f,1);
+        label(-.92f,.94f,.014f,"ML2100 / MODEL BLOCKOUTS",.72f,.90f,1);
         label(-.92f,.85f,.012f,view,.60f,.95f,.67f);
         label(-.12f,.85f,.012f,pose[model_preview_pose],.60f,.95f,.67f);
         label(-.67f,-.64f,.015f,"JAGUAR",.80f,.87f,.94f);
@@ -3404,8 +3404,8 @@ static void hud(void) {
         return;
     }
     quad(-1,.83f,2,.17f,.02f,.04f,.10f);
-    label(-.94f,.95f,.0145f,source_follow_mode ? "OMF2107 / LIVE SOURCE" :
-          (source_replay_mode ? "OMF2107 / SOURCE REPLAY" : "OMF2107 / SIDE ON SPIKE"),
+    label(-.94f,.95f,.0145f,source_follow_mode ? "ML2100 / LIVE SOURCE" :
+          (source_replay_mode ? "ML2100 / SOURCE REPLAY" : "ML2100 / SIDE ON SPIKE"),
           .62f,.89f,.96f);
     if(phase==1) {
         quad(-.94f,.78f,.78f,.035f,.14f,.18f,.25f);
@@ -3497,7 +3497,7 @@ static void hud(void) {
     } else {
         quad(-.78f,-.39f,1.56f,.65f,.025f,.045f,.10f);
         if(phase==0) {
-            label(-.68f,.15f,.021f,"OMF2107",.74f,.94f,1);
+            label(-.68f,.15f,.014f,"MECHA LINK 2100",.74f,.94f,1);
             label(-.68f,.00f,.015f,source_follow_mode ? "LIVE SOURCE VIEW" :
                   "SIDE ON FIGHTING SPIKE",.85f,.9f,.96f);
             label(-.68f,-.11f,.015f,source_follow_mode ? "STARTING OPENOMF MATCH" :
@@ -3529,7 +3529,7 @@ static GLuint make_shader(GLenum type,const char *source) {
     if(!ok) { char log[1024]; glGetShaderInfoLog(s,sizeof(log),NULL,log); fprintf(stderr,"Shader: %s\n",log); exit(1); }
     return s;
 }
-// Captures go to project/build, next to the files the OMF2107 tools generate, not into OpenOMF's build tree.
+// Captures go to project/build, next to the files the ML2100 tools generate, not into OpenOMF's build tree.
 static void ensure_capture_dir(void) {
 #ifdef _WIN32
     _mkdir("project");
@@ -3687,7 +3687,7 @@ int main(int argc,char **argv) {
     // --arcade [story options] is the story viewer on the arcade ladder script
     char *arcade_argv[64];
     if(argc>1 && strcmp(argv[1],"--arcade")==0) {
-        if(argc>60) { fputs("Usage: omf3d_prototype --arcade [story options]\n",stderr); return 1; }
+        if(argc>60) { fputs("Usage: ml2100_prototype --arcade [story options]\n",stderr); return 1; }
         arcade_argv[0]=argv[0];
         arcade_argv[1]="--story";
         arcade_argv[2]="project/data/story/arcade_ari.story";
@@ -3700,14 +3700,14 @@ int main(int argc,char **argv) {
     selection_mode=argc>1 && strcmp(argv[1],"--select")==0;
     selection_path=selection_mode && argc==3 ? argv[2] : NULL;
     if(selection_mode && !selection_path) {
-        fputs("Usage: omf3d_prototype --select selection.txt\n",stderr);
+        fputs("Usage: ml2100_prototype --select selection.txt\n",stderr);
         return 1;
     }
     model_preview_mode=argc>1 && (strcmp(argv[1],"--model-preview")==0 ||
                                   strcmp(argv[1],"--model-preview-capture")==0);
     bool model_preview_capture=argc>1 && strcmp(argv[1],"--model-preview-capture")==0;
     if(model_preview_mode && argc!=2) {
-        fputs("Usage: omf3d_prototype --model-preview | --model-preview-capture\n",stderr);
+        fputs("Usage: ml2100_prototype --model-preview | --model-preview-capture\n",stderr);
         return 1;
     }
     story_mode=argc>1 && strcmp(argv[1],"--story")==0;
@@ -3730,9 +3730,9 @@ int main(int argc,char **argv) {
             i+=2;
         }
         if(!good) {
-            fputs("Usage: omf3d_prototype --story script.story [--new] [--debug-fights] [--mute] [--save-file path] [--scene id] [--har Jaguar|Shadow|Katana]\n"
+            fputs("Usage: ml2100_prototype --story script.story [--new] [--debug-fights] [--mute] [--save-file path] [--scene id] [--har Jaguar|Shadow|Katana]\n"
                   "                       [--script a,c1,w,...] [--shot out.bmp]\n"
-                  "       omf3d_prototype --arcade [same options]   (the arcade ladder, arcade_ari.story)\n",stderr);
+                  "       ml2100_prototype --arcade [same options]   (the arcade ladder, arcade_ari.story)\n",stderr);
             return 1;
         }
         story_path=argv[2];
@@ -3748,14 +3748,14 @@ int main(int argc,char **argv) {
     bool source_check = argc>1 && strcmp(argv[1],"--source-replay-check")==0;
     source_follow_mode = argc>1 && strcmp(argv[1],"--source-live")==0;
     if(source_follow_mode) {
-        source_live_pilot_name = getenv("OMF3K_LIVE_PILOT_NAME");
-        source_live_rival_name = getenv("OMF3K_LIVE_RIVAL_NAME");
+        source_live_pilot_name = getenv("ML2100_LIVE_PILOT_NAME");
+        source_live_rival_name = getenv("ML2100_LIVE_RIVAL_NAME");
     }
     source_replay_mode = source_follow_mode || (argc>1 && strcmp(argv[1],"--source-replay")==0);
     if(!selection_mode && !story_mode && !model_preview_mode && !smoke && !capture && !sandbox && !source_check && !source_replay_mode) {
         // Real fights come from OpenOMF (the original-game engine). The built-in combat
         // loop is a provisional placeholder kept only for rendering and self-tests.
-        fputs("OMF2107 fights run on the OpenOMF engine. Start one with:\n"
+        fputs("ML2100 fights run on the OpenOMF engine. Start one with:\n"
               "  powershell -ExecutionPolicy Bypass -File project/scripts/run-blockout-jaguar.ps1\n"
               "Other modes: --source-live trace.csv | --source-replay trace.csv | --source-replay-check trace.csv\n"
               "             --model-preview | --select selection.txt | --story script.story | --self-test | --sandbox (provisional non-OMF combat)\n",stderr);
@@ -3779,16 +3779,16 @@ int main(int argc,char **argv) {
         }
     }
     if(!selection_mode && ((source_check && argc!=3) || bad_source_args)) {
-        fputs("Usage: omf3d_prototype --source-replay-check trace.csv | --source-replay trace.csv [--capture-tick N] | --source-live trace.csv [--input-file input.txt] [--capture-tick N]\n",stderr);
+        fputs("Usage: ml2100_prototype --source-replay-check trace.csv | --source-replay trace.csv [--capture-tick N] | --source-live trace.csv [--input-file input.txt] [--capture-tick N]\n",stderr);
         return 1;
     }
     source_input_enabled=source_input_path!=NULL;
 #ifdef _WIN32
-    const char *source_input_map_name=source_follow_mode ? getenv("OMF3K_INPUT_MAP") : NULL;
+    const char *source_input_map_name=source_follow_mode ? getenv("ML2100_INPUT_MAP") : NULL;
     if(source_input_map_name && *source_input_map_name) source_input_enabled=true;
-    source_state_map_name=source_follow_mode ? getenv("OMF3K_STATE_MAP") : NULL;
+    source_state_map_name=source_follow_mode ? getenv("ML2100_STATE_MAP") : NULL;
 #endif
-    const char *camera_user_env=getenv("OMF3K_CAMERA_USER");   // yaw,pitch (degrees), zoom: for captures and tests
+    const char *camera_user_env=getenv("ML2100_CAMERA_USER");   // yaw,pitch (degrees), zoom: for captures and tests
     if(camera_user_env) {
         float yaw_degrees,pitch_degrees,zoom;
         if(sscanf(camera_user_env,"%f,%f,%f",&yaw_degrees,&pitch_degrees,&zoom)==3) {
@@ -3899,7 +3899,7 @@ int main(int argc,char **argv) {
     SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE,24);
     SDL_GL_SetAttribute(SDL_GL_MULTISAMPLEBUFFERS,1);
     SDL_GL_SetAttribute(SDL_GL_MULTISAMPLESAMPLES,4);
-    SDL_Window *window=SDL_CreateWindow("OMF2107 / PROTOTYPE",SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,
+    SDL_Window *window=SDL_CreateWindow("Mecha Link 2100 / PROTOTYPE",SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,
                                        WIDTH,HEIGHT,SDL_WINDOW_OPENGL|SDL_WINDOW_RESIZABLE|
                                        ((smoke || capture || source_capture || model_preview_capture || story_shot_path) ? SDL_WINDOW_HIDDEN : SDL_WINDOW_SHOWN));
     if(!window) { fprintf(stderr,"Window: %s\n",SDL_GetError()); SDL_Quit(); return 1; }
@@ -3933,7 +3933,7 @@ int main(int argc,char **argv) {
     bool running=true, capture_ok=true; int frames=0, model_preview_capture_index=0;
     Uint64 last=SDL_GetPerformanceCounter(); double accumulator=0;
     Uint64 live_start_ms=SDL_GetTicks64();
-    bool profile_live=source_follow_mode && getenv("OMF3K_PROFILE_LIVE")!=NULL;
+    bool profile_live=source_follow_mode && getenv("ML2100_PROFILE_LIVE")!=NULL;
     if(profile_live) printf("OpenGL renderer: %s (swap interval %d)\n",
                             glGetString(GL_RENDERER),SDL_GL_GetSwapInterval());
     double max_input_ms=0,max_poll_ms=0,max_draw_ms=0,max_swap_ms=0,max_frame_ms=0,max_source_gap_ms=0;
@@ -4225,18 +4225,18 @@ int main(int argc,char **argv) {
         bool capture_now=capture || story_shot_path || (source_capture && (!source_follow_mode ||
                          (source_replay.count && source_replay.frames[source_replay_index].tick>=capture_tick)));
         if(model_preview_capture) {
-            const char *paths[]={"project/build/omf3d_model_side.bmp","project/build/omf3d_model_front.bmp",
-                                 "project/build/omf3d_model_back.bmp","project/build/omf3d_model_punch.bmp",
-                                 "project/build/omf3d_model_kick.bmp","project/build/omf3d_model_guard.bmp",
-                                 "project/build/omf3d_model_crouch.bmp","project/build/omf3d_model_walk.bmp",
-                                 "project/build/omf3d_model_jump.bmp","project/build/omf3d_model_hit.bmp",
-                                 "project/build/omf3d_model_special.bmp"};
+            const char *paths[]={"project/build/ml2100_model_side.bmp","project/build/ml2100_model_front.bmp",
+                                 "project/build/ml2100_model_back.bmp","project/build/ml2100_model_punch.bmp",
+                                 "project/build/ml2100_model_kick.bmp","project/build/ml2100_model_guard.bmp",
+                                 "project/build/ml2100_model_crouch.bmp","project/build/ml2100_model_walk.bmp",
+                                 "project/build/ml2100_model_jump.bmp","project/build/ml2100_model_hit.bmp",
+                                 "project/build/ml2100_model_special.bmp"};
             capture_ok=save_frame_bmp(paths[model_preview_capture_index]);
             if(!capture_ok) fprintf(stderr,"Could not save %s: %s\n",
                                     paths[model_preview_capture_index],SDL_GetError());
         } else if(capture_now) {
             const char *path=story_shot_path ? story_shot_path :
-                             source_capture ? "project/build/omf3d_source_replay_capture.bmp" : "project/build/omf3d_sideon_capture.bmp";
+                             source_capture ? "project/build/ml2100_source_replay_capture.bmp" : "project/build/ml2100_sideon_capture.bmp";
             capture_ok=save_frame_bmp(path);
             if(!capture_ok) fprintf(stderr,"Could not save %s: %s\n",path,SDL_GetError());
         }
@@ -4299,10 +4299,10 @@ int main(int argc,char **argv) {
                             profile_frames,slow_frames,max_frame_ms,max_input_ms,max_poll_ms,max_draw_ms,
                             max_build_ms,max_upload_ms,max_gpu_ms,max_swap_ms,source_gaps,max_source_gap_ms,max_tick_advance);
     if(smoke) puts("3D prototype OpenGL smoke check OK");
-    if(capture && capture_ok) puts("Saved project/build/omf3d_sideon_capture.bmp");
-    if(source_capture && capture_ok) puts("Saved project/build/omf3d_source_replay_capture.bmp");
+    if(capture && capture_ok) puts("Saved project/build/ml2100_sideon_capture.bmp");
+    if(source_capture && capture_ok) puts("Saved project/build/ml2100_source_replay_capture.bmp");
     if(story_shot_path && capture_ok) printf("Saved %s\n",story_shot_path);
     if(model_preview_capture && capture_ok)
-        puts("Saved project/build/omf3d_model_{side,front,back,punch,kick,guard,crouch,walk,jump,hit,special}.bmp");
+        puts("Saved project/build/ml2100_model_{side,front,back,punch,kick,guard,crouch,walk,jump,hit,special}.bmp");
     return capture_ok ? 0 : 1;
 }

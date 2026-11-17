@@ -798,7 +798,7 @@ bool story_save(const StoryRun *run, const char *path, char *err, size_t err_siz
     }
     FILE *f = fopen(tmp, "wb");
     if(!f) { fail(err, err_size, path, 0, "cannot write the save file"); return false; }
-    fprintf(f, "OMF2107-STORY-SAVE %d\n", STORY_SAVE_VERSION);
+    fprintf(f, "ML2100-STORY-SAVE %d\n", STORY_SAVE_VERSION);
     fprintf(f, "script %08x\n", story_fingerprint(run->story));
     fprintf(f, "scene %s\n", run->story->scenes[run->scene].id);
     fprintf(f, "pc %d\n", run->pc);
@@ -862,7 +862,7 @@ bool story_load_save(StoryRun *run, const Story *story, const char *path, char *
         if(len && l[len - 1] == '\r') l[--len] = 0;
         if(!len) continue;
         if(line == 1) {
-            const char *magic = "OMF2107-STORY-SAVE ";
+            const char *magic = "ML2100-STORY-SAVE ";
             if(strncmp(l, magic, strlen(magic)) != 0) { fail(err, err_size, path, line, "not a story save file"); ok = false; break; }
             int version = atoi(l + strlen(magic));
             if(version != STORY_SAVE_VERSION) {

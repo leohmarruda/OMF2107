@@ -1,12 +1,14 @@
-# OMF2107 — side-on 3D fidelity spike
+# Mecha Link 2100 prototype — side-on 3D spike (working name OMF2107)
+
+This prototype is the development scaffold: it renders placeholder mechas over OpenOMF's rules and reads the original game's data, so it is private dev-only and not a release path (see `docs/DEVPLAN.md`, "Independence").
 
 ## Shadow visual references
 
-The approved [Shadow front, back, and side modeling references](../robots/shadow/canonical/README.md) are the visual source of truth for OMF2107's Shadow mesh. They define the featureless dark face opening with only green eyes, triangular shoulder/chest armor, ribbed limbs, and hand, elbow, and knee spikes. The [earlier concepts](../robots/shadow/front/README.md) remain available for comparison.
+The approved [Shadow front, back, and side modeling references](../robots/shadow/canonical/README.md) are a private placeholder for the scaffold's Shadow mesh, not a source for production art. They define the featureless dark face opening with only green eyes, triangular shoulder/chest armor, ribbed limbs, and hand, elbow, and knee spikes. The [earlier concepts](../robots/shadow/front/README.md) remain available for comparison.
 
 ## Jaguar visual references
 
-The approved [Jaguar front, back, and side modeling references](../robots/jaguar/canonical/README.md) are the visual source of truth for OMF2107's Jaguar mesh. They define the selected helmet, eyes, chest emblem, three-digit hands, armor proportions, materials, and two-panel rear head. The pose gallery below remains a reference for the original robot's movement and identity.
+The approved [Jaguar front, back, and side modeling references](../robots/jaguar/canonical/README.md) are a private placeholder for the scaffold's Jaguar mesh, not a source for production art. They define the selected helmet, eyes, chest emblem, three-digit hands, armor proportions, materials, and two-panel rear head. The pose gallery below remains a reference for the original robot's movement and identity.
 
 Run `powershell -ExecutionPolicy Bypass -File project/scripts/export-jaguar-poses.ps1`
 from the repository root to extract 16 original Jaguar poses from the local
@@ -55,7 +57,7 @@ viewpoint, never the fight. **C** switches between this camera and the old fixed
 runs. The mouse adjusts it within limits: **drag** with the left button turns the camera around the fight (up to 34 degrees
 either way on top of the automatic swing, never more than 42 in all, so it stays a side view from the front) and tilts it
 between a little below and well above the fight; the **wheel** zooms (0.55x to 1.6x); a **middle click** resets. For captures,
-`OMF3K_CAMERA_USER=yaw,pitch,zoom` (degrees, degrees, factor) sets the same adjustment. The robots are lit by fixed arena lights (a warm key, a cool fill and a cyan rim light) and get soft
+`ML2100_CAMERA_USER=yaw,pitch,zoom` (degrees, degrees, factor) sets the same adjustment. The robots are lit by fixed arena lights (a warm key, a cool fill and a cyan rim light) and get soft
 contact shadows and a faint reflection in the floor. A hit flashes the struck fighter white-hot and shows a spark burst with a
 shockwave ring, a landing from a jump kicks up a ring of dust, and the crowd in the stands sways and jumps when a hit lands. Fast strikes leave a glowing ribbon behind the fighter's leading limb
 (cyan for the player, red for the rival), and soft halos, added to the picture, give the arena's lights and the hit flash a bloom-like glow. The Stadium has a video wall over the
@@ -74,13 +76,13 @@ and either modeled HAR, or use
 it. Running the executable without a mode now prints these options instead of
 starting the provisional built-in fight.
 
-The table below applies only to `omf3d_prototype.exe --sandbox`, the old
+The table below applies only to `ml2100_prototype.exe --sandbox`, the old
 standalone combat loop. Its values are not OMF rules; it is kept for rendering
 experiments and `--self-test`.
 
-Build with `BUILD_3D_PROTOTYPE=ON` and run the `omf3d_prototype` target from its
+Build with `BUILD_3D_PROTOTYPE=ON` and run the `ml2100_prototype` target from its
 build directory. The verified Windows Debug executable is
-`build/omf_debug_z7/omf3d_prototype.exe` (paths in this folder's docs are from the
+`build/omf_debug_z7/ml2100_prototype.exe` (paths in this folder's docs are from the
 repository root). It needs an OpenGL 3.3 capable driver.
 
 | Key | Action |
@@ -94,11 +96,11 @@ repository root). It needs an OpenGL 3.3 capable driver.
 | Hold away from opponent | Block while grounded |
 | Escape | Quit |
 
-Run `build/omf_debug_z7/omf3d_prototype.exe --self-test` for the headless
+Run `build/omf_debug_z7/ml2100_prototype.exe --self-test` for the headless
 combat check. It verifies a reachable win, facing after a side crossing,
 jump/landing, and back-to-block on either side. Run the same executable with
 `--capture` from the project root
-to save a hidden-window render at `project/build/omf3d_sideon_capture.bmp`.
+to save a hidden-window render at `project/build/ml2100_sideon_capture.bmp`.
 
 ## Inspect Jaguar and Shadow
 
@@ -106,15 +108,15 @@ For the repeatable process of inventorying source moves, exporting reference
 frames, authoring pose data, and checking coverage, see the
 [pose authoring workflow](../docs/POSE_AUTHORING.md).
 
-Run `build/omf_debug_z7/omf3d_prototype.exe --model-preview` to inspect the
+Run `build/omf_debug_z7/ml2100_prototype.exe --model-preview` to inspect the
 two blockouts at a larger scale without starting a fight. Press **1** for the
 right-side view, **2** for front, **3** for back, **4** for punch, **5** for kick,
 **6** for guard, **7** for crouch, **0** for idle, and **Escape** to close it.
 Press **8** for walk, **9** for jump, **H** for hit, and **M** for a signature
 move pose. For a repeatable visual review, run the executable with
 `--model-preview-capture` from the repository root. It saves
-`project/build/omf3d_model_side.bmp`, `project/build/omf3d_model_front.bmp`,
-`project/build/omf3d_model_back.bmp`, and side-view `punch`, `kick`, `guard`,
+`project/build/ml2100_model_side.bmp`, `project/build/ml2100_model_front.bmp`,
+`project/build/ml2100_model_back.bmp`, and side-view `punch`, `kick`, `guard`,
 `crouch`, `walk`, `jump`, `hit`, and `special` files with the same prefix. These
 are renders of the editable blockout meshes,
 not copies of the approved concept images. Compare them with the
@@ -166,11 +168,11 @@ down-forward, down, down-back, back + punch (`P4123`). The setting only
 changes the pilot's upgrade level; OpenOMF still decides every move and hit.
 
 Both need
-`build/omf_trace_z7/openomf.exe` (`OMF3K_SOURCE_TRACE=ON`),
-`build/omf_debug_z7/omf3d_prototype.exe`, and local OpenOMF resources.
+`build/omf_trace_z7/openomf.exe` (`ML2100_SOURCE_TRACE=ON`),
+`build/omf_debug_z7/ml2100_prototype.exe`, and local OpenOMF resources.
 The 3D window appears first and waits about four seconds before starting the
 match, allowing the graphics driver to initialize before gameplay. It requests
-the high-performance GPU on Windows; `OMF3K_PROFILE_LIVE=1` prints the GPU
+the high-performance GPU on Windows; `ML2100_PROFILE_LIVE=1` prints the GPU
 actually used and frame timings. Windows graphics preferences may override
 the request. The launcher's `-WarmupSeconds` parameter can change the wait.
 
@@ -226,7 +228,7 @@ powershell -ExecutionPolicy Bypass -File project/scripts/run-blockout-jaguar.ps1
 ```
 
 The output is
-`project/build/omf3d_source_replay_capture.bmp`. The captured tick can be newer than
+`project/build/ml2100_source_replay_capture.bmp`. The captured tick can be newer than
 160 because the viewer follows the most recent completed source tick.
 
 ## Source-driven replay view
@@ -237,17 +239,17 @@ animation tick;
 it never runs the prototype's combat rules while the replay is playing. The
 robot blockouts are accepted for this prototype milestone; the stage remains
 provisional. Record a CSV using the optional
-`OMF3K_SOURCE_TRACE` build and `OMF3K_TRACE_PATH` described in the
+`ML2100_SOURCE_TRACE` build and `ML2100_TRACE_PATH` described in the
 [Jaguar baseline](../docs/verification/JAGUAR_BASELINE.md), then run from the
 repository root:
 
 ```text
-build/omf_debug_z7/omf3d_prototype.exe --source-replay-check build/omf_trace_z7/jag-corner-trace.csv
-build/omf_debug_z7/omf3d_prototype.exe --source-replay build/omf_trace_z7/jag-corner-trace.csv
-build/omf_debug_z7/omf3d_prototype.exe --source-replay build/omf_trace_z7/jag-corner-trace.csv --capture-tick 210
+build/omf_debug_z7/ml2100_prototype.exe --source-replay-check build/omf_trace_z7/jag-corner-trace.csv
+build/omf_debug_z7/ml2100_prototype.exe --source-replay build/omf_trace_z7/jag-corner-trace.csv
+build/omf_debug_z7/ml2100_prototype.exe --source-replay build/omf_trace_z7/jag-corner-trace.csv --capture-tick 210
 ```
 
-The last command saves `project/build/omf3d_source_replay_capture.bmp`. Space pauses,
+The last command saves `project/build/ml2100_source_replay_capture.bmp`. Space pauses,
 left/right steps one source tick while paused, and holding left or right seeks
 through the recording (paused or playing), speeding up the longer it is held. R restarts, and Escape quits.
 Playback currently uses 28 ms per source tick, matching the speed-5 trace
@@ -256,7 +258,7 @@ mode uses the same state adapter and forwards controls to the source
 controller. The next integration step is to match more robot-specific poses
 to source move frames and playtest event readability.
 
-Normal OpenOMF builds can opt into the `omf3d_prototype` CMake target via
+Normal OpenOMF builds can opt into the `ml2100_prototype` CMake target via
 `BUILD_3D_PROTOTYPE=ON` (the default). A fresh CMake/Ninja build succeeds with
 MSVC `/Z7`; see the [source baseline](../docs/verification/BASELINE.md) for the
 Windows toolchain and dependency setup.
@@ -268,8 +270,8 @@ Windows toolchain and dependency setup.
   are organized around 2D sprite objects and original OMF data formats.
 - The OpenOMF **code** is MIT licensed. Some bundled support files have their
   own notices. The `OMF2097` directory holds separate original game assets;
-  the code license alone does not establish rights to remake or distribute
-  those assets, designs, music, or story.
+  the code license alone does not establish rights to use or distribute
+  those assets, designs, music, or story, so none of them ships.
 - `OMF2097` and `vcpkg_installed` were present but untracked when this work
   began. This prototype deliberately does not copy them into its output.
 
@@ -277,10 +279,10 @@ Windows toolchain and dependency setup.
 
 The current spike establishes the presentation and movement plane and uses
 Jaguar's source 5:4 forward/reverse speed ratio. The
-target remains a faithful 3D rendition of OMF 2097 with its pilots, HARs,
-side-on fighting, WAR/Ganymede story, and Tournament progression. Compare
-source match timing and moves with this spike before choosing the production
-engine. See the [original-game reference](../docs/OMF2097/OMF2097_REFERENCE.md) and
+game is an independent one with its own mechas, pilots and story (see
+`docs/GAME_SPEC.md`); side-on fighting and Tournament progression are genre
+mechanics it keeps. Source match timing and moves measured through this spike
+seed the baseline for the production engine, `fightcore`. See the [original-game reference](../docs/OMF2097/OMF2097_REFERENCE.md) and
 [Jaguar data baseline](../docs/verification/JAGUAR_BASELINE.md).
 
 ## Roadmap
@@ -319,7 +321,7 @@ slice is `project/data/story/crystal_christian.story`, written from
 `project/docs/lore/LORE_v2.md`; its wording is placeholder dialogue.
 
 ```text
-build/omf_debug_z7/omf3d_prototype.exe --story project/data/story/crystal_christian.story
+build/omf_debug_z7/ml2100_prototype.exe --story project/data/story/crystal_christian.story
 ```
 
 Enter or Space advances and picks, Up and Down move the choice, S skips to the next choice or match,

@@ -14,11 +14,11 @@ $pilots = @('Crystal', 'Steffan', 'Milano', 'Christian', 'Shirro', 'JeanPaul', '
 $projectRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..')).Path
 New-Item -ItemType Directory -Force (Join-Path $projectRoot 'project\build') | Out-Null   # where the viewer writes its captures
 $sourceDir = Join-Path $projectRoot 'build\omf_trace_z7'
-$viewerExe = Join-Path $projectRoot 'build\omf_debug_z7\omf3d_prototype.exe'
+$viewerExe = Join-Path $projectRoot 'build\omf_debug_z7\ml2100_prototype.exe'
 
 if (-not $Har -and -not $Pilot) {
-    if (-not (Test-Path -LiteralPath $viewerExe)) { throw "Build omf3d_prototype first: $viewerExe" }
-    $selectionPath = Join-Path $sourceDir ('omf3k-selection-' + [Guid]::NewGuid().ToString('N') + '.txt')
+    if (-not (Test-Path -LiteralPath $viewerExe)) { throw "Build ml2100_prototype first: $viewerExe" }
+    $selectionPath = Join-Path $sourceDir ('ml2100-selection-' + [Guid]::NewGuid().ToString('N') + '.txt')
     $selector = Start-Process -FilePath $viewerExe -ArgumentList @('--select', $selectionPath) `
         -WorkingDirectory $projectRoot -PassThru
     $selector.WaitForExit()

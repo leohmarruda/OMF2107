@@ -13,7 +13,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$env:OMF3K_MESHY = '1'   # read by omf3d_prototype.exe; the match window inherits it from the story window
+$env:ML2100_MESHY = '1'   # read by ml2100_prototype.exe; the match window inherits it from the story window
 $passThrough = @{}
 foreach ($name in $PSBoundParameters.Keys) { $passThrough[$name] = $PSBoundParameters[$name] }
 & (Join-Path $PSScriptRoot 'run-story.ps1') @passThrough

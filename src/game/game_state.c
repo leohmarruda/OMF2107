@@ -7,7 +7,7 @@
 #include "formats/pilot.h"
 #include "game/audio/sound_tracker.h"
 #include "game/common_defines.h"
-#ifdef OMF3K_SOURCE_TRACE
+#ifdef ML2100_SOURCE_TRACE
 #include "game/objects/har.h"
 #include "game/objects/projectile.h"
 #include "../../project/prototype/live_input.h"
@@ -57,47 +57,47 @@ typedef struct {
     object *obj;
 } render_obj;
 
-#ifdef OMF3K_SOURCE_TRACE
-static FILE *omf3k_trace_file;
-static int omf3k_trace_initialized;
+#ifdef ML2100_SOURCE_TRACE
+static FILE *ml2100_trace_file;
+static int ml2100_trace_initialized;
 #ifdef _WIN32
-static HANDLE omf3k_state_mapping;
-static Omf3kLiveState *omf3k_shared_state;
-static HANDLE omf3k_input_mapping;
-static Omf3kLiveInput *omf3k_shared_input;
+static HANDLE ml2100_state_mapping;
+static Omf3kLiveState *ml2100_shared_state;
+static HANDLE ml2100_input_mapping;
+static Omf3kLiveInput *ml2100_shared_input;
 #endif
 
-static void omf3k_trace_close(void) {
-    if(omf3k_trace_file) {
-        fclose(omf3k_trace_file);
+static void ml2100_trace_close(void) {
+    if(ml2100_trace_file) {
+        fclose(ml2100_trace_file);
     }
 #ifdef _WIN32
-    if(omf3k_shared_state) UnmapViewOfFile(omf3k_shared_state);
-    if(omf3k_state_mapping) CloseHandle(omf3k_state_mapping);
-    if(omf3k_shared_input) UnmapViewOfFile(omf3k_shared_input);
-    if(omf3k_input_mapping) CloseHandle(omf3k_input_mapping);
+    if(ml2100_shared_state) UnmapViewOfFile(ml2100_shared_state);
+    if(ml2100_state_mapping) CloseHandle(ml2100_state_mapping);
+    if(ml2100_shared_input) UnmapViewOfFile(ml2100_shared_input);
+    if(ml2100_input_mapping) CloseHandle(ml2100_input_mapping);
 #endif
 }
 
-static void omf3k_live_restart_tick(game_state *gs) {
-    if(!gs->init_flags->omf3k_live) return;
+static void ml2100_live_restart_tick(game_state *gs) {
+    if(!gs->init_flags->ml2100_live) return;
 #ifdef _WIN32
-    if(!omf3k_shared_input) {
-        const char *input_map_name = getenv("OMF3K_INPUT_MAP");
+    if(!ml2100_shared_input) {
+        const char *input_map_name = getenv("ML2100_INPUT_MAP");
         if(input_map_name && *input_map_name) {
-            omf3k_input_mapping = OpenFileMappingA(FILE_MAP_ALL_ACCESS, FALSE, input_map_name);
-            if(omf3k_input_mapping) {
-                omf3k_shared_input = MapViewOfFile(omf3k_input_mapping, FILE_MAP_ALL_ACCESS, 0, 0,
+            ml2100_input_mapping = OpenFileMappingA(FILE_MAP_ALL_ACCESS, FALSE, input_map_name);
+            if(ml2100_input_mapping) {
+                ml2100_shared_input = MapViewOfFile(ml2100_input_mapping, FILE_MAP_ALL_ACCESS, 0, 0,
                                                    sizeof(Omf3kLiveInput));
             }
-            if(omf3k_input_mapping && !omf3k_shared_input) {
-                CloseHandle(omf3k_input_mapping);
-                omf3k_input_mapping = NULL;
+            if(ml2100_input_mapping && !ml2100_shared_input) {
+                CloseHandle(ml2100_input_mapping);
+                ml2100_input_mapping = NULL;
             }
         }
     }
 
-    if(!omf3k_shared_input || !InterlockedExchange(&omf3k_shared_input->restart_requested, 0)) return;
+    if(!ml2100_shared_input || !InterlockedExchange(&ml2100_shared_input->restart_requested, 0)) return;
 
     if(gs->this_id >= SCENE_ARENA0 && gs->this_id <= SCENE_ARENA4 && scene_is_arena(gs->sc)) {
         gs->arena = gs->this_id - SCENE_ARENA0;
@@ -112,43 +112,43 @@ static void omf3k_live_restart_tick(game_state *gs) {
 #endif
 }
 
-static void omf3k_trace_match_tick(game_state *gs) {
+static void ml2100_trace_match_tick(game_state *gs) {
     if(!scene_is_arena(gs->sc)) {
         return;
     }
-    if(!omf3k_trace_initialized) {
-        omf3k_trace_initialized = 1;
-        const char *trace_path = getenv("OMF3K_TRACE_PATH");
+    if(!ml2100_trace_initialized) {
+        ml2100_trace_initialized = 1;
+        const char *trace_path = getenv("ML2100_TRACE_PATH");
         if(trace_path && *trace_path) {
-            omf3k_trace_file = fopen(trace_path, "w");
-            if(omf3k_trace_file) {
+            ml2100_trace_file = fopen(trace_path, "w");
+            if(ml2100_trace_file) {
                 fputs("tick,player,har,health,max_health,x,y,vx,vy,facing,state,move,animation,sprite,animation_tick,match_winner,hit_mask,block_mask,round_winner,projectiles\n",
-                      omf3k_trace_file);
+                      ml2100_trace_file);
             } else {
-                log_error("Unable to open OMF2107 trace file: %s", trace_path);
+                log_error("Unable to open ML2100 trace file: %s", trace_path);
             }
         }
 #ifdef _WIN32
-        const char *state_map_name = getenv("OMF3K_STATE_MAP");
+        const char *state_map_name = getenv("ML2100_STATE_MAP");
         if(state_map_name && *state_map_name) {
-            omf3k_state_mapping = CreateFileMappingA(INVALID_HANDLE_VALUE, NULL, PAGE_READWRITE, 0,
+            ml2100_state_mapping = CreateFileMappingA(INVALID_HANDLE_VALUE, NULL, PAGE_READWRITE, 0,
                                                       sizeof(Omf3kLiveState), state_map_name);
-            if(omf3k_state_mapping) {
-                omf3k_shared_state = MapViewOfFile(omf3k_state_mapping, FILE_MAP_ALL_ACCESS, 0, 0,
+            if(ml2100_state_mapping) {
+                ml2100_shared_state = MapViewOfFile(ml2100_state_mapping, FILE_MAP_ALL_ACCESS, 0, 0,
                                                    sizeof(Omf3kLiveState));
             }
-            if(!omf3k_shared_state) log_error("Unable to create OMF2107 live state channel.");
+            if(!ml2100_shared_state) log_error("Unable to create ML2100 live state channel.");
         }
 #endif
-        if(omf3k_trace_file
+        if(ml2100_trace_file
 #ifdef _WIN32
-           || omf3k_state_mapping
+           || ml2100_state_mapping
 #endif
-        ) atexit(omf3k_trace_close);
+        ) atexit(ml2100_trace_close);
     }
-    if(!omf3k_trace_file
+    if(!ml2100_trace_file
 #ifdef _WIN32
-       && !omf3k_shared_state
+       && !ml2100_shared_state
 #endif
     ) {
         return;
@@ -165,18 +165,18 @@ static void omf3k_trace_match_tick(game_state *gs) {
     }
     int match_winner = arena_is_over(gs->sc);
     int hit_mask, block_mask, round_winner;
-    arena_take_omf3k_events(gs->sc, &hit_mask, &block_mask, &round_winner);
+    arena_take_ml2100_events(gs->sc, &hit_mask, &block_mask, &round_winner);
     char projectiles[256] = "-";
     size_t projectile_length = 0;
     int projectile_count = 0;
-    Omf3kLiveProjectile projectile_snapshots[OMF3K_LIVE_PROJECTILE_MAX];
+    Omf3kLiveProjectile projectile_snapshots[ML2100_LIVE_PROJECTILE_MAX];
     iterator projectile_it;
     render_obj *projectile_obj;
     vector_iter_begin(&gs->objects, &projectile_it);
     foreach(projectile_it, projectile_obj) {
         object *obj = projectile_obj->obj;
         if(obj->group != GROUP_PROJECTILE || !obj->cur_animation ||
-           projectile_count >= OMF3K_LIVE_PROJECTILE_MAX) continue;
+           projectile_count >= ML2100_LIVE_PROJECTILE_MAX) continue;
         projectile_snapshots[projectile_count] = (Omf3kLiveProjectile){
             .owner = projectile_get_owner(obj), .animation = obj->cur_animation->id,
             .sprite = obj->cur_sprite_id, .facing = object_get_direction(obj),
@@ -190,21 +190,21 @@ static void omf3k_trace_match_tick(game_state *gs) {
         projectile_count++;
     }
 #ifdef _WIN32
-    if(omf3k_shared_state) {
-        InterlockedIncrement(&omf3k_shared_state->sequence);
+    if(ml2100_shared_state) {
+        InterlockedIncrement(&ml2100_shared_state->sequence);
         MemoryBarrier();
-        omf3k_shared_state->tick = gs->tick - 1;
-        omf3k_shared_state->match_winner = match_winner;
-        omf3k_shared_state->hit_mask = hit_mask;
-        omf3k_shared_state->block_mask = block_mask;
-        omf3k_shared_state->round_winner = round_winner;
-        omf3k_shared_state->projectile_count = projectile_count;
-        memcpy(omf3k_shared_state->projectile, projectile_snapshots,
+        ml2100_shared_state->tick = gs->tick - 1;
+        ml2100_shared_state->match_winner = match_winner;
+        ml2100_shared_state->hit_mask = hit_mask;
+        ml2100_shared_state->block_mask = block_mask;
+        ml2100_shared_state->round_winner = round_winner;
+        ml2100_shared_state->projectile_count = projectile_count;
+        memcpy(ml2100_shared_state->projectile, projectile_snapshots,
                (size_t)projectile_count * sizeof(*projectile_snapshots));
         for(int i = 0; i < 2; i++) {
             object *obj = objects[i];
             har *h = hars[i];
-            Omf3kLiveFighter *f = &omf3k_shared_state->fighter[i];
+            Omf3kLiveFighter *f = &ml2100_shared_state->fighter[i];
             f->har = h->id;
             f->health = h->health;
             f->max_health = h->health_max;
@@ -220,21 +220,21 @@ static void omf3k_trace_match_tick(game_state *gs) {
             f->animation_tick = obj->animation_state.current_tick;
         }
         MemoryBarrier();
-        InterlockedIncrement(&omf3k_shared_state->sequence);
+        InterlockedIncrement(&ml2100_shared_state->sequence);
     }
 #endif
-    if(!omf3k_trace_file) return;
+    if(!ml2100_trace_file) return;
     for(int i = 0; i < 2; i++) {
         object *obj = objects[i];
         har *h = hars[i];
-        fprintf(omf3k_trace_file, "%u,%d,%u,%d,%d,%.3f,%.3f,%.3f,%.3f,%d,%u,%u,%d,%d,%u,%d,%d,%d,%d,%s\n",
+        fprintf(ml2100_trace_file, "%u,%d,%u,%d,%d,%.3f,%.3f,%.3f,%.3f,%d,%u,%u,%d,%d,%u,%d,%d,%d,%d,%s\n",
                 gs->tick - 1, i, (unsigned)h->id, h->health, h->health_max, obj->pos.x, obj->pos.y,
                 obj->vel.x, obj->vel.y, object_get_direction(obj), (unsigned)h->state,
                 (unsigned)h->executing_move, obj->cur_animation ? obj->cur_animation->id : -1,
                 obj->cur_sprite_id, obj->animation_state.current_tick, match_winner,
                 hit_mask, block_mask, round_winner, projectiles);
     }
-    fflush(omf3k_trace_file);
+    fflush(ml2100_trace_file);
 }
 #endif
 
@@ -495,14 +495,14 @@ int game_state_create(game_state *gs, const engine_init_flags *init_flags) {
 
     reconfigure_controller(gs);
     int nscene;
-    if(init_flags->omf3k_live) {
-        // The HAR of each side, by name (OMF3K_LIVE_PLAYER, OMF3K_LIVE_RIVAL_HAR). The player defaults to Jaguar; the rival
-        // defaults to the other of Jaguar and Shadow; OMF3K_LIVE_RIVAL_HAR may name the player's own HAR for a mirror match.
+    if(init_flags->ml2100_live) {
+        // The HAR of each side, by name (ML2100_LIVE_PLAYER, ML2100_LIVE_RIVAL_HAR). The player defaults to Jaguar; the rival
+        // defaults to the other of Jaguar and Shadow; ML2100_LIVE_RIVAL_HAR may name the player's own HAR for a mirror match.
         static const char *const har_names[NUMBER_OF_HAR_TYPES] = {"Jaguar", "Shadow", "Thorn",     "Pyros",
                                                                     "Electra", "Katana", "Shredder", "Flail",
                                                                     "Gargoyle", "Chronos", "Nova"};
-        const char *live_player = getenv("OMF3K_LIVE_PLAYER");
-        const char *live_rival_har = getenv("OMF3K_LIVE_RIVAL_HAR");
+        const char *live_player = getenv("ML2100_LIVE_PLAYER");
+        const char *live_rival_har = getenv("ML2100_LIVE_RIVAL_HAR");
         int live_har[2] = {HAR_JAGUAR, HAR_SHADOW};
         for(int h = 0; h < NUMBER_OF_HAR_TYPES; h++) {
             if(live_player && strcmp(live_player, har_names[h]) == 0) {
@@ -516,14 +516,14 @@ int game_state_create(game_state *gs, const engine_init_flags *init_flags) {
             }
         }
         bool shadow_player = live_har[0] == HAR_SHADOW;
-        const char *selected_pilot = getenv("OMF3K_LIVE_PILOT_ID");
+        const char *selected_pilot = getenv("ML2100_LIVE_PILOT_ID");
         int selected_pilot_id = selected_pilot ? atoi(selected_pilot) : -1;
         if(selected_pilot_id < 0 || selected_pilot_id >= NUMBER_OF_PLAYABLE_PILOT_TYPES) {
             selected_pilot_id = shadow_player ? PILOT_SHIRRO : PILOT_CRYSTAL;
         }
         // The AI rival defaults to Shirro (against Jaguar) or Crystal (against Shadow); a story match can
         // choose another pilot. The rival's HAR is always the one the player did not pick.
-        const char *rival_pilot = getenv("OMF3K_LIVE_RIVAL_PILOT_ID");
+        const char *rival_pilot = getenv("ML2100_LIVE_RIVAL_PILOT_ID");
         int rival_pilot_id = rival_pilot ? atoi(rival_pilot) : -1;
         if(rival_pilot && (rival_pilot_id < 0 || rival_pilot_id >= NUMBER_OF_PLAYABLE_PILOT_TYPES)) {
             rival_pilot_id = -1;
@@ -551,7 +551,7 @@ int game_state_create(game_state *gs, const engine_init_flags *init_flags) {
             if(use_shadow) {
                 // Optional original Tournament state: Shadow's shadow attacks (e.g. Shadow Punch,
                 // AF move 23) only have a script at enhancement level 3. Default 0 = plain 1P rules.
-                const char *enh = getenv("OMF3K_SHADOW_ENHANCEMENT");
+                const char *enh = getenv("ML2100_SHADOW_ENHANCEMENT");
                 int level = enh ? atoi(enh) : 0;
                 if(level >= 0 && level <= 3) {
                     player->pilot->enhancements[HAR_SHADOW] = (char)level;
@@ -565,11 +565,11 @@ int game_state_create(game_state *gs, const engine_init_flags *init_flags) {
         }
         _setup_ai(gs, 1);
         if(scene_create(gs->sc, gs, nscene)) {
-            log_error("Error while loading OMF2107 live scene.");
+            log_error("Error while loading ML2100 live scene.");
             goto error_0;
         }
         if(arena_create(gs->sc)) {
-            log_error("Error while creating OMF2107 live arena.");
+            log_error("Error while creating ML2100 live arena.");
             goto error_1;
         }
     } else if(path_is_set(&init_flags->rec_file) > 0 && init_flags->playback == 1) {
@@ -1210,9 +1210,9 @@ void game_state_merge_sounds(game_state *old, game_state *new) {
 
 // This function is always called with the same interval, and game speed does not affect it
 void game_state_static_tick(game_state *gs, bool replay) {
-#ifdef OMF3K_SOURCE_TRACE
+#ifdef ML2100_SOURCE_TRACE
     if(!replay) {
-        omf3k_live_restart_tick(gs);
+        ml2100_live_restart_tick(gs);
     }
 #endif
 
@@ -1340,9 +1340,9 @@ void game_state_dynamic_tick(game_state *gs, bool replay) {
 
         // Increment tick
         gs->tick++;
-#ifdef OMF3K_SOURCE_TRACE
+#ifdef ML2100_SOURCE_TRACE
         if(!replay) {
-            omf3k_trace_match_tick(gs);
+            ml2100_trace_match_tick(gs);
         }
 #endif
     }
@@ -1430,9 +1430,9 @@ void _setup_ai(game_state *gs, int player_id) {
 
     sd_pilot *pilot = game_player_get_pilot(player);
     int difficulty = settings_get()->gameplay.difficulty;
-    if(player_id == 1 && gs->init_flags->omf3k_live) {
+    if(player_id == 1 && gs->init_flags->ml2100_live) {
         // Story matches pick the rival's AI level per fight (0-6); without it the game's own setting stands.
-        const char *override = getenv("OMF3K_LIVE_RIVAL_DIFFICULTY");
+        const char *override = getenv("ML2100_LIVE_RIVAL_DIFFICULTY");
         if(override && *override) {
             char *end = NULL;
             long level = strtol(override, &end, 10);

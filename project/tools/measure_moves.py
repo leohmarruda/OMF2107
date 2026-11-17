@@ -4,7 +4,7 @@ Every fixture is derived from the unchanged rectests/6P.REC (Crystal/Jaguar vs
 Shirro/Shadow, Stadium). The harness only edits a *copy* of that recording with
 rectool: it sets the fighters' starting X positions, adds the attacker's input
 sequence taken verbatim from the AF move string, and optionally makes the
-defender hold standing or low guard. OpenOMF (built with OMF3K_SOURCE_TRACE=ON)
+defender hold standing or low guard. OpenOMF (built with ML2100_SOURCE_TRACE=ON)
 replays each fixture headlessly and writes a per-tick trace; all timing,
 reach, damage and guard results below come from that trace.
 
@@ -173,8 +173,8 @@ def run_fixture(rec: Path, trace: Path) -> list[dict]:
     with tempfile.TemporaryDirectory() as state:
         env = os.environ.copy()
         env.update({"OPENOMF_RESOURCE_PATH": str(SOURCE_DIR), "OPENOMF_STATE_PATH": state,
-                    "OPENOMF_CONFIG_PATH": state, "OMF3K_TRACE_PATH": str(trace)})
-        for k in ("OMF3K_INPUT_PATH", "OMF3K_INPUT_MAP", "OMF3K_STATE_MAP"):
+                    "OPENOMF_CONFIG_PATH": state, "ML2100_TRACE_PATH": str(trace)})
+        for k in ("ML2100_INPUT_PATH", "ML2100_INPUT_MAP", "ML2100_STATE_MAP"):
             env.pop(k, None)
         subprocess.run([str(OPENOMF), "--force-renderer=NULL", "--force-audio-backend=NULL", "--warp",
                         "--log-level=ERROR", "-P", str(rec)], cwd=state, env=env,

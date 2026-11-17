@@ -352,15 +352,15 @@ static void selftest_saves(const Story *story) {
     StoryRun keep = run;
     CHECK(!story_load_save(&run, story, "story_selftest_missing.save", err, sizeof(err)) && strstr(err, "cannot open"));
     CHECK(same_run(&keep, &run));
-    write_file(path, "OMF2107-STORY-SAVE 2\nscript 00000000\nscene start\npc 0\n");
+    write_file(path, "ML2100-STORY-SAVE 2\nscript 00000000\nscene start\npc 0\n");
     CHECK(!story_load_save(&run, story, path, err, sizeof(err)) && strstr(err, "newer build"));
-    write_file(path, "OMF2107-STORY-SAVE 0\nscript 00000000\nscene start\npc 0\n");
+    write_file(path, "ML2100-STORY-SAVE 0\nscript 00000000\nscene start\npc 0\n");
     CHECK(!story_load_save(&run, story, path, err, sizeof(err)) && strstr(err, "old format"));
     write_file(path, "hello\n");
     CHECK(!story_load_save(&run, story, path, err, sizeof(err)) && strstr(err, "not a story save"));
-    write_file(path, "OMF2107-STORY-SAVE 1\nscene start\npc 0\n");
+    write_file(path, "ML2100-STORY-SAVE 1\nscene start\npc 0\n");
     CHECK(!story_load_save(&run, story, path, err, sizeof(err)) && strstr(err, "missing its position"));
-    write_file(path, "OMF2107-STORY-SAVE 1\nscript 12345678\nscene start\npc 0\n");
+    write_file(path, "ML2100-STORY-SAVE 1\nscript 12345678\nscene start\npc 0\n");
     CHECK(!story_load_save(&run, story, path, err, sizeof(err)) && strstr(err, "script changed"));
     CHECK(same_run(&keep, &run));
 
@@ -381,7 +381,7 @@ static void selftest_saves(const Story *story) {
         write_file(path, bad);
         CHECK(!story_load_save(&loaded, story, path, err, sizeof(err)) && strstr(err, "stopping point"));
     }
-    write_file(path, "OMF2107-STORY-SAVE 1\nscript 00000000\nbanana\n");
+    write_file(path, "ML2100-STORY-SAVE 1\nscript 00000000\nbanana\n");
     CHECK(!story_load_save(&loaded, story, path, err, sizeof(err)) && strstr(err, "damaged"));
 
     // Editing the script changes its fingerprint.

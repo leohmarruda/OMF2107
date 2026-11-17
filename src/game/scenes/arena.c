@@ -103,10 +103,10 @@ typedef struct arena_local {
     int rounds;
     int over;
     int winner;
-#ifdef OMF3K_SOURCE_TRACE
-    int omf3k_hit_mask;
-    int omf3k_block_mask;
-    int omf3k_round_winner_plus_one;
+#ifdef ML2100_SOURCE_TRACE
+    int ml2100_hit_mask;
+    int ml2100_block_mask;
+    int ml2100_round_winner_plus_one;
 #endif
     bool tournament;
     win_state win_state;
@@ -259,7 +259,7 @@ void arena_screengrab_winner(scene *sc) {
 
 static void arena_end(scene *sc) {
     game_state *gs = sc->gs;
-    if(gs->init_flags->omf3k_live) {
+    if(gs->init_flags->ml2100_live) {
         // The live 3D view owns the post-match choice; stay on the final pose until
         // it requests a rematch (arena_restart) or closes, instead of leaving for
         // the newsroom and dropping the state link.
@@ -515,10 +515,10 @@ void arena_restart(scene *sc) {
     local->winner = 0;
     local->win_state = NONE;
     memset(local->player_rounds, 0, sizeof(local->player_rounds));
-#ifdef OMF3K_SOURCE_TRACE
-    local->omf3k_hit_mask = 0;
-    local->omf3k_block_mask = 0;
-    local->omf3k_round_winner_plus_one = 0;
+#ifdef ML2100_SOURCE_TRACE
+    local->ml2100_hit_mask = 0;
+    local->ml2100_block_mask = 0;
+    local->ml2100_round_winner_plus_one = 0;
 #endif
     memset(&sc->gs->fight_stats, 0, sizeof(sc->gs->fight_stats));
 
@@ -542,15 +542,15 @@ int arena_is_over(scene *sc) {
     return -1;
 }
 
-#ifdef OMF3K_SOURCE_TRACE
-void arena_take_omf3k_events(scene *sc, int *hit_mask, int *block_mask, int *round_winner) {
+#ifdef ML2100_SOURCE_TRACE
+void arena_take_ml2100_events(scene *sc, int *hit_mask, int *block_mask, int *round_winner) {
     arena_local *local = scene_get_userdata(sc);
-    *hit_mask = local->omf3k_hit_mask;
-    *block_mask = local->omf3k_block_mask;
-    *round_winner = local->omf3k_round_winner_plus_one - 1;
-    local->omf3k_hit_mask = 0;
-    local->omf3k_block_mask = 0;
-    local->omf3k_round_winner_plus_one = 0;
+    *hit_mask = local->ml2100_hit_mask;
+    *block_mask = local->ml2100_block_mask;
+    *round_winner = local->ml2100_round_winner_plus_one - 1;
+    local->ml2100_hit_mask = 0;
+    local->ml2100_block_mask = 0;
+    local->ml2100_round_winner_plus_one = 0;
 }
 #endif
 
@@ -776,8 +776,8 @@ void arena_har_defeat_hook(int loser_player_id, scene *scene) {
         object_set_sprite_override(round_token, 1);
     }
     score->rounds++;
-#ifdef OMF3K_SOURCE_TRACE
-    local->omf3k_round_winner_plus_one = winner_player_id + 1;
+#ifdef ML2100_SOURCE_TRACE
+    local->ml2100_round_winner_plus_one = winner_player_id + 1;
 #endif
     if(player_winner->ctrl->type != CTRL_TYPE_AI && player_loser->ctrl->type == CTRL_TYPE_AI) {
         chr_score_victory(score, har_health_percent(winner_har));
@@ -815,14 +815,14 @@ void arena_har_hook(har_event event, void *data) {
     object *obj_har1 = game_state_find_object(
         scene->gs, game_player_get_har_obj_id(game_state_get_player(scene->gs, event.player_id)));
     har *har1 = obj_har1->userdata;
-#ifdef OMF3K_SOURCE_TRACE
+#ifdef ML2100_SOURCE_TRACE
     if(event.player_id >= 0 && event.player_id < 2) {
         int bit = 1 << event.player_id;
         if(event.type == HAR_EVENT_TAKE_HIT || event.type == HAR_EVENT_TAKE_HIT_PROJECTILE ||
            event.type == HAR_EVENT_HAZARD_HIT) {
-            arena->omf3k_hit_mask |= bit;
+            arena->ml2100_hit_mask |= bit;
         } else if(event.type == HAR_EVENT_BLOCK || event.type == HAR_EVENT_BLOCK_PROJECTILE) {
-            arena->omf3k_block_mask |= bit;
+            arena->ml2100_block_mask |= bit;
         }
     }
 #endif

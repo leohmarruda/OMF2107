@@ -15,10 +15,10 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..')).Path
-$exe = Join-Path $root 'build\omf_debug_z7\omf3d_prototype.exe'
-$packaged = Join-Path $root 'bin\omf3d_prototype.exe'   # a playtest package (package-playtest.ps1)
+$exe = Join-Path $root 'build\omf_debug_z7\ml2100_prototype.exe'
+$packaged = Join-Path $root 'bin\ml2100_prototype.exe'   # a playtest package (package-playtest.ps1)
 if (Test-Path -LiteralPath $packaged) { $exe = $packaged }
-if (-not (Test-Path -LiteralPath $exe)) { throw "Build omf3d_prototype first (project/scripts/build.ps1): $exe" }
+if (-not (Test-Path -LiteralPath $exe)) { throw "Build ml2100_prototype first (project/scripts/build.ps1): $exe" }
 $scriptPath = if ([System.IO.Path]::IsPathRooted($Script)) { $Script } else { Join-Path $root $Script }
 if (-not (Test-Path -LiteralPath $scriptPath)) { throw "Story script not found: $scriptPath" }
 
@@ -30,7 +30,7 @@ $stale = if (Test-Path -LiteralPath $sources) {
         Where-Object { $_.LastWriteTime -gt $exeTime } | Select-Object -ExpandProperty Name
 }
 if ($stale) {
-    Write-Warning ("omf3d_prototype.exe is older than: " + ($stale -join ', ') +
+    Write-Warning ("ml2100_prototype.exe is older than: " + ($stale -join ', ') +
                    ". Rebuild with project/scripts/build.ps1 -Config Debug to see those changes.")
 }
 

@@ -2669,9 +2669,9 @@ int har_create(object *obj, af *af_data, int dir, int har_id, int pilot_id, int 
     local->pilot_id = pilot_id;
     sd_pilot *pilot = gp->pilot;
     if(player_id == 0) {   // the story's hangar tune-up, for the player's HAR only
-        local->tune_hp_pct = tune_env_pct("OMF3K_LIVE_PLAYER_HP_PCT");
-        local->tune_damage_pct = tune_env_pct("OMF3K_LIVE_PLAYER_DAMAGE_PCT");
-        local->tune_speed_pct = tune_env_pct("OMF3K_LIVE_PLAYER_SPEED_PCT");
+        local->tune_hp_pct = tune_env_pct("ML2100_LIVE_PLAYER_HP_PCT");
+        local->tune_damage_pct = tune_env_pct("ML2100_LIVE_PLAYER_DAMAGE_PCT");
+        local->tune_speed_pct = tune_env_pct("ML2100_LIVE_PLAYER_SPEED_PCT");
     }
 
     // power 2 applies to player 1's health

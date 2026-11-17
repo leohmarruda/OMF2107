@@ -38,26 +38,26 @@ if ($WarmupSeconds -lt 0 -or $WarmupSeconds -gt 8) { throw 'WarmupSeconds must b
 $projectRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..')).Path
 New-Item -ItemType Directory -Force (Join-Path $projectRoot 'project\build') | Out-Null   # where the viewer writes its captures
 $sourceDir = Join-Path $projectRoot 'build\omf_trace_z7'
-$viewerExe = Join-Path $projectRoot 'build\omf_debug_z7\omf3d_prototype.exe'
+$viewerExe = Join-Path $projectRoot 'build\omf_debug_z7\ml2100_prototype.exe'
 # A playtest package (package-playtest.ps1) has both programs together in bin\ instead.
 $binDir = Join-Path $projectRoot 'bin'
 if (Test-Path -LiteralPath (Join-Path $binDir 'openomf.exe')) {
     $sourceDir = $binDir
-    $viewerExe = Join-Path $binDir 'omf3d_prototype.exe'
+    $viewerExe = Join-Path $binDir 'ml2100_prototype.exe'
 }
 $sourceExe = Join-Path $sourceDir 'openomf.exe'
-$tracePath = Join-Path $sourceDir 'omf3k-live.csv'
+$tracePath = Join-Path $sourceDir 'ml2100-live.csv'
 
-if (-not (Test-Path -LiteralPath $sourceExe)) { throw "Build OpenOMF with OMF3K_SOURCE_TRACE=ON first: $sourceExe" }
-if (-not (Test-Path -LiteralPath $viewerExe)) { throw "Build omf3d_prototype first: $viewerExe" }
+if (-not (Test-Path -LiteralPath $sourceExe)) { throw "Build OpenOMF with ML2100_SOURCE_TRACE=ON first: $sourceExe" }
+if (-not (Test-Path -LiteralPath $viewerExe)) { throw "Build ml2100_prototype first: $viewerExe" }
 if (-not (Test-Path -LiteralPath (Join-Path $sourceDir 'resources\ARENA0.BK'))) {
     throw "OpenOMF resources are missing in $sourceDir"
 }
 
-$env:OMF3K_TRACE_PATH = $null
-$env:OMF3K_INPUT_PATH = $null
-$env:OMF3K_LIVE_PLAYER = $Player
-$env:OMF3K_LIVE_RIVAL_HAR = if ($RivalHar -ne '') { $RivalHar } else { $null }
+$env:ML2100_TRACE_PATH = $null
+$env:ML2100_INPUT_PATH = $null
+$env:ML2100_LIVE_PLAYER = $Player
+$env:ML2100_LIVE_RIVAL_HAR = if ($RivalHar -ne '') { $RivalHar } else { $null }
 $pilotNames = @('Crystal', 'Steffan', 'Milano', 'Christian', 'Shirro', 'JeanPaul', 'Ibrahim', 'Angel', 'Cossette', 'Raven')
 # Story pilots that have no original-game pilot: they fight with the stats, sex and colours of a stand-in, under their own name.
 $standIns = @{ Ari = 'Christian'; Selene = 'Cossette'; Mara = 'Milano'; Ren = 'Ibrahim'; Lyra = 'Steffan'; Nova = 'Shirro' }
@@ -65,33 +65,33 @@ if ($Pilot -eq '') { $Pilot = if ($Player -eq 'Shadow') { 'Shirro' } else { 'Cry
 $pilotLabel = $Pilot
 if ($standIns.ContainsKey($Pilot)) { $Pilot = $standIns[$Pilot] }
 $Pilot = $pilotNames | Where-Object { $_ -ieq $Pilot } | Select-Object -First 1
-$env:OMF3K_LIVE_PILOT_ID = [string][array]::IndexOf($pilotNames, $Pilot)
-$env:OMF3K_LIVE_PILOT_NAME = $pilotLabel.ToUpperInvariant()
-$env:OMF3K_LIVE_RIVAL_NAME = if ($Player -eq 'Shadow') { 'CRYSTAL' } else { 'SHIRRO' }
-$env:OMF3K_LIVE_RIVAL_PILOT_ID = $null
+$env:ML2100_LIVE_PILOT_ID = [string][array]::IndexOf($pilotNames, $Pilot)
+$env:ML2100_LIVE_PILOT_NAME = $pilotLabel.ToUpperInvariant()
+$env:ML2100_LIVE_RIVAL_NAME = if ($Player -eq 'Shadow') { 'CRYSTAL' } else { 'SHIRRO' }
+$env:ML2100_LIVE_RIVAL_PILOT_ID = $null
 if ($RivalPilot -ne '') {
     $rivalLabel = $RivalPilot
     if ($standIns.ContainsKey($RivalPilot)) { $RivalPilot = $standIns[$RivalPilot] }
     $RivalPilot = $pilotNames | Where-Object { $_ -ieq $RivalPilot } | Select-Object -First 1
-    $env:OMF3K_LIVE_RIVAL_PILOT_ID = [string][array]::IndexOf($pilotNames, $RivalPilot)
-    $env:OMF3K_LIVE_RIVAL_NAME = $rivalLabel.ToUpperInvariant()
+    $env:ML2100_LIVE_RIVAL_PILOT_ID = [string][array]::IndexOf($pilotNames, $RivalPilot)
+    $env:ML2100_LIVE_RIVAL_NAME = $rivalLabel.ToUpperInvariant()
 }
-$env:OMF3K_LIVE_RIVAL_DIFFICULTY = if ($RivalDifficulty -ge 0) { [string]$RivalDifficulty } else { $null }
-$env:OMF3K_SHADOW_ENHANCEMENT = [string]$ShadowEnhancement
-$env:OMF3K_LIVE_PLAYER_HP_PCT = if ($PlayerHpPct -gt 0) { [string]$PlayerHpPct } else { $null }
-$env:OMF3K_LIVE_PLAYER_DAMAGE_PCT = if ($PlayerDamagePct -gt 0) { [string]$PlayerDamagePct } else { $null }
-$env:OMF3K_LIVE_PLAYER_SPEED_PCT = if ($PlayerSpeedPct -gt 0) { [string]$PlayerSpeedPct } else { $null }
+$env:ML2100_LIVE_RIVAL_DIFFICULTY = if ($RivalDifficulty -ge 0) { [string]$RivalDifficulty } else { $null }
+$env:ML2100_SHADOW_ENHANCEMENT = [string]$ShadowEnhancement
+$env:ML2100_LIVE_PLAYER_HP_PCT = if ($PlayerHpPct -gt 0) { [string]$PlayerHpPct } else { $null }
+$env:ML2100_LIVE_PLAYER_DAMAGE_PCT = if ($PlayerDamagePct -gt 0) { [string]$PlayerDamagePct } else { $null }
+$env:ML2100_LIVE_PLAYER_SPEED_PCT = if ($PlayerSpeedPct -gt 0) { [string]$PlayerSpeedPct } else { $null }
 Write-Host "Starting $Pilot / $Player in Stadium"
-$env:OMF3K_INPUT_MAP = 'Local\OMF3KInput_' + [Guid]::NewGuid().ToString('N')
-$env:OMF3K_STATE_MAP = 'Local\OMF3KState_' + [Guid]::NewGuid().ToString('N')
+$env:ML2100_INPUT_MAP = 'Local\OMF3KInput_' + [Guid]::NewGuid().ToString('N')
+$env:ML2100_STATE_MAP = 'Local\OMF3KState_' + [Guid]::NewGuid().ToString('N')
 $viewerArgs = @('--source-live', $tracePath)
 if ($CaptureTick -ge 0) { $viewerArgs += @('--capture-tick', [string]$CaptureTick) }
 if ($ResultFile -ne '') { $viewerArgs += @('--result-file', $ResultFile) }
-$viewerOut = Join-Path $sourceDir 'omf3k-live-viewer-out.txt'
-$viewerErr = Join-Path $sourceDir 'omf3k-live-viewer-err.txt'
-$sourceOut = Join-Path $sourceDir 'omf3k-live-source-out.txt'
-$sourceErr = Join-Path $sourceDir 'omf3k-live-source-err.txt'
-$sourceArgs = @('--omf3k-live', '--force-renderer=NULL', '--speed=5', '--log-level=WARN')
+$viewerOut = Join-Path $sourceDir 'ml2100-live-viewer-out.txt'
+$viewerErr = Join-Path $sourceDir 'ml2100-live-viewer-err.txt'
+$sourceOut = Join-Path $sourceDir 'ml2100-live-source-out.txt'
+$sourceErr = Join-Path $sourceDir 'ml2100-live-source-err.txt'
+$sourceArgs = @('--ml2100-live', '--force-renderer=NULL', '--speed=5', '--log-level=WARN')
 if (-not $Sound) { $sourceArgs += '--force-audio-backend=NULL' }
 $source = $null
 $viewer = $null
@@ -115,7 +115,7 @@ try {
         -WindowStyle Hidden -PassThru
     Start-Sleep -Milliseconds 500
     $source.Refresh()
-    if ($source.HasExited) { throw "OpenOMF exited during startup (code $($source.ExitCode)). Check omf3k-live-source-err.txt." }
+    if ($source.HasExited) { throw "OpenOMF exited during startup (code $($source.ExitCode)). Check ml2100-live-source-err.txt." }
 
     if ($viewer) {
         $viewer.WaitForExit()

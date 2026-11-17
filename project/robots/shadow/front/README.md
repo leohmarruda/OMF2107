@@ -1,5 +1,7 @@
 # Shadow front-view redesigns
 
+> **Private placeholder.** These images derive from the original game's robot. Under the independent-game decision (2026-11-11) they are scaffold material only, never a source for production art or a distributed build. See the derivation rule in [REBRAND_CHECKLIST.md](../../../docs/REBRAND_CHECKLIST.md).
+
 The selected final front and back pair is now recorded as Shadow's [canonical OMF2107 modeling reference](../canonical/README.md).
 
 Five improved Shadow concepts for OMF2107 3D modeling, generated from the original *One Must Fall 2097* Shadow [idle](../../../docs/OMF2097/poses/shadow/01-idle.png), [victory](../../../docs/OMF2097/poses/shadow/12-victory.png), [punch](../../../docs/OMF2097/poses/shadow/07-punch.png), and [special](../../../docs/OMF2097/poses/shadow/14-special.png) sprites.

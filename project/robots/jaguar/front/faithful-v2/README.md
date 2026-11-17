@@ -1,5 +1,7 @@
 # Jaguar front view: faithful revisions
 
+> **Private placeholder.** These images derive from the original game's robot. Under the independent-game decision (2026-11-11) they are scaffold material only, never a source for production art or a distributed build. See the derivation rule in [REBRAND_CHECKLIST.md](../../../../docs/REBRAND_CHECKLIST.md).
+
 Five closer interpretations of the original *One Must Fall 2097* Jaguar robot. The [mostly frontal victory sprite](../../../../docs/OMF2097/poses/jaguar/12-victory.png) guided the shape; the [idle](../../../../docs/OMF2097/poses/jaguar/01-idle.png) and [punch](../../../../docs/OMF2097/poses/jaguar/07-punch.png) sprites provided supporting details.
 
 The shared direction is a compact angular head with short fins, low shoulders, a simple wedge chest, narrow waist, lean limbs, silver-gray armor, dark joints, and restrained green accents. Each image shows a full-body frontal neutral pose. Differences focus on surface treatment and small construction details rather than a new silhouette.

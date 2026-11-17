@@ -1,4 +1,4 @@
-// Story scene scripts for the OMF2107 prototype: a small line-based format, a validator, and a runner.
+// Story scene scripts for the ML2100 prototype: a small line-based format, a validator, and a runner.
 // Pure C with no SDL or OpenGL, so it can be tested headlessly and integrated elsewhere later.
 //
 // Script format (one command per line, '#' starts a comment line, indentation is ignored):
@@ -44,8 +44,8 @@
 // A fight's HAR may be written @flag, taking the HAR from a flag when the match is reached, and say text may
 // contain {flag}, replaced by that flag's value (left as written when the flag is unset).
 // Every scene must finish with jump, end, fight, or a choice menu; nothing may follow those.
-#ifndef OMF2107_STORY_H
-#define OMF2107_STORY_H
+#ifndef ML2100_STORY_H
+#define ML2100_STORY_H
 
 #include <stdbool.h>
 #include <stddef.h>

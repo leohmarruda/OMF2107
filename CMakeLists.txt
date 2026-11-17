@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 
 # Options
 OPTION(USE_TESTS "Build unittests" OFF)
-OPTION(OMF3K_SOURCE_TRACE "Enable opt-in OMF2107 source match CSV tracing" OFF)
+OPTION(ML2100_SOURCE_TRACE "Enable opt-in OMF2107 source match CSV tracing" OFF)
 OPTION(USE_TOOLS "Build tools" OFF)
 OPTION(USE_LIBPNG "Build with libpng support" ON)
 OPTION(USE_SANITIZERS "Enable Asan and Ubsan" OFF)
@@ -217,8 +217,8 @@ target_compile_definitions(openomf_core PUBLIC
     "$<$<CONFIG:Debug>:DEBUGMODE>"
     "$<$<BOOL:${USE_EXTENDED_PALETTE}>:USE_EXTENDED_PALETTE>"
 )
-if(OMF3K_SOURCE_TRACE)
-    target_compile_definitions(openomf_core PRIVATE OMF3K_SOURCE_TRACE)
+if(ML2100_SOURCE_TRACE)
+    target_compile_definitions(openomf_core PRIVATE ML2100_SOURCE_TRACE)
 endif()
 omf_target_precompile_headers(openomf_core PUBLIC
     "<SDL.h>"
@@ -430,13 +430,13 @@ target_link_libraries(openomf PRIVATE openomf::argtable openomf::zip openomf::SD
 # A separate experimental 3D slice; the original game and its data path are untouched.
 option(BUILD_3D_PROTOTYPE "Build the standalone 3D combat/story prototype" ON)
 if(BUILD_3D_PROTOTYPE)
-    add_executable(omf3d_prototype project/prototype/main.c project/prototype/source_replay.c
+    add_executable(ml2100_prototype project/prototype/main.c project/prototype/source_replay.c
                                    project/prototype/pose_catalog.c project/prototype/story.c)
     # Validates and plays story scripts without a window: story_check selftest | check | play.
     add_executable(story_check project/prototype/story_check.c project/prototype/story.c)
-    target_link_libraries(omf3d_prototype PRIVATE openomf::SDL2main openomf::epoxy openomf::xmp)
+    target_link_libraries(ml2100_prototype PRIVATE openomf::SDL2main openomf::epoxy openomf::xmp)
     if(NOT WIN32)
-        target_link_libraries(omf3d_prototype PRIVATE m)
+        target_link_libraries(ml2100_prototype PRIVATE m)
     endif()
 endif()
 foreach(TARGET ${TOOL_TARGET_NAMES})

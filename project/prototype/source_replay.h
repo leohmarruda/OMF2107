@@ -1,5 +1,5 @@
-#ifndef OMF3K_SOURCE_REPLAY_H
-#define OMF3K_SOURCE_REPLAY_H
+#ifndef ML2100_SOURCE_REPLAY_H
+#define ML2100_SOURCE_REPLAY_H
 
 #include <stddef.h>
 #include <stdint.h>

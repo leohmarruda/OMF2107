@@ -6,9 +6,9 @@ param(
 )
 
 # Builds the dirs the run-blockout*.ps1 scripts expect:
-#   build\omf_debug_z7  openomf + omf3d_prototype
-#   build\omf_trace_z7  openomf with OMF3K_SOURCE_TRACE=ON
-#   build\omf_release_z7  optimized openomf (trace on) + omf3d_prototype, for package-playtest.ps1; not part of 'All'
+#   build\omf_debug_z7  openomf + ml2100_prototype
+#   build\omf_trace_z7  openomf with ML2100_SOURCE_TRACE=ON
+#   build\omf_release_z7  optimized openomf (trace on) + ml2100_prototype, for package-playtest.ps1; not part of 'All'
 # Sets up the MSVC environment by hand because vcvars64.bat/VsDevCmd.bat need
 # vswhere.exe, which is missing when the Visual Studio Installer is not present.
 
@@ -64,5 +64,5 @@ function Invoke-Build([string]$Name, [string[]]$ExtraArgs, [string]$BuildType = 
 }
 
 if ($Config -in 'Debug', 'All') { Invoke-Build 'omf_debug_z7' @('-DUSE_TOOLS=ON') }
-if ($Config -in 'Trace', 'All') { Invoke-Build 'omf_trace_z7' @('-DOMF3K_SOURCE_TRACE=ON') }
-if ($Config -eq 'Release') { Invoke-Build 'omf_release_z7' @('-DUSE_TOOLS=ON', '-DOMF3K_SOURCE_TRACE=ON') 'Release' }
+if ($Config -in 'Trace', 'All') { Invoke-Build 'omf_trace_z7' @('-DML2100_SOURCE_TRACE=ON') }
+if ($Config -eq 'Release') { Invoke-Build 'omf_release_z7' @('-DUSE_TOOLS=ON', '-DML2100_SOURCE_TRACE=ON') 'Release' }

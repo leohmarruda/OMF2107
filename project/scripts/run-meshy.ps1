@@ -16,7 +16,7 @@ $ErrorActionPreference = "Stop"
 $root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 New-Item -ItemType Directory -Force (Join-Path $root 'project\build') | Out-Null   # where the viewer writes its captures
 $buildDir = Join-Path $root "build\omf_debug_z7"
-$exe = Join-Path $buildDir "omf3d_prototype.exe"
+$exe = Join-Path $buildDir "ml2100_prototype.exe"
 $vsDevCmd = "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\Common7\Tools\VsDevCmd.bat"
 $cmake = "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
 
@@ -26,11 +26,11 @@ if (-not $SkipGenerate) {
 }
 
 if (-not $SkipBuild) {
-    cmd /c "`"$vsDevCmd`" -arch=x64 >nul && `"$cmake`" --build `"$buildDir`" --target omf3d_prototype"
+    cmd /c "`"$vsDevCmd`" -arch=x64 >nul && `"$cmake`" --build `"$buildDir`" --target ml2100_prototype"
     if ($LASTEXITCODE -ne 0) { throw "build failed" }
 }
 
-$env:OMF3K_MESHY = "1"
+$env:ML2100_MESHY = "1"
 Push-Location $root
 try {
     if ($Fight) {
@@ -41,5 +41,5 @@ try {
     } elseif ($Capture) { & $exe --model-preview-capture } else { & $exe --model-preview }
 } finally {
     Pop-Location
-    Remove-Item Env:\OMF3K_MESHY -ErrorAction SilentlyContinue
+    Remove-Item Env:\ML2100_MESHY -ErrorAction SilentlyContinue
 }

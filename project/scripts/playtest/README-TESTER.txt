@@ -37,5 +37,6 @@ WHAT I WOULD LIKE TO KNOW
   files in project\build\story\ (your save and notes) if they exist.
 
 THIS BUILD IS PRIVATE
-  It contains artwork, sound and music from the original One Must Fall 2097, used here for
-  development only and not cleared for release. Please do not share or upload it.
+  Mecha Link 2100 is an independent game still in development. This build runs on a development
+  scaffold and still contains placeholder artwork, sound, music and story from the original One
+  Must Fall 2097, used here for development only and not cleared for release. Please do not share or upload it.

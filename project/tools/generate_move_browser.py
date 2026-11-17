@@ -2,7 +2,7 @@
 
 For every player-triggered Jaguar and Shadow animation it exports the original sprites,
 and for moves that appear in a recorded trace it captures the viewer at the first tick of
-each sprite, once with the blockout and once with OMF3K_MESHY=1. Output goes to
+each sprite, once with the blockout and once with ML2100_MESHY=1. Output goes to
 project/build/move-browser/ (ignored by git; it contains original game art). Open
 project/build/move-browser/index.html in a browser.
 
@@ -34,7 +34,7 @@ CAPTURES = OUT / "captures"
 EXE = paths.EXE
 TRACES = paths.TRACE_DIR
 SPRITES = BUILD / "pose-reference"
-CAPTURE_FILE = BUILD / "omf3d_source_replay_capture.bmp"
+CAPTURE_FILE = BUILD / "ml2100_source_replay_capture.bmp"
 HAR_DIRS = {0: "jaguar", 1: "shadow"}
 BASE_ANIMATIONS = {1, 2, 3, 4, 5, 6, 9, 10, 11}   # as generate_pose_editor.BASE_NAMES
 
@@ -155,9 +155,9 @@ def crop_box(trace_path, tick):
 
 def capture(trace_path, tick, dest, meshy):
     env = dict(os.environ)
-    env.pop("OMF3K_MESHY", None)
+    env.pop("ML2100_MESHY", None)
     if meshy:
-        env["OMF3K_MESHY"] = "1"
+        env["ML2100_MESHY"] = "1"
     CAPTURE_FILE.unlink(missing_ok=True)
     subprocess.run([str(EXE), "--source-replay", str(trace_path), "--capture-tick", str(tick)],
                    env=env, cwd=ROOT, capture_output=True, timeout=180)
@@ -207,7 +207,7 @@ def build_data(moves, args):
 
 PAGE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OMF2107 move browser</title>
+<title>Mecha Link 2100 move browser</title>
 <style>
 :root{--bg:#0e1319;--panel:#171e27;--line:#2a3441;--text:#dbe4ee;--dim:#8b9bad;--accent:#58b6e8;
 --ok:#4fbf7a;--warn:#e0b341;--bad:#e0675c}
@@ -239,7 +239,7 @@ code{font:12px ui-monospace,Consolas,monospace;color:var(--dim);word-break:break
 #lb img{max-width:96vw;max-height:94vh;image-rendering:auto}
 @media (max-width:760px){.grid{grid-template-columns:60px repeat(3,minmax(0,1fr));gap:4px;padding:8px}}
 </style></head><body>
-<header><h1>OMF2107 move browser</h1><div class="bar">
+<header><h1>Mecha Link 2100 move browser</h1><div class="bar">
 <select id="har"><option value="">Both HARs</option><option>Jaguar</option><option>Shadow</option></select>
 <select id="status"><option value="">Any status</option><option>authored</option><option>partial</option><option>generic</option></select>
 <label><input type="checkbox" id="traced"> only with a trace</label>
@@ -291,7 +291,7 @@ def main():
     parser.add_argument("--animation", type=int)
     args = parser.parse_args()
     if not EXE.exists() and not args.html_only:
-        sys.exit(f"Build omf3d_prototype first: {EXE}")
+        sys.exit(f"Build ml2100_prototype first: {EXE}")
     OUT.mkdir(parents=True, exist_ok=True)
     data = build_data(load_moves(), args)
     payload = json.dumps(data).replace("</", "<\\/")

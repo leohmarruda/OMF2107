@@ -138,10 +138,10 @@ def rig(har):
 
 def export(har, parts, output):
     pivots, parents = rig(har)
-    gltf = {"asset": {"version": "2.0", "generator": "OMF2107 rigid-joint rig"},
+    gltf = {"asset": {"version": "2.0", "generator": "Mecha Link 2100 rigid-joint rig"},
             "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [], "meshes": [],
             "materials": [], "animations": [], "buffers": [], "bufferViews": [], "accessors": [],
-            "extras": {"design": "approved OMF2107 three-view references",
+            "extras": {"design": "approved Mecha Link 2100 three-view references",
                        "motion": "original OMF sprite poses and matched Remastered frames",
                        "runtime": "source ticks drive prototype poses; these clips are editor previews"}}
     node_ids = {}

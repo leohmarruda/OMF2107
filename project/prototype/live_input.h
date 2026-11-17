@@ -1,7 +1,7 @@
-#ifndef OMF3K_LIVE_INPUT_H
-#define OMF3K_LIVE_INPUT_H
+#ifndef ML2100_LIVE_INPUT_H
+#define ML2100_LIVE_INPUT_H
 
-#define OMF3K_LIVE_PROJECTILE_MAX 4
+#define ML2100_LIVE_PROJECTILE_MAX 4
 
 typedef struct {
     int owner, animation, sprite, facing;
@@ -37,7 +37,7 @@ typedef struct {
     LONG hit_mask, block_mask; // bit per player, for this tick
     LONG round_winner; // -1 unless a round ended this tick
     LONG projectile_count;
-    Omf3kLiveProjectile projectile[OMF3K_LIVE_PROJECTILE_MAX];
+    Omf3kLiveProjectile projectile[ML2100_LIVE_PROJECTILE_MAX];
 } Omf3kLiveState;
 #endif
 

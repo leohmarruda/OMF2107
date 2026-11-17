@@ -1,5 +1,5 @@
-#ifndef OMF3K_POSE_CATALOG_H
-#define OMF3K_POSE_CATALOG_H
+#ifndef ML2100_POSE_CATALOG_H
+#define ML2100_POSE_CATALOG_H
 
 enum {
     POSE_REACH = 1 << 0,

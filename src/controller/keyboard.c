@@ -16,7 +16,7 @@ static inline void keyboard_cmd(controller *ctrl, int action, ctrl_event **ev) {
     controller_cmd(ctrl, action, ev);
 }
 
-static int omf3k_live_action(int received) {
+static int ml2100_live_action(int received) {
     const int allowed = ACT_KICK | ACT_PUNCH | ACT_UP | ACT_DOWN | ACT_LEFT | ACT_RIGHT;
     if(received < 0 || (received & ~(allowed | ACT_STOP))) return ACT_STOP;
     int action = received & allowed;
@@ -30,12 +30,12 @@ static int omf3k_live_action(int received) {
 int keyboard_poll(controller *ctrl, ctrl_event **ev) {
     keyboard *k = ctrl->data;
     ctrl->current = 0;
-    if(ctrl->gs->init_flags->omf3k_live) {
+    if(ctrl->gs->init_flags->ml2100_live) {
         int action = ACT_STOP;
 #ifdef _WIN32
         static HANDLE input_mapping;
         static Omf3kLiveInput *shared_input;
-        const char *map_name = getenv("OMF3K_INPUT_MAP");
+        const char *map_name = getenv("ML2100_INPUT_MAP");
         if(map_name && *map_name) {
             if(!shared_input) {
                 input_mapping = OpenFileMappingA(FILE_MAP_ALL_ACCESS, FALSE, map_name);
@@ -50,7 +50,7 @@ int keyboard_poll(controller *ctrl, ctrl_event **ev) {
                 DWORD written_at = (DWORD)InterlockedCompareExchange(&shared_input->heartbeat_ms, 0, 0);
                 int received = (int)InterlockedCompareExchange(&shared_input->action, 0, 0);
                 if(GetTickCount() - written_at <= 1000) {
-                    action = omf3k_live_action(received);
+                    action = ml2100_live_action(received);
                 }
             }
             keyboard_cmd(ctrl, action, ev);
@@ -58,7 +58,7 @@ int keyboard_poll(controller *ctrl, ctrl_event **ev) {
             return 0;
         }
 #endif
-        const char *input_path = getenv("OMF3K_INPUT_PATH");
+        const char *input_path = getenv("ML2100_INPUT_PATH");
         if(input_path && *input_path) {
             FILE *input = fopen(input_path, "r");
             if(input) {
@@ -66,7 +66,7 @@ int keyboard_poll(controller *ctrl, ctrl_event **ev) {
                 int received;
                 if(fscanf(input, "%lld %d", &written_at, &received) == 2 &&
                    llabs((long long)time(NULL) - written_at) <= 1) {
-                    action = omf3k_live_action(received);
+                    action = ml2100_live_action(received);
                 }
                 fclose(input);
             }

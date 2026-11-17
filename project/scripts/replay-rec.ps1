@@ -18,7 +18,7 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..')).Path
 $sourceDir = Join-Path $projectRoot 'build\omf_trace_z7'
 $sourceExe = Join-Path $sourceDir 'openomf.exe'
-$viewerExe = Join-Path $projectRoot 'build\omf_debug_z7\omf3d_prototype.exe'
+$viewerExe = Join-Path $projectRoot 'build\omf_debug_z7\ml2100_prototype.exe'
 $captureDir = Join-Path $projectRoot 'project\build'
 $tickDir = Join-Path $captureDir 'mesh-match-ticks'
 
@@ -34,8 +34,8 @@ $tracePath = Join-Path $sourceDir "$name-trace.csv"
 
 if (-not $SkipTrace) {
     if (-not (Test-Path -LiteralPath $sourceExe)) { throw "Build the trace OpenOMF first: $sourceExe" }
-    # The trace build writes one CSV row per fighter per completed tick to OMF3K_TRACE_PATH.
-    $env:OMF3K_TRACE_PATH = $tracePath
+    # The trace build writes one CSV row per fighter per completed tick to ML2100_TRACE_PATH.
+    $env:ML2100_TRACE_PATH = $tracePath
     $logPath = Join-Path $sourceDir "$name-run.log"
     Push-Location $sourceDir
     try {
@@ -44,14 +44,14 @@ if (-not $SkipTrace) {
         if ($LASTEXITCODE -ne 0) { throw "openomf replay failed (exit $LASTEXITCODE); see $logPath" }
     } finally {
         Pop-Location
-        Remove-Item Env:\OMF3K_TRACE_PATH -ErrorAction SilentlyContinue
+        Remove-Item Env:\ML2100_TRACE_PATH -ErrorAction SilentlyContinue
     }
 }
 if (-not (Test-Path -LiteralPath $tracePath)) { throw "No trace was written: $tracePath" }
 Write-Host "Trace: $tracePath"
 if ($TraceOnly) { exit 0 }
 
-if (-not (Test-Path -LiteralPath $viewerExe)) { throw "Build omf3d_prototype first: $viewerExe" }
+if (-not (Test-Path -LiteralPath $viewerExe)) { throw "Build ml2100_prototype first: $viewerExe" }
 Push-Location $projectRoot
 try {
     & $viewerExe --source-replay-check $tracePath
@@ -68,7 +68,7 @@ try {
         cmd /c "`"$viewerExe`" --source-replay `"$tracePath`" --capture-tick $tick >nul 2>&1"
         if ($LASTEXITCODE -ne 0) { throw "Capture failed at tick $tick (trace ends at tick $last)." }
         $out = Join-Path $tickDir "$name-$tick.bmp"
-        Copy-Item -LiteralPath (Join-Path $captureDir 'omf3d_source_replay_capture.bmp') -Destination $out -Force
+        Copy-Item -LiteralPath (Join-Path $captureDir 'ml2100_source_replay_capture.bmp') -Destination $out -Force
         Write-Host "Captured: $out"
     }
 } finally {
