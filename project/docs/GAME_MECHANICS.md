@@ -1,6 +1,6 @@
 # Mecha Link 2100: game mechanics for the robot design team
 
-Version 0.9, 2026-11-17 (v0.8 plus section 13: geometry, arenas, 17 candidates). Replaces the external "Robot Fighting Game: Game Design Document" v0.7, which is kept only as a source. This document is shared with the external robot design team and is developed jointly. Sections marked **Fixed** come from the project's combat rules and need project agreement to change. Sections marked **Open** are for the design team to propose.
+Version 1.0, 2026-11-24 (v0.9 plus the approved rig and damage-region decisions in section 4: the struck part decides the slot, attack height only governs guarding, and the Legs effect covers any ground-plane locomotion; v0.9 was v0.8 plus section 13: geometry, arenas, 17 candidates). Replaces the external "Robot Fighting Game: Game Design Document" v0.7, which is kept only as a source. This document is shared with the external robot design team and is developed jointly. Sections marked **Fixed** come from the project's combat rules and need project agreement to change. Sections marked **Open** are for the design team to propose.
 
 Terms: robots are called **mechas** (working term). Names of mechas, including the 15 working names in v0.7, are placeholders until they pass a name clearance (section 9).
 
@@ -15,13 +15,13 @@ Terms: robots are called **mechas** (working term). Names of mechas, including t
 | Attributes | Power, Agility, Resistance, 1 to 10, 18 points | Kept. |
 | Special traits, power subtypes, special commands | As listed | Kept, with the limits in sections 5 to 7. |
 | Roster | 15 robots | 15 archetypes as a candidate pool. The release roster is about ten mechas plus a story boss. |
-| Super meter, special energy | None | Same. Stun is the only combat resource. |
+| Super meter, special energy | None | Same. Stun is the only combat-state resource; the flight budget and projectile pool are the two exceptions. |
 
 ## 2. Overview (Fixed)
 
 - Side-on 2D fighting plane, one against one. The game is 3D-rendered but plays on a fixed plane.
 - A match is a series of rounds. Each mecha has **health** and a separate **stun** value. A mecha loses a round when its health reaches zero. There are time limits, knockdowns, air hits, combos and a dramatic finish.
-- **Stun is the only combat resource.** There is no super meter, heat meter, rage or desperation mechanic, and none is planned. Any mechanic that behaves like one of these is out of scope.
+- **Stun is the only combat-state resource.** There is no super meter, heat meter, rage or desperation mechanic, and none is planned. Any mechanic that behaves like one of these is out of scope. **Decided 2026-11-26:** two limited pools are the only exceptions, a flight budget (2 s cumulative) and a shared projectile pool (6 charges, 1 s recovery each), both shown on the HUD.
 - Two rulesets use the same moves: `classic` (Story, Arcade) and `career` (Tournament, which adds component damage that carries between rounds and matches until repaired).
 
 Design goals (kept from v0.7):
@@ -50,13 +50,16 @@ Each mecha has **four components** that map onto four fixed slots. Each componen
 | Slot | Effect when Damaged, stronger when Critical | The design team names the part |
 |---|---|---|
 | Arms | Weaker punches | Manipulator, wings, ram, blade arm, ... |
-| Legs | Slower walking, jumping unchanged | Hind legs, thrusters, tail, ... |
+| Legs | Slower ordinary player-controlled ground-plane movement, whatever the locomotion (walking, hovering, rolling, slithering); jumping unchanged | Hind legs, thrusters, drive wheel, tail, ... |
 | Torso | More damage taken | Armour core, power plant, shield generator, ... |
 | Head | Own stun lasts longer | Sensor array, optical emitters, cannon, ... |
 
 Rules:
 - **No move is ever removed.** A Critical component weakens a mecha, it never disables a button.
-- Hits are assigned to slots by hit height: low to legs, mid to torso, high to head and arms. The design team can propose which slot a given attack or body part feeds, within this rule.
+- **The struck part decides the slot.** Every joint of the rig belongs to exactly one of the four slots (the root belongs to the torso), and a hit on a part damages that part's slot. One physical part may serve several functions (a wing that is also a forelimb) without belonging to several slots. The design team assigns every part to a slot; the assignment is fixed and does not change with pose or attack (for example a coiling snake keeps the same region for each segment).
+- **Attack height is separate.** Low, mid and high attacks decide guarding and other height-dependent interactions. They do not choose the damaged slot: a low attack that strikes a lowered arm blade satisfies the low-attack guard rules and damages the arms.
+- The Legs effect applies to ordinary player-controlled ground-plane movement only. It does not change jumping, powered flight, scripted attack displacement or forced movement such as knockback.
+- Several limbs or segments may share a slot (four arms, eight legs) with their own collision shapes. There is no per-limb damage meter and no division of damage by the number of limbs; use armour and exposure for vulnerability.
 - Damage persists until repaired in `career`. Temporary effects (stuns, electronic faults) end during the fight without repairing damage.
 - Armour and exposure are per-mecha tuning: an armoured component takes more hits before it changes state; an exposed one less. They are not new rules.
 - Targets, measured later: component damage in 20 to 40% of `career` fights, at least one Critical component in under 10%, none in over 60%; several Criticals in one fight are exceptional.
@@ -198,7 +201,7 @@ For each mecha the design team supplies:
 
 **Arenas and gravity (proposed, not decided).** Earth (1 g), Mars (about 0.378 g) and Moon (about 0.165 g), one command set. A descent module gives a minimum fall acceleration of 0.7 g so low-gravity jumps stay readable. Flight is capped at the height of a standard jump (2 m is a proposal, the arena length 30 m too). Low levitation is up to 0.20 m.
 
-**Rules the project cannot accept as written (needs your input).** The regulation's **2 s flight budget** and **shared pool of 6 projectile charges** act as limited resources, while the project's rule is that stun is the only resource. Proposed fix: express both as per-move recovery and cooldowns, with no pool and no HUD counter. If the team needs a pool, bring the case and the project will decide. Banned in the regulation and kept: energy beams, grenades, warheads and impact, proximity or command detonation; secondary explosions from damage are allowed. Rule enforcement should be deterministic (an illegal design fails validation) rather than penalties in play.
+**Limited resources (decided 2026-11-26).** The regulation's **2 s flight budget** and **shared pool of 6 projectile charges** (1 s recovery each) are accepted as written and shown on the HUD. They are the only exceptions to "stun is the only combat resource"; heat, overclock, rage and desperation stay rejected. Open: HUD design. Banned in the regulation and kept: energy beams, grenades, warheads and impact, proximity or command detonation; secondary explosions from damage are allowed. Rule enforcement should be deterministic (an illegal design fails validation) rather than penalties in play.
 
 **Other open points the team is asked to settle:** how the descent rule affects hitstun, throws, air combos and knockdowns; the physical reference point for measuring flight height; oblique and combined propulsion; simultaneous shots; the "Shield" and "Energy Shield" naming; whether Explosive attacks are consistent with the banned-explosives list (Forge Ape and the pterosaur carry that subtype); and the regulation's count (still 15 candidates, still lists the replaced drone and bomber).
 

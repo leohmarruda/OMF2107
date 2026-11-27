@@ -1,5 +1,7 @@
 # Shadow editable silhouette blockout
 
+> **Private placeholder.** These references derive from the original game's robots. Under the independent-game decision (2026-11-11) they are scaffold material only, never a source for production art or a distributed build. See the derivation rule in [REBRAND_CHECKLIST.md](../../../docs/REBRAND_CHECKLIST.md).
+
 The [glTF model](shadow-blockout.gltf) is a standalone, editable first pass
 derived from the [approved Shadow front, back, and side views](../canonical/README.md).
 It contains 99 named mesh parts and 1,160 triangles. The [generator](build.py)

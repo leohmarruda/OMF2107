@@ -1,6 +1,6 @@
 # Robot modeling references
 
-Only Jaguar and Shadow are in the current 3D modeling scope.
+Only Jaguar and Shadow, the two scaffold mechas, are in the current 3D modeling scope. The 17 candidate mechas have draft rigs in `roster_rigs/` (design-team seed data, not approved) and are described in `../docs/roster/`.
 
 | Robot | Approved three-view set | Accepted prototype blockout | Earlier concepts |
 | --- | --- | --- | --- |

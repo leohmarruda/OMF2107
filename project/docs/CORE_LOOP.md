@@ -5,14 +5,14 @@ One-page summary of how a session plays. Sources of truth: `DEVPLAN.md` (directi
 ## Moment to moment (a match)
 
 - Fixed side-on fight plane. Camera and stage geometry add depth; they never change left/right inputs (spec §3, §4.1).
-- Hits come from authored shapes, not mesh overlap. Stun, knockdowns, air hits, combos and a dramatic finish are in scope (spec §4.1).
-- **Stun is the only combat resource.** No heat, overclock, rage or desperation meter.
+- Hits come from authored shapes, not mesh overlap. Stun, knockdowns, air hits, combos and a dramatic finish are in scope (spec §4.2).
+- **Stun is the only combat-state resource.** No heat, overclock, rage or desperation meter. The only exceptions are the flight budget and the shared projectile pool.
 - Simulation runs on a fixed tick (the OpenOMF tick while it is the scaffold; the final tick model is recorded at M1); presentation targets 60 fps, including damage effects.
 - AI obeys the same rules as the player. Difficulty changes decision quality and reaction allowance, never hidden damage bonuses (spec §4.2).
 - All modes share move definitions. Match rules come from a named ruleset, shown before the fight:
   - `classic` (Story, Arcade): the game's base rules, seeded from the OpenOMF measurements. Arcade adds its tune-up multipliers as disclosed pre-match conditions.
-  - `career` (Tournament): `classic` plus region damage in four regions (arms, legs, torso, head) and three states (Operational, Damaged, Critical), with numeric effects shown in the HUD and no move ever removed. Low hits damage legs, mid hits the torso, high hits head and arms. Damage carries between rounds and between matches until repaired; the pre-match screen shows the opponent's regions.
-- Destruction finishers only in the last round, and only when the finishing mecha is in good condition (no Critical region in `career`; in `classic`, every round won without losing one, each ended with at least 50% health). The AI follows the same rule, and its destructions play in full.
+  - `career` (Tournament): `classic` plus component damage in four components (arms, legs, torso, head) and three states (Operational, Damaged, Critical), with numeric effects shown in the HUD and no move ever removed. A hit damages the component of the part it strikes; attack height only matters for guarding. Damage carries between rounds and between matches until repaired; the pre-match screen shows the opponent's components.
+- Destruction finishers only in the last round, and only when the finishing mecha is in good condition (in `career`: no Critical component, and the arms or legs the finishing move uses are Operational; in `classic`, every round won without losing one, each ended with at least 50% health). The AI follows the same rule, and its destructions play in full.
 
 ## One session (all modes)
 

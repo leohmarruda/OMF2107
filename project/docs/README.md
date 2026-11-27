@@ -3,13 +3,17 @@
 Mecha Link 2100 is an independent game inspired by One Must Fall 2097. Older files still use the working names (OMF2107, HAR) until the rename sweep (R22).
 
 - [Development plan](DEVPLAN.md) — the single plan: target, current state, milestones M0 to M7, phases, task register with acceptance checks, rights checkpoint and risks.
+- [Scope and rulesets](SCOPE_AND_RULESETS.md) — one page: what is in scope, which ruleset each mode uses, what is shared, feature tiers.
 - [Game specification](GAME_SPEC.md) — v0.4: the independent game, its modes, rules and acceptance gates.
 - [Core loop](CORE_LOOP.md) — one-page session and career loop, with open questions.
 - [Feature list](FEATURES.md) — modes, combat, content and platform with milestone and state, plus known doc conflicts.
 - [Controls](CONTROLS.md) — default keyboard, gamepad, menu and story-window bindings as found in code.
 - [Combat upgrade](COMBAT_UPGRADE.md) — proposal: four attack buttons, S1+C1 grab, components, robot attributes, special traits and subtypes, roster archetypes.
-- [Game mechanics](GAME_MECHANICS.md) — v0.8, for the external robot design team: what is fixed, what is open, robot template and archetypes. Supersedes their v0.7 file.
+- [Game mechanics](GAME_MECHANICS.md) — v1.0, for the external robot design team: what is fixed, what is open, robot template and archetypes. Supersedes their v0.7 file.
 - Design team documents (received 2026-11-17, the English guide is kept as `MECHA_DESIGN_GUIDE_V1.5.txt`; the geometry model and regulation were in Portuguese and are not kept): geometry model v0.1, technical and environmental regulation v0.5 (arenas, gravity, flight, projectiles) and mecha design guide v1.5 (17 candidate mechas, art and deliverables). Their status and open points are in `DEVPLAN.md` and `GAME_MECHANICS.md` §13.
+- [Rig schema questions](RIG_SCHEMA_DESIGN_TEAM.md) — for the design team: the approved slot-mapping decisions and the per-mecha data needed to lock the rig schema.
+- [Blockout style brief](BLOCKOUT_STYLE_BRIEF.md) — draft for approval: the blockout look, palette roles, materials, damage states, triangle budget.
+- [Roster audit](roster/README.md) — audit of the 17 candidate mechas: master audit, roster reference and matrix (CSV), risk register, decisions and roadmap. Conceptual, nothing approved.
 - [Arcade mode](ARCADE_MODE.md) — ladder flow, newscast, hangar, tune-ups, implemented vs missing.
 - [Balance and tuning](BALANCE.md) — formulas, difficulty, tune-up values, rules and a tuning log.
 - [Original One Must Fall 2097 reference](OMF2097/README.md) — private dev-only comparison material (local, gitignored): never a source of names, art or text for the game.

@@ -9,7 +9,7 @@ Milestones (RP, re-planned 2026-11-07): M0 2026-11-20, M1 2027-01-22, M2 2027-03
 | Feature | Ruleset | Milestone | State |
 |---|---|---|---|
 | Story (about ten routes, boss conclusion, per-pilot endings) | `classic`; no economy, upgrades or damage | spec §6; RP M4 (Ari), M6 (rest) | Ari route built in the original game's world (`ari.story`, 266 scenes, passes story_check); text to be rewritten for the new setting (R23, M4) |
-| Arcade / One Player | `classic` plus disclosed tune-ups | RP Phase 4 playtest; DP D04 (P1) | Playable ladder for Ari, placeholder dialogue. See `ARCADE_MODE.md` |
+| Arcade | `classic` plus disclosed tune-ups | RP Phase 4 playtest; DP D04 (P1) | Playable ladder for Ari, placeholder dialogue. See `ARCADE_MODE.md` |
 | Tournament career | `career`; Model A; insolvency is game over | RP M3 (short bracket), M6 (full career); DP D05 | Not started |
 | Training | Both | D03 (P1, task register) | Not audited |
 | Options + key remapping | n/a | RP Phase 4 / M4; DP D07 (P1) | Not audited |
@@ -20,8 +20,8 @@ Milestones (RP, re-planned 2026-11-07): M0 2026-11-20, M1 2027-01-22, M2 2027-03
 ## Combat
 
 - Fixed side-on plane, authored hit shapes, stun, knockdown, air hits, combos, dramatic finish, learnable hazards.
-- Destruction finishers only in the last round and only when the finisher is in good condition, in every mode (R15). In `classic`: every round won, none lost, each ended with at least 50% health. The AI follows the same rule and its destructions play in full.
-- **Stun is the only combat resource** (no heat; #7 rejected).
+- Destruction finishers only in the last round and only when the finisher is in good condition, in every mode (R15). In `career`: no Critical component, and the arms or legs the finishing move uses are Operational. In `classic`: every round won, none lost, each ended with at least 50% health. The AI follows the same rule and its destructions play in full.
+- **Stun is the only combat-state resource** (no heat; #7 rejected). Exceptions: the flight budget and the shared projectile pool (decided 2026-11-26).
 - Four attack buttons (S1, S2, C1, C2) and a universal S1 + C1 grab with an escape window; three standard special-command families (decided 2026-11-17; R24, M1 spike, M2). State: not built; the prototype still has one punch and one kick.
 - Mecha attributes Power, Agility, Resistance (1 to 10, 18 points), authored per mecha (R25, M2).
 - Five special traits (camouflage, counter, flight, modular weapons as a fixed move set, energy shield) and twelve power subtypes acting through stun and component damage only (R26, M2 first traits, M5 to M6 the rest).
@@ -36,7 +36,7 @@ Milestones (RP, re-planned 2026-11-07): M0 2026-11-20, M1 2027-01-22, M2 2027-03
 | Feature | # | Milestone | Task |
 |---|---|---|---|
 | Component damage (the four regions, named after each mecha's anatomy): 4 components x 3 states, stun-centred numeric effects, no move removal, carried between rounds | #1 | M3 | R02, R27 |
-| Height-based region targeting; pre-match scouting | #13 | M3 | R03 |
+| Component targeting by the struck part; pre-match scouting | #13 (height rule superseded 2026-11-24) | M3 | R03 |
 | Destruction finishers: last round only, finisher in good condition | n/a | M3 (gate), M5 to M6 (sequences) | R15 |
 | Damage visuals in both looks, no hurtbox change | #22 | M1 spike, M3 | R04, R05 |
 | Repair ladder: full, patch, fight damaged; insurance | #2 | M3 | R06 |
@@ -66,7 +66,7 @@ Windows first, Linux where practical. 60 fps presentation in both looks, damage 
 ## Known doc conflicts (items 1, 5 and 6 are resolved; keep until the R14 re-check at M1)
 
 1. **First slice.** Resolved 2026-11-07: Ari's route is the first complete story slice; Crystal vs Christian moves to Phase 4.
-2. **Mecha count.** Reset 2026-11-11: about ten standard mechas plus a story boss, an original roster whose size is set by the roster plan (checklist D2), not by the original game's eleven.
+2. **Mecha count.** Reset 2026-11-11: about ten standard mechas plus a story boss, an original roster whose size is set by the roster plan (DEVPLAN M0 and the roster audit in `roster/`), not by the original game's eleven.
 3. **Arcade and Training milestones.** Partly resolved 2026-11-07: Arcade's ruleset is decided and its live playtest sits in Phase 4. Training still has no milestone of its own.
 4. **Content rating.** Spec/RP include consensual adult romance and fanservice frames with consent and skip required; no rating review is stated.
 5. **Faithful remake vs Reimagined.** Resolved 2026-11-07 (Reimagined), superseded 2026-11-11: the game is independent, with OpenOMF as a scaffold and measured baseline. The spec was rewritten (v0.4).

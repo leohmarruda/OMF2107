@@ -1,5 +1,7 @@
 # Jaguar front-view redesigns
 
+> **Private placeholder.** These references derive from the original game's robots. Under the independent-game decision (2026-11-11) they are scaffold material only, never a source for production art or a distributed build. See the derivation rule in [REBRAND_CHECKLIST.md](../../../docs/REBRAND_CHECKLIST.md).
+
 For designs closer to the original robot, see the [five faithful revisions](faithful-v2/README.md).
 
 Five image-to-image concept variants based on Jaguar's original mostly frontal

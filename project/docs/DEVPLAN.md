@@ -22,7 +22,7 @@ combat as its foundation. Decisions taken:
 | --- | --- |
 | Foundation first | **Revised 2026-11-11:** the OpenOMF measurements are the starting baseline for the `classic` rules, not a target to match. The M2 gate is a data-free duel of two new robots whose differences from the baseline are all recorded decisions (see "Independence"). New mechanics are deltas on that baseline. |
 | Three modes | Story, Tournament and Arcade. Training stays as a support tool. Local Versus moves to "Later decisions". |
-| Combat resource | **Stun only**, as in the original. No heat, overclock, rage or desperation meter (#7 and #27 rejected). |
+| Combat resource | **Stun only**, as in the original. No heat, overclock, rage or desperation meter (#7 and #27 rejected). **Amended 2026-11-26:** a flight budget and a shared projectile pool are allowed as the only exceptions (see "Limited resources in the design team's rules"). |
 | Combat inputs and mecha data | **Decided 2026-11-17** (see [COMBAT_UPGRADE.md](COMBAT_UPGRADE.md), [GAME_MECHANICS.md](GAME_MECHANICS.md)): four attack buttons (S1, S2, C1, C2); universal grab S1 + C1; three standard special-command families; per-mecha attributes Power, Agility, Resistance (1 to 10, 18 points); five special traits; twelve power subtypes; the four regions are called components. Health, stun, rounds and timers are unchanged from `classic`. Still stun only: thermal is a flavour, not a meter. |
 | Design team documents | **Received 2026-11-17** (the English design guide is kept as `MECHA_DESIGN_GUIDE_V1.5.txt`; the geometry model and the regulation were in Portuguese and are not kept; all summarised in `GAME_MECHANICS.md`): the geometry model v0.1 (geometry), the technical and environmental regulation v0.5 (arenas, gravity, flight, projectiles, enforcement) and the mecha design guide v1.5 (17 mecha candidates, art priorities, deliverables). All three are proposals; where they disagree with this plan, this plan wins until agreed. The regulation is stale against the guide (15 vs 17 candidates). |
 | Story rules | Story fights use the `classic` ruleset: no economy, no upgrades, no localized damage. Story keeps its own fail-forward (a loss either changes the route or ends in a game-over ending, depending on chapter and state). |
@@ -84,7 +84,7 @@ reputation (§7), accessibility (§8).
 | Foundation | #11 fixed HAR signatures and physics-fidelity baseline | M2 (parity) |
 | Core 1 | #1 three-state localized damage; #2 repair, preparation and insurance economy (Model A); #3 fail-forward in Tournament; #22 damage visuals (part of #1's presentation); a minimal form of #10, sponsor support offers, because sponsors are the main resource against insolvency | M3 career core |
 | Core 2 | #5 personality AI with bounded rule-based adaptation; #4 rivals that remember (= D06); #10 full sponsors with agendas and demands; #16 contract conditions; #17 circuit rankings | M6, Tournament |
-| Adopted 2026-11-09 | #13 limb targeting, through height-based region mapping (no new input); pre-match scouting of the opponent's region damage; destruction finishers gated by condition (see "Finishers"); one personality profile per opponent before M4 (R10a) | M3 to M4 |
+| Adopted 2026-11-09 | #13 limb targeting, through the struck part's component (the original height-based mapping was superseded 2026-11-24; no new input); pre-match scouting of the opponent's region damage; destruction finishers gated by condition (see "Finishers"); one personality profile per opponent before M4 (R10a) | M3 to M4 |
 | Selective | #24 broadcast and public reputation; #24a spectator hype | Decide after the M3 playtest |
 | Deferred | #6 hybrid tournament simulation; #8 three-axis relationships; #15 new arena engineering; #19 illicit technology as items; #20 modular parts beyond the upgrade list; #24b native affinity | Post-release or never |
 | Rejected | #7 heat and overclock (stun only); #24c jury-rigged repair (retired 2026-11-07); #14 emergency power rerouting (2026-11-09: needs new input and UI without heat, small gain); #25 learned Shadow AI; #27 desperation window; #29 transformation; #30 neural stress penalties; #31 persistent injury roster | Not planned |
@@ -115,14 +115,18 @@ Rules for the `career` layer:
   | Region | Damaged | Critical | Existing hook |
   | --- | --- | --- | --- |
   | Arms | Punches deal -10% damage | -20% | Damage-dealt multiplier (as Arcade `power`, `har.c`) |
-  | Legs | Walk speed -10%; jump unchanged, so combos and juggles keep working | -20% | Walk-speed multiplier (as Arcade `speed`) |
+  | Legs | Ground-plane movement speed -10% (walk, hover, roll or slither); jump unchanged, so combos and juggles keep working | -20% | Movement-speed multiplier (as Arcade `speed`); flight, scripted attack displacement and knockback unaffected |
   | Torso | Takes +10% damage | +20% | HP or damage-taken multiplier (as Arcade `armor`) |
   | Head | Own stun lasts slightly longer | Clearly longer | New code |
 
-- Hits are assigned to regions by hit height: low hits go to legs, high hits to head and arms, mid hits to torso.
-  This gives limb targeting (#13) without a new input. The mapping is authored data, not mesh contact. **Caveat
-  (checked 2026-11-11):** today's `hit=side,height,damage` height is one of three hard-coded constants in the
-  prototype (`main.c:248-250`), not derived from hit geometry, so R03 must author a height per move in the data pack.
+- **Revised 2026-11-24:** hits are assigned to regions by the struck part: every rig joint belongs to exactly one
+  region, so a hit on a part damages that part's region. Attack height (low, mid, high) no longer chooses the region; it
+  still drives guarding and other height-dependent interactions. This gives limb targeting (#13) without a new input.
+  The legs effect is slower ordinary ground-plane movement in any locomotion mode (walking, hovering, rolling,
+  slithering). **Caveat (checked 2026-11-11):** today's `hit=side,height,damage` height is one of three hard-coded
+  constants in the prototype (`main.c:248-250`) and carries no struck part, so R03 must resolve the struck part from hit
+  geometry or author it per move in the data pack. (Earlier rule, superseded: low to legs, mid to torso, high to head
+  and arms.)
   How "high" splits between head and arms is still to define.
 - **Region damage carries between rounds of the same match** (so the last round differs from the first) and between
   matches until repaired (decided 2026-11-09).
@@ -376,9 +380,9 @@ Compared with the plan of 2026-11-06, the career core adds one phase and moves t
 | Attribute mapping | How a mecha's Power, Agility and Resistance (1 to 10) feed the health, stun, damage and speed formulas in `BALANCE.md`, and how pilot stats combine with them (R25) | Before the first new mecha is balanced (M2) |
 | Four-button engine cost | How much of OpenOMF's input path and move data must change for S1, S2, C1, C2 and the S1 + C1 grab; whether the prototype keeps one punch and one kick until M2 (R24) | M1 spike |
 | Trait order | Which traits ship in the first slice (flight and camouflage are the costliest to make fair) and in which batch the rest follow (R26) | M2 planning |
-| Limited resources in the design team's rules | The regulation gives each mecha a 2 s cumulative flight budget and a shared pool of 6 projectile charges (1 s recovery each), and says neither is "a bar". Options: (a) express both as per-move recovery and cooldowns with no pool or HUD counter (**recommended**, keeps "stun only"); (b) accept them as fixed per-move rules shown on the HUD and amend the combat resource decision (#7, #27 stay rejected). Needs a ruling before R26 and R29 | M1 |
+| Limited resources in the design team's rules | **Decided 2026-11-26: option (b).** Keep a flight budget (regulation: 2 s cumulative) and a shared projectile pool (regulation: 6 charges, 1 s recovery each), both shown on the HUD. This amends the combat resource decision: stun stays the only *combat-state* meter, flight and projectile pools are the two permitted exceptions; heat, overclock, rage and desperation (#7, #27) stay rejected. Values 2 s and 6 charges confirmed 2026-11-26; `GAME_MECHANICS.md` and `GAME_SPEC.md` updated to match. Open: HUD design. Unblocks R26, R29 and R30 | M1 |
 | Arenas and gravity | Whether Earth, Mars and Moon gravities ship; whether the MUD (0.7 g minimum fall) is one rule; MUD interaction with hitstun, throws, air combos and knockdowns (open in both docs); standard jump height (proposed 2 m) and arena length (proposed 30 m). Plan so far: about five original arenas, each with one hazard | M1 spike, M2 |
-| Roster selection | Which of the 17 candidates make the roughly ten launch mechas and the boss; attributes for Tripod, Mantis and Monowheel; reassess Manta Skimmer and Pterosaur Striker (inherited values); name clearance for all names (checklist D2) | M2 planning (briefs before R16) |
+| Roster selection | Which of the 17 candidates make the roughly ten launch mechas and the boss (audit, risks and recommendations in [roster/](roster/README.md)); attributes for Tripod, Mantis and Monowheel; reassess Manta Skimmer and Pterosaur Striker (inherited values); name clearance for all names (checklist D2) | M2 planning (briefs before R16) |
 | Setting | World, year, organisations and the tournament frame for the new story (checklist D4, R23) | M1 |
 | Scaffold | Keep OpenOMF as a dev-only comparison mode, or retire it and the unused upstream code once `fightcore` covers the game. Code that stays keeps its MIT notice | Review at M2 and M5 |
 | OMF Battlegrounds review | Check OMF Battlegrounds for ideas worth adapting (mechanics, tools, lore elements). Battlegrounds is Rob Elam's and off limits for code, assets, design documents and lore without his agreement (`RIGHTS.md`), so this is a review for inspiration only. Each candidate goes through the rights check and the ledger before use; lore items are checked against `lore/LORE_v2.md`. Added 2026-11-09 | Proposed: M1 (output: a short note listing what to adopt, adapt or skip) |
@@ -433,8 +437,49 @@ Compared with the plan of 2026-11-06, the career core adds one phase and moves t
   document for the external design team.
 - 2026-11-17: Three design team documents received (geometry v0.1, technical and environmental regulation v0.5,
   mecha design guide v1.5 with 17 candidates). Compatible with the four-button, four-component, trait and subtype
-  decisions. Open: the flight budget and projectile pool as limited resources (against "stun only"), gravity arenas and
+  decisions. Flight budget and projectile pool decided 2026-11-26 (kept, as exceptions to "stun only"). Open: gravity arenas and
   the MUD, roster selection. Tasks R28 to R30 added; `GAME_MECHANICS.md` raised to v0.9.
+- 2026-11-24: Rig schema decisions approved by the project owner (draft schema and 17 draft rigs, R16/R27):
+  - Four regions per mecha, every joint in exactly one (root in torso); one physical part may serve several functions
+    without belonging to several regions.
+  - Wing-forelimbs (Pterosaur Striker) are wholly arms, ground-contact parts included, with no flight penalty from arms
+    damage. All four Arena Goliath arms are one arms region. All eight Widow Engineer legs are one legs region, with
+    vulnerability tuned by armour and exposure, not per-leg meters. The Raptor Fang tail moves from torso to legs.
+  - The legs effect is now slower ordinary player-controlled ground-plane movement in whatever locomotion the mecha has
+    (walking, hovering, rolling, slithering); jumping, powered flight, scripted attack displacement and knockback are
+    untouched.
+  - Viper Coil uses a fixed, non-overlapping partition: front fang assembly arms, rear tail and locomotion chain legs,
+    middle segments torso, sensor head head; no reassignment while coiling.
+  - **Supersedes hit-height region assignment.** The region that takes damage comes from the struck part's fixed joint
+    region. Attack height (low, mid, high) still governs guarding and other height-dependent interactions but no longer
+    picks the region (a low hit on a lowered Mantis Reaver scythe damages arms, not legs). R03 changes accordingly.
+  - `GAME_MECHANICS.md` raised to v1.0 for the section 4 changes; `rig.json` (Jaguar and Shadow) now has a
+    `target_regions` section.
+  - Not approved: the placeholder skeletons, pivots, limits, rest poses, dimensions, flight feasibility, armour and
+    exposure values, Viper coiling collisions, balance. These need the per-mecha submissions.
+- 2026-11-26: Flight budget (2 s) and shared projectile pool (6 charges, 1 s recovery) kept, shown on the HUD, as the
+  only exceptions to "stun only" (decision log row "Limited resources in the design team's rules").
+- 2026-11-26/27: First draft data for Rhino Bastion, Panther Wraith and Forge Ape (project proposal, not approved):
+  hurtbox parts, pushboxes, mesh dimensions, blockout glTFs and 16 timed moves each, in `robots/roster_rigs/`,
+  `roster_moves/` and `roster_meshes/` (see `roster/06_THREE_MECHA_DATA_PACKAGE.md`; generated by
+  `robots/author_three_mechas.py`, checked by `validate_moves.py`).
+- 2026-11-27: Answering the design team's M1.24 probe (`Mecha_Link_2100_M1.24_Projected_Matchup_Probe.zip`):
+  - **Guard class is set per hitbox**, not per move (Rhino's Bulwark slam is high on the ram, low on the forelimbs); a
+    move's `guards` list is a summary. Decided by the project owner.
+  - **Forward-swing axis (R16 multi-axis joints, first step):** `limits_extra` in the rig schema adds a second rotation
+    axis per joint. The three mechas' shoulders, hips and Rhino front roots get an x axis (proposed limits: shoulders
+    -0.7 to 1.75 rad, hips -0.5 to 1.2 rad, Rhino front roots -0.5 to 1.0 rad). Needs design-team and mechanical review.
+  - **Joint-correct stances (M1.24 item 2):** crouch is a pelvis drop (`translate:y` pose key) with two-joint IK on every
+    leg so the feet stay planted; air is a whole-body lift with the legs unchanged. The seed leg limits cap the crouch
+    drop at 0.22 m (Rhino), 0.46 m (Panther) and 0.56 m (Forge), shallower than the first draft assumed; deeper needs
+    wider knee and hip limits. Keyframes are now full poses (stance base plus striking joints).
+  - **Root motion, per-frame shapes, 3D swept probe, golden fixtures (M1.24 items 1, 4, 6):** moves with `travel_m`
+    advance the root through `translate:z`; `move_frames.py` samples pose, hitboxes and hurtbox parts at any frame;
+    `contact_probe.py` runs 1,152 swept cases in true 3D (3 defender stances, 4 spacings) into
+    `roster_moves/contact_matrix_3d.csv`; `golden_fixtures.json` holds 18 fixtures (contact, whiff, guard-region per
+    directed pairing) checked by `test_contact.py`. Defender is static; the strike is not swept during startup.
+  - Still open from M1.24: jump arcs, walls, grab contacts, hitstop (G4), self-collision (G1), a moving defender.
+    `playtest_reach.py` still samples only primary axes, so it ignores the new `limits_extra`.
 
 ## Phase 0: decisions and spikes (2026-11-09 to 2026-11-20)
 
@@ -445,7 +490,7 @@ Compared with the plan of 2026-11-06, the career core adds one phase and moves t
 | Spike A: read `src/game/` rule code, list what it reads from AF, BK and game state | Done 2026-11-05 |
 | Pipeline audit (P0 in `HAR_PIPELINE.md`) | First pass done; finish |
 | Reimagined scope and ruleset note (R01): rulesets, which mode uses which, feature tiers | Short note committed; spec update scheduled (R14) |
-| Blockout style brief: primitives, bevels, palette per HAR, materials and damage shader, so the blockout ships as a finished look; two reference renders | One-page brief |
+| Blockout style brief: primitives, bevels, palette per HAR, materials and damage shader, so the blockout ships as a finished look; two reference renders. **Drafted 2026-11-24:** [BLOCKOUT_STYLE_BRIEF.md](BLOCKOUT_STYLE_BRIEF.md), awaiting approval; reference renders not yet made | One-page brief |
 | Draft rig schema v0 (P1): units, origin, axes, core chain names, appendage types, sockets, region IDs, tolerances for `har_check` | Draft committed; locked at M1 after R16 |
 | Optional Spike B (Remastered harness as reference only) | Notes, only if time allows |
 
@@ -556,9 +601,9 @@ evidence and actual effort.
 
 | ID | Task | Pri | Phase | Acceptance |
 | --- | --- | --- | --- | --- |
-| R01 | Reimagined scope and ruleset note: `classic` and `career`, mode mapping, feature tiers | P0 | 0 | Committed; no contradiction with this plan |
+| R01 | Reimagined scope and ruleset note: `classic` and `career`, mode mapping, feature tiers. **Written 2026-11-24:** [SCOPE_AND_RULESETS.md](SCOPE_AND_RULESETS.md) (not yet committed) | P0 | 0 | Committed; no contradiction with this plan |
 | R02 | Region damage model: 4 regions, 3 states, carried between rounds and matches, thresholds and effects as data (table in "Rulesets") | P0 | 3 | Every effect has a HUD signal and a counterplay; validator rejects missing entries |
-| R03 | Hit-to-region mapping by hit height; pre-match scouting of opponent regions | P0 | 3 | Same inputs give the same regions in replay; testers can predict where damage goes and aim for a region on purpose |
+| R03 | Hit-to-region mapping by the struck part's fixed joint region (approved 2026-11-24; attack height only drives guarding); pre-match scouting of opponent regions. **Spike 2026-11-24:** `robots/region_resolve.py` (forward kinematics, nearest bone, deeper joint wins ties) and `robots/test_region_resolve.py` (8 tests, all pass) show the rule works on the rigs: the six R03 cases below that concern regions pass, and every joint of all 18 rigs resolves to its own region. Not yet possible in the code: the prototype's hit record has only a per-attack constant height (`main.c:248-250`, logged and read back for story scratches only), its live sim checks horizontal reach and a y gap, and the engine's sprite contact point is a screen pixel with no joint. So the resolver needs per-frame joint positions (forward kinematics from `rig.json` plus the pose catalog) and a contact point per attack, or a struck-part field authored per move in the data pack as a fallback. Move height categories live only in binary `.AF` files, not in text data. Open: bone radii, wide torso and pelvis volumes, hits exactly at a joint | P0 | 3 | Same inputs give the same regions in replay; testers can predict where damage goes and aim for a region on purpose. Tests: a low strike on an arms part (lowered Mantis scythe) damages arms and obeys low guard; four arms share one region; eight legs share one region; Raptor Fang tail contact damages legs; hover, roll and slither slow under legs damage; Viper Coil region ids stay fixed while coiling |
 | R04 | (HAR_PIPELINE P10) Damage parts per "Damage parts": frame and plates, generated blockout variants, authored mesh plates with inner frame and patch variants, debris, sparks and smoke, both looks | P0 | 1 (spike), 3 | All 12 region states plus patched; no hole when a plate is removed; masks unchanged across states; meets the engine table; readable at fight-camera distance |
 | R05 | Sorted transparency pass in the renderer | P0 | 1 | Sparks, smoke and Shadow's trails draw correctly; frame-time gate holds |
 | R06 | Repair ladder, insurance, persistent purse (Model A), insolvency game over | P0 | 3 | Each option shown with cost and effect before buying; all repair choices are sometimes rational in playtest; the HUD warns before a match that could end the career |
@@ -571,7 +616,7 @@ evidence and actual effort.
 | R11 | Full sponsors and contracts with agendas and a refusal path | P1 | 6 | Each offer changes at least two systems; refusal always available |
 | R12 | Frame-time capture tool and scripted worst-case match | P0 | 1, then each milestone | p99 and median recorded per look on the minimum PC |
 | R13 | Permission request | Dropped 2026-11-11 | — | The independent game ships nothing that needs permission |
-| R16 | (HAR_PIPELINE P9) Rig schema stress test: design briefs, `rig.json` and generated blockouts for the planned roster plus the boss, appendages included; lock schema v1 | P0 | 1 | Every planned robot fits with no special cases; `check_rig` passes |
+| R16 | (HAR_PIPELINE P9) Rig schema stress test: design briefs, `rig.json` and generated blockouts for the planned roster plus the boss, appendages included; lock schema v1. **Progress 2026-11-24:** draft schema v0 ([robots/rig.schema.json](../robots/rig.schema.json)) and validator (`robots/validate_rig.py`); all 17 candidates have a draft rig in `robots/roster_rigs/` and all validate, with placeholder pivots and limits. Schema changes the stress test forced: appendage types `extra_leg`, `wheel`, `shell`; an `axis` on joint limits (snake and core yaw, wheel roll). **Design team seed data received and imported 2026-11-24:** pivots, one axis and range per joint, appendage names and QA tolerances for all 17 (`docs/roster/RIG_DESIGN_TEAM_RESPONSE_2026-11-24.md`, converted by script into `robots/roster_rigs/`; their frame was +X forward, ours is front -z). Proposed, not approved: no sign-off on sizes, pivots and ranges until 3D sketches; one axis per joint is a reduced-DOF rig (a joint may need more axes); armour and exposure are unset; their QA tolerances are geometry checks, not physics tolerances. Still open before the lock: real armour and exposure values, multi-axis joints (shoulders, hips, wings), the decision whether a joint may have several rotation axes, and per-joint review against the existing rigs | P0 | 1 | Every planned robot fits with no special cases; `check_rig` passes |
 | R17 | (HAR_PIPELINE P7) `har_check` v2: coordinates, ground contact, facing, contact sockets in hit masks per active frame, generated masks against measurements, self-intersection, mesh quality, deformation | P0 | 1 | Runs headless on both looks; fails on any defect beyond tolerance |
 | R18 | (HAR_PIPELINE P12) Solid-contact layer in the viewer: proxies from the blockout, depth separation, IK limb stops, hit-contact placement, foot planting, wall and floor stops | P0 | 2 | Penetration replay suite passes for every move, HAR pair and arena in both looks; at most 0.5 ms per frame; simulation, masks and replays unchanged |
 | R19 | (HAR_PIPELINE P11) Generated-artifact check in CI | P0 | 1 | Build fails if a committed generated file differs from regenerated output |
@@ -583,11 +628,14 @@ evidence and actual effort.
 | R24 | Four-button input and universal grab: S1, S2, C1, C2 in the input path (viewer, shared memory, OpenOMF settings, gamepad), S1 + C1 grab with escape window, the three special-command families, remapping | P0 | 1 (spike), 2 | Every button works standing, crouching and airborne; the grab is escapable and cannot be chained into an unescapable loop; remapping covers all six actions; `classic` parity checks run with the old scheme until the switch |
 | R25 | Mecha attribute data: Power, Agility, Resistance (1 to 10, 18 points) per mecha, mapped onto the formulas in `BALANCE.md`; validator for the budget | P0 | 2 | Two contrasting mechas differ visibly in speed, damage and toughness; the mapping and any deviation from the 18-point budget are recorded in the tuning log |
 | R26 | Special traits and power subtypes as data and rules: camouflage, counter, flight, modular weapons (fixed move set), energy shield; subtypes acting through stun and component damage only | P1 | 2 (first traits), 5 to 6 (rest) | Each trait has a visual signal, a counterplay and a bounded cost; no trait adds a resource or button; flight cannot evade indefinitely |
-| R27 | Component naming and anatomy mapping in `rig.json` and `har.json`: four slots per mecha with anatomy names, armour and exposure values | P0 | 1 | Every planned mecha fits the four slots with no special cases (part of R16) |
+| R27 | Target regions and anatomy mapping in `rig.json` and `har.json`: four slots per mecha (arms, legs, torso, head) with anatomy names, armour and exposure values. In the schema they are one `target_regions` section (it replaces the earlier separate `regions` and `components`); every joint, root included, belongs to exactly one region, so every part can be targeted. **Stress-test result 2026-11-24 (draft rigs, 17 candidates):** all fit the four slots. The strained cases were decided the same day (see the 2026-11-24 entry in the decision log): Pterosaur Striker wing-forelimbs all arms, Arena Goliath four arms one region, Widow Engineer eight legs one region, Raptor Fang tail in legs, Manta Skimmer, Monowheel Striker and Viper Coil use the generalised legs effect, Viper Coil has a fixed four-way partition | P0 | 1 | Every planned mecha fits the four slots with no special cases (part of R16); the mappings are decided (done); per-mecha production data replaces the placeholder skeletons, pivots, limits and armour and exposure values |
 | R28 | Geometry model as data: pushboxes, anatomy-following hurtboxes mapped to the four components, timed hitboxes with class and component, grab contact points, appendage rules, low, high, guard and anti-air coverage per mecha. Prototype first on three bodies at the extremes (small agile, wide low, tall long-reach), then serpent, bird and disc/manta | P0 | 1 (schema, via R16), 2 | No permanent unreachable body, no permanent appendage block, no interpenetration in the replay suite (see R18); every mecha passes the eight geometry tests in the geometry model v0.1 §9; results recorded |
 | R29 | Arena gravity and the MUD, if approved (see open decision): per-arena gravity, the descent rule, flight ceiling at standard jump height, tests repeated per gravity | P1 | 2 (decision), 5 | One command set works in every approved gravity; low gravity fights stay readable; flight cannot evade indefinitely; frame-time gate holds |
 | R30 | Tournament technical rules as deterministic rules, not penalties: banned explosives and energy beams, projectile and flight limits per the ruling above, enforcement list, per-candidate compliance checklist | P1 | 2 to 3 | Illegal designs fail validation instead of being punished in play; no rule adds a resource or button |
-| R14 | Update the spec, `FEATURES.md`, `CORE_LOOP.md`, `ARCADE_MODE.md` | Reopened 2026-11-09 (docs lag the plan) | 0 | No doc contradicts this plan; re-check at M1 |
+| R31 | Battle callouts: announcer voice cues for long combos (threshold from the combo bounds in `GAME_MECHANICS.md`) and flawless victory (round or match won with no damage taken), fired from `fightcore` events, never from the renderer. Text callout and HUD signal first (extends the inherited combo and "perfect round" text); voice lines only after C08 and the voice-scope decision (`GAME_SPEC.md` §open question on voice) | P2 | 4 (text, cues), 5 to 6 (voice) | Cue fires on the same frame in replay for the same inputs; every cue has a text equivalent and a mute option; no cue changes rules or numbers; `classic` parity checks pass with the flag off |
+| R32 | Stage finishers: arena-specific finishing moves (first the falling pit destruction in the Fire Pit arena), triggered by the R15 gate (last round, good-condition threshold), as data per arena with a camera and sound sequence | P1 | 2 (gate reuse, one prototype), 5 to 6 (more arenas) | Never fires outside the R15 gate; AI follows the same gate; sequence is skippable and does not alter match result or save state beyond the finisher flag; `classic` parity checks pass with the flag off; frame-time gate holds |
+| R33 | Damage reaction portraits: pilot portrait flashes briefly on the HUD when a fighter takes consecutive hits (threshold and display time as data, shared with the R31 combo bounds), with a reaction frame per portrait (hurt, heavy hurt) and a flash on region state change from R02. Driven by `fightcore` hit events, never by the renderer | P2 | 4 (HUD, first portraits), 5 to 6 (full cast) | Fires on the same frame in replay for the same inputs; never covers the fight plane or the HUD signals for regions, stun or grab escape; can be turned off; every pilot has the reaction frames; no rule or number changes, `classic` parity checks pass with the flag off |
+| R14 | Update the spec, `FEATURES.md`, `CORE_LOOP.md`, `ARCADE_MODE.md` | Reopened 2026-11-09 (docs lag the plan). **Sweep 2026-11-24:** audit of the spec, FEATURES, CORE_LOOP, ARCADE_MODE, READMEs and ASSET_LEDGER found the core rules consistent; clear contradictions fixed (career finisher clause, superseded #13 reference, dangling caveat, asset ledger row, robots README scope, original-sprite reference wording, private-placeholder labels on the original-derived READMEs). Open decisions: whether Arcade tune-ups are a documented exception to "classic changes only through documented tuning" (ARCADE_MODE vs GAME_SPEC lines 24-25 and 354); whether the finisher "good condition" threshold is shown as provisional (DEVPLAN says proposed, to tune). Legacy names stay until R22/R23 | 0 | No doc contradicts this plan; re-check at M1 |
 
 ### Phases A and B (done)
 

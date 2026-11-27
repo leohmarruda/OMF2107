@@ -20,6 +20,22 @@ Fall 2097, Battlegrounds or their owners, while crediting OpenOMF (MIT) and nami
   "Steel Skin"), code name `ML2100` for targets, env vars, file names and repo (`ML2100_*`, `ml2100_*`, `ml2100_prototype`). Avoid "One Must Fall", "OMF", "2097" and
   "Battlegrounds". The title fixes the setting year at 2100 (D4). "Mecha" and "Link" are common words, so the
   clearance must search for similar names, not only exact ones.
+  **Preliminary check 2026-11-24 (not a clearance):** two general web searches for "Mecha Link 2100" and "Mecha Link"
+  (with trademark, Steam, itch.io, fighting game) found no game, product or trademark page under either name. A web
+  search does not cover trademark registers, so this proves little. Similar names to include in the register search:
+  "Binary Link" (itch.io robot fighter), "Mecha Fighter" (itch.io fighting game), Super Robot Wars "Link Battler".
+  **Register and store checks 2026-11-24 (automated, partial):**
+  - Steam search ("mecha link", "mecha link 2100", games only): 7 and 12 results, none with both "mecha" and "link" or
+    with "2100" in the title. Nearest: Mecha Force, SENTAI MECHA: LAST LINE, Cybersoul.
+  - itch.io search did not render results for an automated fetch: **not checked**, do it in a browser.
+  - Trademark registers: USPTO returned an empty app shell, WIPO Global Brand Database a bot challenge, EUIPO TMview an
+    empty page and Justia a 403. **No register was actually searched.** Run USPTO, WIPO and EUIPO in a browser for
+    "MECHA LINK" and "MECHA LINK 2100" and similar marks (Binary Link, Mecha Fighter), in class 9 (games) and 41.
+  - Domains (RDAP, not registered): mechalink2100.com, .net, .org, .io, .dev, and mechalink.net and mechalink.io.
+    **mechalink.com is registered** (owner not checked).
+  - GitHub (public search): no repository named mechalink2100 or "mecha link 2100"; 139 repositories match
+    "mecha-link", none obviously a game with that name.
+  Still to run: the three trademark registers, itch.io, and the Apple and Google app stores, in a browser.
 - [x] **D2. Fighter robots: all replaced, "eventually" (decided 2026-11-10).** New names and new designs for all eleven
   (Jaguar, Shadow, Katana, Thorn, Pyros, Electra, Shredder, Flail, Gargoyle, Chronos, Nova) and a new generic term for
   "HAR" (1,183 hits in 188 files): **"mecha" (working term, 2026-11-11)**. The Discord view was that remaking the designs "might be too close" and that

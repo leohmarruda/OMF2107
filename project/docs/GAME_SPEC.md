@@ -104,14 +104,14 @@ upgrades or damage.
   anti-air answer; no mecha is permanently unreachable because of size, shape or rest position; mixed sizes are allowed
   and long reach is balanced by speed, recovery, mobility, exposure and counterplay. The universal grab works at any
   size difference (animation changes, rules do not). Appendages that add reach need matching limits or exposure.
-  Existing hit shapes are authored data (`main.c:248-250` caveat above), so R28 makes the geometry model the authored
+  Existing hit shapes are authored data (`main.c:248-250` records one height constant per attack and no struck part), so R28 makes the geometry model the authored
   source.
 - **Arenas and environment (proposed, not decided):** Earth (1 g), Mars (about 0.378 g) and Moon (about 0.165 g) arenas
   with one command set; a "universal descent module" (MUD) that applies at least 0.7 g on the way down so low-gravity
   fights stay readable; flight limited to the height of a standard jump (proposed 2 m) and, in the design team's
-  rules, a 2 s flight budget and a shared pool of 6 projectile charges. **Open:** the last two are limited resources
-  and the combat resource decision is stun only. See `DEVPLAN.md` open decisions and `GAME_MECHANICS.md` §13.
-- **Stun is the only combat resource.** There is no heat, overclock, rage or desperation meter.
+  rules, a 2 s flight budget and a shared pool of 6 projectile charges. **Decided 2026-11-26:** the last two are kept,
+  shown on the HUD, as the only exceptions to the stun-only rule. See `DEVPLAN.md` and `GAME_MECHANICS.md` §13.
+- **Stun is the only combat-state resource.** There is no heat, overclock, rage or desperation meter. The only exceptions are the flight budget and the shared projectile pool.
 - Separate health and stun, round wins, time limits, knockdowns, air hits, combos and a dramatic finish.
 - Destruction finishers are available only in the last round of a match and only when the finishing robot is in good
   condition. In `career` that means no Critical region and the limb used Operational. In `classic` it means every round
@@ -269,10 +269,12 @@ progression.
 - Four **components** (arms, legs, torso, head slots; named after each mecha's own anatomy, for example wings,
   thrusters, power core, sensor array), three states each: Operational, Damaged, Critical. "Region" in older text means
   the same thing. Match health and stun work as in `classic`; component condition is a separate layer.
-- Effects are numeric and deterministic: weaker punches (arms), slower walk with jumps unchanged (legs), more damage
-  taken (torso), longer own stun (head). No move is ever removed. Values are in `DEVPLAN.md`.
-- Hits are assigned to regions by hit height (low to legs, mid to torso, high to head and arms), so players can aim for
-  a region without a new input. Region state lives in the simulation and is part of replays.
+- Effects are numeric and deterministic: weaker punches (arms), slower ground-plane movement with jumps unchanged
+  (legs; walking, hovering, rolling or slithering alike), more damage taken (torso), longer own stun (head). No move is
+  ever removed. Values are in `DEVPLAN.md`.
+- Hits are assigned to regions by the struck part (every rig joint belongs to exactly one region), so players can aim
+  for a region without a new input. Attack height (low, mid, high) governs guarding, not the region (revised
+  2026-11-24). Region state lives in the simulation and is part of replays.
 - Damage carries between rounds of a match and between matches until repaired. The pre-match screen shows the
   opponent's region states.
 
@@ -447,7 +449,7 @@ pass `har_check`. See `DEVPLAN.md`.
 
 These do not block the current work:
 
-- Title clearance (checklist D1; the code name is `ML2100`); whether "mecha" stays the final term once the setting is written (D2).
+- Title clearance (checklist D1; the code name is `ML2100`); whether "mecha" stays the final term once the setting is written (DEVPLAN M0 roster plan).
 - Setting, in-fiction organisations and cast; the year is 2100 (checklist D4, R23).
 - Whether and when to retire the OpenOMF scaffold (`DEVPLAN.md`, open decision "Scaffold").
 - Whether the story boss becomes unlockable.

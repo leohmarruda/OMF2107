@@ -1,5 +1,7 @@
 # Shadow canonical 3D modeling reference
 
+> **Private placeholder.** These references derive from the original game's robots. Under the independent-game decision (2026-11-11) they are scaffold material only, never a source for production art or a distributed build. See the derivation rule in [REBRAND_CHECKLIST.md](../../../docs/REBRAND_CHECKLIST.md).
+
 These are the approved front, back, and right-side visual references for OMF2107's Shadow 3D model. Use this three-view set for proportions, silhouette, armor layout, material, and color placement.
 
 The [editable Shadow silhouette blockout](../blockout/README.md) is the first

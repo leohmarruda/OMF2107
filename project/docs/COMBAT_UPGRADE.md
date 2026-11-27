@@ -37,10 +37,11 @@ Effect on the repo:
 
 ## 2. Components (the existing four regions)
 
-The structure in `GAME_SPEC.md` (Localized damage) is kept: four regions, three states, hit-height assignment, numeric effects, no move removed, damage persists until repaired in `career`.
+The structure in `GAME_SPEC.md` (Localized damage) is kept: four regions, three states, numeric effects, no move removed, damage persists until repaired in `career`.
 
 What changes is the naming and the anatomy mapping:
 - Each robot names its four slots after its own anatomy, so the damage layer reads as machine parts. The slot still maps to the same effect.
+- Region assignment is by the struck part (every rig joint in exactly one slot), not by hit height; attack height only drives guarding (revised 2026-11-24, see `DEVPLAN.md`). The legs effect covers ground-plane movement in any locomotion mode.
 
 | Slot | Effect when Damaged or Critical | Example names by anatomy |
 |---|---|---|
@@ -82,7 +83,7 @@ They feed hit effects on the existing systems only:
 - Concussive and Electric act through **stun**. Structural and Penetration act through **component damage**. Impact adds pressure on guards.
 - Indirect effects (explosions, heat, interference, corrosion) never skip armour or guard by themselves.
 - **Conflict with `DEVPLAN.md:88`:** heat and overclock are on the rejected list. Thermal therefore stays a damage and stun flavour. It does not become a heat meter, and the doc's "overheating" is not adopted as a resource.
-- There is no super meter and no special-energy bar, which matches `GAME_SPEC.md` (stun is the only resource).
+- There is no super meter and no special-energy bar, which matches `GAME_SPEC.md` (stun is the only combat-state resource; the flight budget and projectile pool are the two exceptions, decided 2026-11-26).
 
 Subtype effects beyond damage and stun (shield interference, sensor disruption, progressive corrosion) are optional and each needs its own task before it ships.
 
