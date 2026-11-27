@@ -1,0 +1,17 @@
+ID,Severity,Affected,Area,Failure mode,Verification/mitigation,Owner role
+R01,Critical,All,Collision/geometry,Low/extreme-height and wing/fin/limb span create unreachable targets or unexpected hitboxes,"Detailed pose-to-pose geometry matrix, swept segment checks, anti-air/low-target coverage",Geometry lead
+R02,Critical,Falcon/Pterosaur/Manta,Flight rules,Indefinite safe aerial or hover positions,"Apply vertical-thrust envelope, MUD and low-hit reachability in both arenas",Combat lead
+R03,Critical,Viper,Segmented collision,Coiling compresses pushbox; sweeping tail tunnels,Per-segment representation with deterministic slot assignment; continuous swept tests,Physics lead
+R04,Critical,Monowheel,Stability,One wheel has lateral balance problem; attacks destabilize chassis,Side-load model plus roll/fall/recovery/traction and component slot tests,Robotics lead
+R05,High,Tripod,Tripod support,Lifting a foot can leave a two-point support line,"Gait design and center-of-mass support feasibility, supplemental stabilization",Robotics lead
+R06,High,Scarab/Tower/Rhino,Defense,Shield+Counter or armor creates non-interactive matches,"Player-driven commitment, guard-break/grab/side vulnerability tests",Combat lead
+R07,High,Panther/Viper/Manta,Camouflage,Unreactable move startup,Measure visibility/readability at fight camera; defined visual cue windows,UX/Combat
+R08,High,Mantis/Arena,Self-collision,Long scythes and four-arm layers intersect torso/each other,Dimensioned rig clearance tests across full moveset,Rigging lead
+R09,High,Titan,Size mismatch,Can fail to strike crouched/low opponents,"Prove reachable anti-low attacks, recovery and consistent hurtboxes",Geometry lead
+R10,High,Widow,Long leg integrity,Eight long legs fragile or confer unfair passive barriers,Articulated support/load checks; non-damaging passive contact policy,Rigging lead
+R11,High,All,Component rules,Hit region interpreted as damage slot wrongly; overlapping segments ambiguous,Define precedence independent of collision sampling order,Combat lead
+R12,High,Pterosaur/Forge,Explosive subtype,Accidental explosive projectile or unapproved DoT,Only compliant contact effects; formal move-level review,Rules owner
+R13,Medium,Jackal/Widow,Modular weapons,Live module swaps sneak in; too many weapons are unreadable,Fixed move list and clear animation origins; no extra controls,Combat lead
+R14,Medium,Raptor/Viper,Tail,Passive tail hits or unrealistic range,Explicitly active only in specified frames; swept contact and recoveries,Geometry lead
+R15,Medium,All,Originality/name rights,Working names or concepts accidentally resemble protected game assets,"Original art provenance, independent name clearance prior to release",Art/legal
+R16,Medium,All,Scope,Detailed artwork starts before anatomy and game controls are validated,Stage-gated whitebox prototypes and silhouette approval,Producer
