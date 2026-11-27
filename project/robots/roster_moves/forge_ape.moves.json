@@ -1,0 +1,1720 @@
+{
+  "mecha": "Forge Ape",
+  "rig": "roster_rigs/forge_ape.rig.json",
+  "status": "DRAFT PROPOSAL from the project for the design team to correct. Not approved. Not derived from the original game's data.",
+  "frame_rate_hz": 60,
+  "frame_note": "Timing in frames at 60 per second (proposal, to confirm with the engine tick rate). Active frames are numbered from startup + 1. Keyframe poses are joint angles in radians about each joint's own axis, linearly interpolated between keyframes; an empty pose means the rest pose.",
+  "stance_note": "Updated 2026-11-27. Keyframe poses are now full poses: the stance base pose plus the striking joints. The key 'translate:y' is a whole-body translation in metres (not a joint). Crouch lowers the pelvis and bends every leg by two-joint IK so the feet stay planted (planted_foot_error_m is the worst miss). Air lifts the body with the legs unchanged. Jump arcs and other root motion are not authored yet.",
+  "stances": {
+    "stand": {
+      "pose": {},
+      "planted_foot_error_m": 0.0
+    },
+    "crouch": {
+      "pose": {
+        "translate:y": -0.56,
+        "hip_-1:x": 0.651,
+        "knee_-1": -1.4426,
+        "ankle_-1": 0.6109,
+        "hip_+1:x": 0.651,
+        "knee_+1": -1.4426,
+        "ankle_+1": 0.6109
+      },
+      "planted_foot_error_m": 0.0005
+    },
+    "air": {
+      "pose": {
+        "translate:y": 0.8
+      },
+      "planted_foot_error_m": 0.0
+    }
+  },
+  "moves": [
+    {
+      "id": "S1",
+      "name": "Piston jab",
+      "button": "S1",
+      "input": "S1 (light punch)",
+      "stance": "stand",
+      "guards": [
+        "mid"
+      ],
+      "frames": {
+        "startup": 7,
+        "active": 3,
+        "recovery": 13,
+        "total": 23
+      },
+      "subtypes": [
+        "kinetic"
+      ],
+      "keyframes": [
+        {
+          "frame": 0,
+          "pose": {}
+        },
+        {
+          "frame": 3,
+          "pose": {
+            "shoulder_-1:x": -0.21,
+            "elbow_-1": 0.0,
+            "wrist_-1": 0.0
+          }
+        },
+        {
+          "frame": 7,
+          "pose": {
+            "shoulder_-1:x": 0.7,
+            "elbow_-1": 0.0,
+            "wrist_-1": 0.0
+          }
+        },
+        {
+          "frame": 10,
+          "pose": {
+            "shoulder_-1:x": 0.7,
+            "elbow_-1": 0.0,
+            "wrist_-1": 0.0
+          }
+        },
+        {
+          "frame": 23,
+          "pose": {}
+        }
+      ],
+      "hitboxes": [
+        {
+          "shape": "capsule",
+          "from": "elbow_-1",
+          "to": "wrist_-1",
+          "radius": 0.25,
+          "world_at_active": {
+            "from": [
+              -0.58,
+              2.4778,
+              -0.8511
+            ],
+            "to": [
+              -0.58,
+              2.2959,
+              -1.3181
+            ]
+          },
+          "striking_part_region": "arms",
+          "target_region_hit_by_this": "decided by the struck part of the defender (R03), not by this field",
+          "active_frames": [
+            8,
+            10
+          ],
+          "guard": "mid",
+          "world_at_last_active": {
+            "from": [
+              -0.58,
+              2.4778,
+              -0.8511
+            ],
+            "to": [
+              -0.58,
+              2.2959,
+              -1.3181
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "name": "Overhead hammer",
+      "button": "S2",
+      "input": "S2 (strong punch)",
+      "stance": "stand",
+      "guards": [
+        "high"
+      ],
+      "frames": {
+        "startup": 16,
+        "active": 5,
+        "recovery": 28,
+        "total": 49
+      },
+      "subtypes": [
+        "kinetic",
+        "thermal"
+      ],
+      "keyframes": [
+        {
+          "frame": 0,
+          "pose": {}
+        },
+        {
+          "frame": 8,
+          "pose": {
+            "shoulder_+1:x": -0.21,
+            "elbow_+1": -0.0374,
+            "wrist_+1": 0.0
+          }
+        },
+        {
+          "frame": 16,
+          "pose": {
+            "shoulder_+1:x": 0.7,
+            "elbow_+1": 0.1247,
+            "wrist_+1": 0.0
+          }
+        },
+        {
+          "frame": 21,
+          "pose": {
+            "shoulder_+1:x": 0.7,
+            "elbow_+1": 0.1247,
+            "wrist_+1": 0.0
+          }
+        },
+        {
+          "frame": 49,
+          "pose": {}
+        }
+      ],
+      "hitboxes": [
+        {
+          "shape": "capsule",
+          "from": "elbow_+1",
+          "to": "wrist_+1",
+          "radius": 0.25,
+          "world_at_active": {
+            "from": [
+              0.58,
+              2.4778,
+              -0.8511
+            ],
+            "to": [
+              0.58,
+              2.3554,
+              -1.3371
+            ]
+          },
+          "striking_part_region": "arms",
+          "target_region_hit_by_this": "decided by the struck part of the defender (R03), not by this field",
+          "active_frames": [
+            17,
+            21
+          ],
+          "guard": "high",
+          "world_at_last_active": {
+            "from": [
+              0.58,
+              2.4778,
+              -0.8511
+            ],
+            "to": [
+              0.58,
+              2.3554,
+              -1.3371
+            ]
+          }
+        }
+      ],
+      "anti_air": true
+    },
+    {
+      "id": "C1",
+      "name": "Stomp kick",
+      "button": "C1",
+      "input": "C1 (light kick)",
+      "stance": "stand",
+      "guards": [
+        "low"
+      ],
+      "frames": {
+        "startup": 8,
+        "active": 3,
+        "recovery": 14,
+        "total": 25
+      },
+      "subtypes": [
+        "kinetic"
+      ],
+      "keyframes": [
+        {
+          "frame": 0,
+          "pose": {}
+        },
+        {
+          "frame": 4,
+          "pose": {
+            "hip_-1:x": -0.1414,
+            "knee_-1": -0.116,
+            "ankle_-1": 0.1833
+          }
+        },
+        {
+          "frame": 8,
+          "pose": {
+            "hip_-1:x": 0.4714,
+            "knee_-1": 0.3865,
+            "ankle_-1": -0.6109
+          }
+        },
+        {
+          "frame": 11,
+          "pose": {
+            "hip_-1:x": 0.4714,
+            "knee_-1": 0.3865,
+            "ankle_-1": -0.6109
+          }
+        },
+        {
+          "frame": 25,
+          "pose": {}
+        }
+      ],
+      "hitboxes": [
+        {
+          "shape": "capsule",
+          "from": "ankle_-1",
+          "to": "toe_-1",
+          "radius": 0.22,
+          "world_at_active": {
+            "from": [
+              -0.41,
+              0.5517,
+              -1.0045
+            ],
+            "to": [
+              -0.41,
+              0.4796,
+              -1.3321
+            ]
+          },
+          "striking_part_region": "legs",
+          "target_region_hit_by_this": "decided by the struck part of the defender (R03), not by this field",
+          "active_frames": [
+            9,
+            11
+          ],
+          "guard": "low",
+          "world_at_last_active": {
+            "from": [
+              -0.41,
+              0.5517,
+              -1.0045
+            ],
+            "to": [
+              -0.41,
+              0.4796,
+              -1.3321
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "name": "Heavy kick",
+      "button": "C2",
+      "input": "C2 (strong kick)",
+      "stance": "stand",
+      "guards": [
+        "mid"
+      ],
+      "frames": {
+        "startup": 15,
+        "active": 4,
+        "recovery": 26,
+        "total": 45
+      },
+      "subtypes": [
+        "kinetic"
+      ],
+      "keyframes": [
+        {
+          "frame": 0,
+          "pose": {}
+        },
+        {
+          "frame": 7,
+          "pose": {
+            "hip_-1:x": -0.2143,
+            "knee_-1": -0.116,
+            "ankle_-1": 0.1833
+          }
+        },
+        {
+          "frame": 15,
+          "pose": {
+            "hip_-1:x": 0.7143,
+            "knee_-1": 0.3865,
+            "ankle_-1": -0.6109
+          }
+        },
+        {
+          "frame": 19,
+          "pose": {
+            "hip_-1:x": 0.7143,
+            "knee_-1": 0.3865,
+            "ankle_-1": -0.6109
+          }
+        },
+        {
+          "frame": 45,
+          "pose": {}
+        }
+      ],
+      "hitboxes": [
+        {
+          "shape": "capsule",
+          "from": "ankle_-1",
+          "to": "toe_-1",
+          "radius": 0.22,
+          "world_at_active": {
+            "from": [
+              -0.41,
+              0.8261,
+              -1.244
+            ],
+            "to": [
+              -0.41,
+              0.8349,
+              -1.5793
+            ]
+          },
+          "striking_part_region": "legs",
+          "target_region_hit_by_this": "decided by the struck part of the defender (R03), not by this field",
+          "active_frames": [
+            16,
+            19
+          ],
+          "guard": "mid",
+          "world_at_last_active": {
+            "from": [
+              -0.41,
+              0.8261,
+              -1.244
+            ],
+            "to": [
+              -0.41,
+              0.8349,
+              -1.5793
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cS1",
+      "name": "Crouching jab",
+      "button": "S1",
+      "input": "S1 (light punch)",
+      "stance": "crouch",
+      "guards": [
+        "low"
+      ],
+      "frames": {
+        "startup": 7,
+        "active": 3,
+        "recovery": 13,
+        "total": 23
+      },
+      "subtypes": [
+        "kinetic"
+      ],
+      "keyframes": [
+        {
+          "frame": 0,
+          "pose": {
+            "translate:y": -0.56,
+            "hip_-1:x": 0.651,
+            "knee_-1": -1.4426,
+            "ankle_-1": 0.6109,
+            "hip_+1:x": 0.651,
+            "knee_+1": -1.4426,
+            "ankle_+1": 0.6109
+          }
+        },
+        {
+          "frame": 3,
+          "pose": {
+            "translate:y": -0.56,
+            "hip_-1:x": 0.651,
+            "knee_-1": -1.4426,
+            "ankle_-1": 0.6109,
+            "hip_+1:x": 0.651,
+            "knee_+1": -1.4426,
+            "ankle_+1": 0.6109,
+            "shoulder_-1:x": 0.0,
+            "elbow_-1": -0.1571,
+            "wrist_-1": 0.0
+          }
+        },
+        {
+          "frame": 7,
+          "pose": {
+            "translate:y": -0.56,
+            "hip_-1:x": 0.651,
+            "knee_-1": -1.4426,
+            "ankle_-1": 0.6109,
+            "hip_+1:x": 0.651,
+            "knee_+1": -1.4426,
+            "ankle_+1": 0.6109,
+            "shoulder_-1:x": 0.0,
+            "elbow_-1": 0.5236,
+            "wrist_-1": 0.0
+          }
+        },
+        {
+          "frame": 10,
+          "pose": {
+            "translate:y": -0.56,
+            "hip_-1:x": 0.651,
+            "knee_-1": -1.4426,
+            "ankle_-1": 0.6109,
+            "hip_+1:x": 0.651,
+            "knee_+1": -1.4426,
+            "ankle_+1": 0.6109,
+            "shoulder_-1:x": 0.0,
+            "elbow_-1": 0.5236,
+            "wrist_-1": 0.0
+          }
+        },
+        {
+          "frame": 23,
+          "pose": {
+            "translate:y": -0.56,
+            "hip_-1:x": 0.651,
+            "knee_-1": -1.4426,
+            "ankle_-1": 0.6109,
+            "hip_+1:x": 0.651,
+            "knee_+1": -1.4426,
+            "ankle_+1": 0.6109
+          }
+        }
+      ],
+      "hitboxes": [
+        {
+          "shape": "capsule",
+          "from": "elbow_-1",
+          "to": "wrist_-1",
+          "radius": 0.25,
+          "world_at_active": {
+            "from": [
+              -0.58,
+              1.41,
+              -0.54
+            ],
+            "to": [
+              -0.58,
+              1.1489,
+              -0.9678
+            ]
+          },
+          "striking_part_region": "arms",
+          "target_region_hit_by_this": "decided by the struck part of the defender (R03), not by this field",
+          "active_frames": [
+            8,
+            10
+          ],
+          "guard": "low",
+          "world_at_last_active": {
+            "from": [
+              -0.58,
+              1.41,
+              -0.54
+            ],
+            "to": [
+              -0.58,
+              1.1489,
+              -0.9678
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cS2",
+      "name": "Rising fist",
+      "button": "S2",
+      "input": "S2 (strong punch)",
+      "stance": "crouch",
+      "guards": [
+        "mid"
+      ],
+      "frames": {
+        "startup": 16,
+        "active": 5,
+        "recovery": 28,
+        "total": 49
+      },
+      "subtypes": [
+        "kinetic",
+        "thermal"
+      ],
+      "keyframes": [
+        {
+          "frame": 0,
+          "pose": {
+            "translate:y": -0.56,
+            "hip_-1:x": 0.651,
+            "knee_-1": -1.4426,
+            "ankle_-1": 0.6109,
+            "hip_+1:x": 0.651,
+            "knee_+1": -1.4426,
+            "ankle_+1": 0.6109
+          }
+        },
+        {
+          "frame": 8,
+          "pose": {
+            "translate:y": -0.56,
+            "hip_-1:x": 0.651,
+            "knee_-1": -1.4426,
+            "ankle_-1": 0.6109,
+            "hip_+1:x": 0.651,
+            "knee_+1": -1.4426,
+            "ankle_+1": 0.6109,
+            "shoulder_+1:x": -0.21,
+            "elbow_+1": 0.0823,
+            "wrist_+1": 0.0
+          }
+        },
+        {
+          "frame": 16,
+          "pose": {
+            "translate:y": -0.56,
+            "hip_-1:x": 0.651,
+            "knee_-1": -1.4426,
+            "ankle_-1": 0.6109,
+            "hip_+1:x": 0.651,
+            "knee_+1": -1.4426,
+            "ankle_+1": 0.6109,
+            "shoulder_+1:x": 0.7,
+            "elbow_+1": -0.2743,
+            "wrist_+1": 0.0
+          }
+        },
+        {
+          "frame": 21,
+          "pose": {
+            "translate:y": -0.56,
+            "hip_-1:x": 0.651,
+            "knee_-1": -1.4426,
+            "ankle_-1": 0.6109,
+            "hip_+1:x": 0.651,
+            "knee_+1": -1.4426,
+            "ankle_+1": 0.6109,
+            "shoulder_+1:x": 0.7,
+            "elbow_+1": -0.2743,
+            "wrist_+1": 0.0
+          }
+        },
+        {
+          "frame": 49,
+          "pose": {
+            "translate:y": -0.56,
+            "hip_-1:x": 0.651,
+            "knee_-1": -1.4426,
+            "ankle_-1": 0.6109,
+            "hip_+1:x": 0.651,
+            "knee_+1": -1.4426,
+            "ankle_+1": 0.6109
+          }
+        }
+      ],
+      "hitboxes": [
+        {
+          "shape": "capsule",
+          "from": "elbow_+1",
+          "to": "wrist_+1",
+          "radius": 0.25,
+          "world_at_active": {
+            "from": [
+              0.58,
+              1.9178,
+              -0.8511
+            ],
+            "to": [
+              0.58,
+              1.6162,
+              -1.2514
+            ]
+          },
+          "striking_part_region": "arms",
+          "target_region_hit_by_this": "decided by the struck part of the defender (R03), not by this field",
+          "active_frames": [
+            17,
+            21
+          ],
+          "guard": "mid",
+          "world_at_last_active": {
+            "from": [
+              0.58,
+              1.9178,
+              -0.8511
+            ],
+            "to": [
+              0.58,
+              1.6162,
+              -1.2514
+            ]
+          }
+        }
+      ],
+      "anti_air": true
+    },
+    {
+      "id": "cC1",
+      "name": "Crouching stomp",
+      "button": "C1",
+      "input": "C1 (light kick)",
+      "stance": "crouch",
+      "guards": [
+        "low"
+      ],
+      "frames": {
+        "startup": 8,
+        "active": 3,
+        "recovery": 14,
+        "total": 25
+      },
+      "subtypes": [
+        "kinetic"
+      ],
+      "keyframes": [
+        {
+          "frame": 0,
+          "pose": {
+            "translate:y": -0.56,
+            "hip_-1:x": 0.651,
+            "knee_-1": -1.4426,
+            "ankle_-1": 0.6109,
+            "hip_+1:x": 0.651,
+            "knee_+1": -1.4426,
+            "ankle_+1": 0.6109
+          }
+        },
+        {
+          "frame": 4,
+          "pose": {
+            "translate:y": -0.56,
+            "hip_-1:x": 0.5592,
+            "knee_-1": -1.4835,
+            "ankle_-1": 0.6109,
+            "hip_+1:x": 0.651,
+            "knee_+1": -1.4426,
+            "ankle_+1": 0.6109
+          }
+        },
+        {
+          "frame": 8,
+          "pose": {
+            "translate:y": -0.56,
+            "hip_-1:x": 0.9571,
+            "knee_-1": 0.0125,
+            "ankle_-1": -0.4364,
+            "hip_+1:x": 0.651,
+            "knee_+1": -1.4426,
+            "ankle_+1": 0.6109
+          }
+        },
+        {
+          "frame": 11,
+          "pose": {
+            "translate:y": -0.56,
+            "hip_-1:x": 0.9571,
+            "knee_-1": 0.0125,
+            "ankle_-1": -0.4364,
+            "hip_+1:x": 0.651,
+            "knee_+1": -1.4426,
+            "ankle_+1": 0.6109
+          }
+        },
+        {
+          "frame": 25,
+          "pose": {
+            "translate:y": -0.56,
+            "hip_-1:x": 0.651,
+            "knee_-1": -1.4426,
+            "ankle_-1": 0.6109,
+            "hip_+1:x": 0.651,
+            "knee_+1": -1.4426,
+            "ankle_+1": 0.6109
+          }
+        }
+      ],
+      "hitboxes": [
+        {
+          "shape": "capsule",
+          "from": "ankle_-1",
+          "to": "toe_-1",
+          "radius": 0.22,
+          "world_at_active": {
+            "from": [
+              -0.41,
+              0.395,
+              -1.2719
+            ],
+            "to": [
+              -0.41,
+              0.4183,
+              -1.6065
+            ]
+          },
+          "striking_part_region": "legs",
+          "target_region_hit_by_this": "decided by the struck part of the defender (R03), not by this field",
+          "active_frames": [
+            9,
+            11
+          ],
+          "guard": "low",
+          "world_at_last_active": {
+            "from": [
+              -0.41,
+              0.395,
+              -1.2719
+            ],
+            "to": [
+              -0.41,
+              0.4183,
+              -1.6065
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cC2",
+      "name": "Crouching heavy kick",
+      "button": "C2",
+      "input": "C2 (strong kick)",
+      "stance": "crouch",
+      "guards": [
+        "low"
+      ],
+      "frames": {
+        "startup": 15,
+        "active": 4,
+        "recovery": 26,
+        "total": 45
+      },
+      "subtypes": [
+        "kinetic"
+      ],
+      "keyframes": [
+        {
+          "frame": 0,
+          "pose": {
+            "translate:y": -0.56,
+            "hip_-1:x": 0.651,
+            "knee_-1": -1.4426,
+            "ankle_-1": 0.6109,
+            "hip_+1:x": 0.651,
+            "knee_+1": -1.4426,
+            "ankle_+1": 0.6109
+          }
+        },
+        {
+          "frame": 7,
+          "pose": {
+            "translate:y": -0.56,
+            "hip_-1:x": 0.4863,
+            "knee_-1": -1.4835,
+            "ankle_-1": 0.6109,
+            "hip_+1:x": 0.651,
+            "knee_+1": -1.4426,
+            "ankle_+1": 0.6109
+          }
+        },
+        {
+          "frame": 15,
+          "pose": {
+            "translate:y": -0.56,
+            "hip_-1:x": 1.2,
+            "knee_-1": 0.0,
+            "ankle_-1": -0.6109,
+            "hip_+1:x": 0.651,
+            "knee_+1": -1.4426,
+            "ankle_+1": 0.6109
+          }
+        },
+        {
+          "frame": 19,
+          "pose": {
+            "translate:y": -0.56,
+            "hip_-1:x": 1.2,
+            "knee_-1": 0.0,
+            "ankle_-1": -0.6109,
+            "hip_+1:x": 0.651,
+            "knee_+1": -1.4426,
+            "ankle_+1": 0.6109
+          }
+        },
+        {
+          "frame": 45,
+          "pose": {
+            "translate:y": -0.56,
+            "hip_-1:x": 0.651,
+            "knee_-1": -1.4426,
+            "ankle_-1": 0.6109,
+            "hip_+1:x": 0.651,
+            "knee_+1": -1.4426,
+            "ankle_+1": 0.6109
+          }
+        }
+      ],
+      "hitboxes": [
+        {
+          "shape": "capsule",
+          "from": "ankle_-1",
+          "to": "toe_-1",
+          "radius": 0.22,
+          "world_at_active": {
+            "from": [
+              -0.41,
+              0.7151,
+              -1.4022
+            ],
+            "to": [
+              -0.41,
+              0.757,
+              -1.735
+            ]
+          },
+          "striking_part_region": "legs",
+          "target_region_hit_by_this": "decided by the struck part of the defender (R03), not by this field",
+          "active_frames": [
+            16,
+            19
+          ],
+          "guard": "low",
+          "world_at_last_active": {
+            "from": [
+              -0.41,
+              0.7151,
+              -1.4022
+            ],
+            "to": [
+              -0.41,
+              0.757,
+              -1.735
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "aS1",
+      "name": "Air jab",
+      "button": "S1",
+      "input": "S1 (light punch)",
+      "stance": "air",
+      "guards": [
+        "mid"
+      ],
+      "frames": {
+        "startup": 8,
+        "active": 4,
+        "recovery": 14,
+        "total": 26
+      },
+      "subtypes": [
+        "kinetic"
+      ],
+      "keyframes": [
+        {
+          "frame": 0,
+          "pose": {
+            "translate:y": 0.8
+          }
+        },
+        {
+          "frame": 4,
+          "pose": {
+            "translate:y": 0.8,
+            "shoulder_-1:x": -0.105,
+            "elbow_-1": -0.0374,
+            "wrist_-1": 0.0
+          }
+        },
+        {
+          "frame": 8,
+          "pose": {
+            "translate:y": 0.8,
+            "shoulder_-1:x": 0.35,
+            "elbow_-1": 0.1247,
+            "wrist_-1": 0.0
+          }
+        },
+        {
+          "frame": 12,
+          "pose": {
+            "translate:y": 0.8,
+            "shoulder_-1:x": 0.35,
+            "elbow_-1": 0.1247,
+            "wrist_-1": 0.0
+          }
+        },
+        {
+          "frame": 26,
+          "pose": {
+            "translate:y": 0.8
+          }
+        }
+      ],
+      "hitboxes": [
+        {
+          "shape": "capsule",
+          "from": "elbow_-1",
+          "to": "wrist_-1",
+          "radius": 0.25,
+          "world_at_active": {
+            "from": [
+              -0.58,
+              2.9964,
+              -0.7404
+            ],
+            "to": [
+              -0.58,
+              2.7147,
+              -1.155
+            ]
+          },
+          "striking_part_region": "arms",
+          "target_region_hit_by_this": "decided by the struck part of the defender (R03), not by this field",
+          "active_frames": [
+            9,
+            12
+          ],
+          "guard": "mid",
+          "world_at_last_active": {
+            "from": [
+              -0.58,
+              2.9964,
+              -0.7404
+            ],
+            "to": [
+              -0.58,
+              2.7147,
+              -1.155
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "aS2",
+      "name": "Air hammer",
+      "button": "S2",
+      "input": "S2 (strong punch)",
+      "stance": "air",
+      "guards": [
+        "high"
+      ],
+      "frames": {
+        "startup": 14,
+        "active": 5,
+        "recovery": 24,
+        "total": 43
+      },
+      "subtypes": [
+        "kinetic",
+        "thermal"
+      ],
+      "keyframes": [
+        {
+          "frame": 0,
+          "pose": {
+            "translate:y": 0.8
+          }
+        },
+        {
+          "frame": 7,
+          "pose": {
+            "translate:y": 0.8,
+            "shoulder_+1:x": -0.21,
+            "elbow_+1": -0.0374,
+            "wrist_+1": 0.0
+          }
+        },
+        {
+          "frame": 14,
+          "pose": {
+            "translate:y": 0.8,
+            "shoulder_+1:x": 0.7,
+            "elbow_+1": 0.1247,
+            "wrist_+1": 0.0
+          }
+        },
+        {
+          "frame": 19,
+          "pose": {
+            "translate:y": 0.8,
+            "shoulder_+1:x": 0.7,
+            "elbow_+1": 0.1247,
+            "wrist_+1": 0.0
+          }
+        },
+        {
+          "frame": 43,
+          "pose": {
+            "translate:y": 0.8
+          }
+        }
+      ],
+      "hitboxes": [
+        {
+          "shape": "capsule",
+          "from": "elbow_+1",
+          "to": "wrist_+1",
+          "radius": 0.25,
+          "world_at_active": {
+            "from": [
+              0.58,
+              3.2778,
+              -0.8511
+            ],
+            "to": [
+              0.58,
+              3.1554,
+              -1.3371
+            ]
+          },
+          "striking_part_region": "arms",
+          "target_region_hit_by_this": "decided by the struck part of the defender (R03), not by this field",
+          "active_frames": [
+            15,
+            19
+          ],
+          "guard": "high",
+          "world_at_last_active": {
+            "from": [
+              0.58,
+              3.2778,
+              -0.8511
+            ],
+            "to": [
+              0.58,
+              3.1554,
+              -1.3371
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "aC1",
+      "name": "Air stomp",
+      "button": "C1",
+      "input": "C1 (light kick)",
+      "stance": "air",
+      "guards": [
+        "mid"
+      ],
+      "frames": {
+        "startup": 8,
+        "active": 4,
+        "recovery": 15,
+        "total": 27
+      },
+      "subtypes": [
+        "kinetic"
+      ],
+      "keyframes": [
+        {
+          "frame": 0,
+          "pose": {
+            "translate:y": 0.8
+          }
+        },
+        {
+          "frame": 4,
+          "pose": {
+            "translate:y": 0.8,
+            "hip_-1:x": -0.1414,
+            "knee_-1": -0.116,
+            "ankle_-1": 0.1833
+          }
+        },
+        {
+          "frame": 8,
+          "pose": {
+            "translate:y": 0.8,
+            "hip_-1:x": 0.4714,
+            "knee_-1": 0.3865,
+            "ankle_-1": -0.6109
+          }
+        },
+        {
+          "frame": 12,
+          "pose": {
+            "translate:y": 0.8,
+            "hip_-1:x": 0.4714,
+            "knee_-1": 0.3865,
+            "ankle_-1": -0.6109
+          }
+        },
+        {
+          "frame": 27,
+          "pose": {
+            "translate:y": 0.8
+          }
+        }
+      ],
+      "hitboxes": [
+        {
+          "shape": "capsule",
+          "from": "ankle_-1",
+          "to": "toe_-1",
+          "radius": 0.22,
+          "world_at_active": {
+            "from": [
+              -0.41,
+              1.3517,
+              -1.0045
+            ],
+            "to": [
+              -0.41,
+              1.2796,
+              -1.3321
+            ]
+          },
+          "striking_part_region": "legs",
+          "target_region_hit_by_this": "decided by the struck part of the defender (R03), not by this field",
+          "active_frames": [
+            9,
+            12
+          ],
+          "guard": "mid",
+          "world_at_last_active": {
+            "from": [
+              -0.41,
+              1.3517,
+              -1.0045
+            ],
+            "to": [
+              -0.41,
+              1.2796,
+              -1.3321
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "aC2",
+      "name": "Air heavy kick",
+      "button": "C2",
+      "input": "C2 (strong kick)",
+      "stance": "air",
+      "guards": [
+        "mid"
+      ],
+      "frames": {
+        "startup": 14,
+        "active": 5,
+        "recovery": 22,
+        "total": 41
+      },
+      "subtypes": [
+        "kinetic"
+      ],
+      "keyframes": [
+        {
+          "frame": 0,
+          "pose": {
+            "translate:y": 0.8
+          }
+        },
+        {
+          "frame": 7,
+          "pose": {
+            "translate:y": 0.8,
+            "hip_-1:x": -0.1414,
+            "knee_-1": -0.2282,
+            "ankle_-1": 0.1833
+          }
+        },
+        {
+          "frame": 14,
+          "pose": {
+            "translate:y": 0.8,
+            "hip_-1:x": 0.4714,
+            "knee_-1": 0.7605,
+            "ankle_-1": -0.6109
+          }
+        },
+        {
+          "frame": 19,
+          "pose": {
+            "translate:y": 0.8,
+            "hip_-1:x": 0.4714,
+            "knee_-1": 0.7605,
+            "ankle_-1": -0.6109
+          }
+        },
+        {
+          "frame": 41,
+          "pose": {
+            "translate:y": 0.8
+          }
+        }
+      ],
+      "hitboxes": [
+        {
+          "shape": "capsule",
+          "from": "ankle_-1",
+          "to": "toe_-1",
+          "radius": 0.22,
+          "world_at_active": {
+            "from": [
+              -0.41,
+              1.53,
+              -1.1639
+            ],
+            "to": [
+              -0.41,
+              1.5826,
+              -1.4952
+            ]
+          },
+          "striking_part_region": "legs",
+          "target_region_hit_by_this": "decided by the struck part of the defender (R03), not by this field",
+          "active_frames": [
+            15,
+            19
+          ],
+          "guard": "mid",
+          "world_at_last_active": {
+            "from": [
+              -0.41,
+              1.53,
+              -1.1639
+            ],
+            "to": [
+              -0.41,
+              1.5826,
+              -1.4952
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GRAB",
+      "name": "Bear grab",
+      "button": "S1+C1",
+      "input": "S1+C1",
+      "stance": "stand",
+      "guards": [
+        "mid"
+      ],
+      "frames": {
+        "startup": 9,
+        "active": 3,
+        "recovery": 30,
+        "total": 42
+      },
+      "subtypes": [],
+      "keyframes": [
+        {
+          "frame": 0,
+          "pose": {}
+        },
+        {
+          "frame": 4,
+          "pose": {
+            "shoulder_-1:x": -0.21,
+            "elbow_-1": 0.0,
+            "wrist_-1": 0.0
+          }
+        },
+        {
+          "frame": 9,
+          "pose": {
+            "shoulder_-1:x": 0.7,
+            "elbow_-1": 0.0,
+            "wrist_-1": 0.0
+          }
+        },
+        {
+          "frame": 12,
+          "pose": {
+            "shoulder_-1:x": 0.7,
+            "elbow_-1": 0.0,
+            "wrist_-1": 0.0
+          }
+        },
+        {
+          "frame": 42,
+          "pose": {}
+        }
+      ],
+      "hitboxes": [
+        {
+          "shape": "sphere",
+          "joint": "wrist_-1",
+          "radius": 0.55,
+          "world_at_active": {
+            "from": [
+              -0.58,
+              2.2959,
+              -1.3181
+            ],
+            "to": [
+              -0.58,
+              2.2959,
+              -1.3181
+            ]
+          },
+          "striking_part_region": "arms",
+          "target_region_hit_by_this": "decided by the struck part of the defender (R03), not by this field",
+          "active_frames": [
+            10,
+            12
+          ],
+          "guard": "mid",
+          "world_at_last_active": {
+            "from": [
+              -0.58,
+              2.2959,
+              -1.3181
+            ],
+            "to": [
+              -0.58,
+              2.2959,
+              -1.3181
+            ]
+          }
+        }
+      ],
+      "grab": true
+    },
+    {
+      "id": "SP1_signature",
+      "name": "Forge hammer",
+      "button": "S1+S2",
+      "input": "Down + S1 + S2",
+      "stance": "stand",
+      "guards": [
+        "high"
+      ],
+      "frames": {
+        "startup": 22,
+        "active": 6,
+        "recovery": 36,
+        "total": 64
+      },
+      "subtypes": [
+        "kinetic",
+        "thermal"
+      ],
+      "keyframes": [
+        {
+          "frame": 0,
+          "pose": {}
+        },
+        {
+          "frame": 11,
+          "pose": {
+            "shoulder_-1:x": -0.21,
+            "elbow_-1": -0.0374,
+            "wrist_-1": 0.0,
+            "shoulder_+1:x": -0.21,
+            "elbow_+1": -0.0374,
+            "wrist_+1": 0.0
+          }
+        },
+        {
+          "frame": 22,
+          "pose": {
+            "shoulder_-1:x": 0.7,
+            "elbow_-1": 0.1247,
+            "wrist_-1": 0.0,
+            "shoulder_+1:x": 0.7,
+            "elbow_+1": 0.1247,
+            "wrist_+1": 0.0
+          }
+        },
+        {
+          "frame": 28,
+          "pose": {
+            "shoulder_-1:x": 0.7,
+            "elbow_-1": 0.1247,
+            "wrist_-1": 0.0,
+            "shoulder_+1:x": 0.7,
+            "elbow_+1": 0.1247,
+            "wrist_+1": 0.0
+          }
+        },
+        {
+          "frame": 64,
+          "pose": {}
+        }
+      ],
+      "hitboxes": [
+        {
+          "shape": "capsule",
+          "from": "elbow_-1",
+          "to": "wrist_-1",
+          "radius": 0.25,
+          "world_at_active": {
+            "from": [
+              -0.58,
+              2.4778,
+              -0.8511
+            ],
+            "to": [
+              -0.58,
+              2.3554,
+              -1.3371
+            ]
+          },
+          "striking_part_region": "arms",
+          "target_region_hit_by_this": "decided by the struck part of the defender (R03), not by this field",
+          "active_frames": [
+            23,
+            28
+          ],
+          "guard": "high",
+          "world_at_last_active": {
+            "from": [
+              -0.58,
+              2.4778,
+              -0.8511
+            ],
+            "to": [
+              -0.58,
+              2.3554,
+              -1.3371
+            ]
+          }
+        },
+        {
+          "shape": "capsule",
+          "from": "elbow_+1",
+          "to": "wrist_+1",
+          "radius": 0.25,
+          "world_at_active": {
+            "from": [
+              0.58,
+              2.4778,
+              -0.8511
+            ],
+            "to": [
+              0.58,
+              2.3554,
+              -1.3371
+            ]
+          },
+          "striking_part_region": "arms",
+          "target_region_hit_by_this": "decided by the struck part of the defender (R03), not by this field",
+          "active_frames": [
+            23,
+            28
+          ],
+          "guard": "high",
+          "world_at_last_active": {
+            "from": [
+              0.58,
+              2.4778,
+              -0.8511
+            ],
+            "to": [
+              0.58,
+              2.3554,
+              -1.3371
+            ]
+          }
+        }
+      ],
+      "notes": "Signature technique. The Explosive subtype is withheld until the ruling on the explosive ban."
+    },
+    {
+      "id": "SP2_offensive",
+      "name": "Piston rush",
+      "button": "S1 or S2",
+      "input": "Down, Down-Forward, Forward + S1 or S2",
+      "stance": "stand",
+      "guards": [
+        "mid"
+      ],
+      "frames": {
+        "startup": 14,
+        "active": 6,
+        "recovery": 28,
+        "total": 48
+      },
+      "subtypes": [
+        "kinetic"
+      ],
+      "keyframes": [
+        {
+          "frame": 0,
+          "pose": {}
+        },
+        {
+          "frame": 7,
+          "pose": {
+            "shoulder_-1:x": -0.21,
+            "elbow_-1": 0.0,
+            "wrist_-1": 0.0
+          }
+        },
+        {
+          "frame": 14,
+          "pose": {
+            "shoulder_-1:x": 0.7,
+            "elbow_-1": 0.0,
+            "wrist_-1": 0.0
+          }
+        },
+        {
+          "frame": 20,
+          "pose": {
+            "shoulder_-1:x": 0.7,
+            "elbow_-1": 0.0,
+            "wrist_-1": 0.0,
+            "translate:z": -1.5
+          }
+        },
+        {
+          "frame": 48,
+          "pose": {
+            "translate:z": -1.5
+          }
+        }
+      ],
+      "hitboxes": [
+        {
+          "shape": "capsule",
+          "from": "elbow_-1",
+          "to": "wrist_-1",
+          "radius": 0.25,
+          "world_at_active": {
+            "from": [
+              -0.58,
+              2.4778,
+              -0.8511
+            ],
+            "to": [
+              -0.58,
+              2.2959,
+              -1.3181
+            ]
+          },
+          "striking_part_region": "arms",
+          "target_region_hit_by_this": "decided by the struck part of the defender (R03), not by this field",
+          "active_frames": [
+            15,
+            20
+          ],
+          "guard": "mid",
+          "world_at_last_active": {
+            "from": [
+              -0.58,
+              2.4778,
+              -2.3511
+            ],
+            "to": [
+              -0.58,
+              2.2959,
+              -2.8181
+            ]
+          }
+        }
+      ],
+      "travel_m": 1.5
+    },
+    {
+      "id": "SP3_mobility_control",
+      "name": "Quake kick",
+      "button": "C1 or C2",
+      "input": "Down, Down-Back, Back + C1 or C2",
+      "stance": "stand",
+      "guards": [
+        "low"
+      ],
+      "frames": {
+        "startup": 16,
+        "active": 4,
+        "recovery": 30,
+        "total": 50
+      },
+      "subtypes": [
+        "kinetic"
+      ],
+      "keyframes": [
+        {
+          "frame": 0,
+          "pose": {}
+        },
+        {
+          "frame": 8,
+          "pose": {
+            "hip_-1:x": -0.1414,
+            "knee_-1": -0.116,
+            "ankle_-1": 0.1833
+          }
+        },
+        {
+          "frame": 16,
+          "pose": {
+            "hip_-1:x": 0.4714,
+            "knee_-1": 0.3865,
+            "ankle_-1": -0.6109
+          }
+        },
+        {
+          "frame": 20,
+          "pose": {
+            "hip_-1:x": 0.4714,
+            "knee_-1": 0.3865,
+            "ankle_-1": -0.6109
+          }
+        },
+        {
+          "frame": 50,
+          "pose": {}
+        }
+      ],
+      "hitboxes": [
+        {
+          "shape": "capsule",
+          "from": "ankle_-1",
+          "to": "toe_-1",
+          "radius": 0.22,
+          "world_at_active": {
+            "from": [
+              -0.41,
+              0.5517,
+              -1.0045
+            ],
+            "to": [
+              -0.41,
+              0.4796,
+              -1.3321
+            ]
+          },
+          "striking_part_region": "legs",
+          "target_region_hit_by_this": "decided by the struck part of the defender (R03), not by this field",
+          "active_frames": [
+            17,
+            20
+          ],
+          "guard": "low",
+          "world_at_last_active": {
+            "from": [
+              -0.41,
+              0.5517,
+              -1.0045
+            ],
+            "to": [
+              -0.41,
+              0.4796,
+              -1.3321
+            ]
+          }
+        }
+      ],
+      "notes": "Control: low hit that knocks the target down."
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "note": "DRAFT golden fixtures (project proposal, 2026-11-27). Geometry facts from contact_probe.py with a static defender; not balance and not guard results. Regenerate with --write-fixtures after any change to rigs or moves, and review the diff.",
+  "substeps_per_frame": 4,
+  "fixtures": [
+    {
+      "kind": "contact",
+      "attacker": "rhino_bastion",
+      "defender": "panther_wraith",
+      "defender_stance": "stand",
+      "gap_m": 0.5,
+      "move": "S2",
+      "attacker_stance": "stand",
+      "contact": true,
+      "first_frame": 14.25,
+      "struck_part": "torso",
+      "struck_region": "torso",
+      "hitbox_guard": "mid",
+      "hitbox_index": 0,
+      "margin_m": -0.25,
+      "regions_touched": [
+        "torso"
+      ],
+      "guards_touched": [
+        "mid"
+      ],
+      "max_step_m": 0.0,
+      "tunnel_risk": false
+    },
+    {
+      "kind": "whiff",
+      "attacker": "rhino_bastion",
+      "defender": "panther_wraith",
+      "defender_stance": "stand",
+      "gap_m": 1.0,
+      "move": "S1",
+      "attacker_stance": "stand",
+      "contact": false
+    },
+    {
+      "kind": "guard_region",
+      "attacker": "rhino_bastion",
+      "defender": "panther_wraith",
+      "defender_stance": "stand",
+      "gap_m": 0.0,
+      "move": "C2",
+      "attacker_stance": "stand",
+      "contact": true,
+      "first_frame": 16.25,
+      "struck_part": "torso",
+      "struck_region": "torso",
+      "hitbox_guard": "high",
+      "hitbox_index": 0,
+      "margin_m": -0.109,
+      "regions_touched": [
+        "torso"
+      ],
+      "guards_touched": [
+        "high"
+      ],
+      "max_step_m": 0.0,
+      "tunnel_risk": false
+    },
+    {
+      "kind": "contact",
+      "attacker": "rhino_bastion",
+      "defender": "forge_ape",
+      "defender_stance": "stand",
+      "gap_m": 0.5,
+      "move": "S2",
+      "attacker_stance": "stand",
+      "contact": true,
+      "first_frame": 14.25,
+      "struck_part": "torso",
+      "struck_region": "torso",
+      "hitbox_guard": "mid",
+      "hitbox_index": 0,
+      "margin_m": -0.25,
+      "regions_touched": [
+        "torso"
+      ],
+      "guards_touched": [
+        "mid"
+      ],
+      "max_step_m": 0.0,
+      "tunnel_risk": false
+    },
+    {
+      "kind": "whiff",
+      "attacker": "rhino_bastion",
+      "defender": "forge_ape",
+      "defender_stance": "stand",
+      "gap_m": 1.0,
+      "move": "S1",
+      "attacker_stance": "stand",
+      "contact": false
+    },
+    {
+      "kind": "guard_region",
+      "attacker": "rhino_bastion",
+      "defender": "forge_ape",
+      "defender_stance": "stand",
+      "gap_m": 0.0,
+      "move": "C2",
+      "attacker_stance": "stand",
+      "contact": true,
+      "first_frame": 16.25,
+      "struck_part": "torso",
+      "struck_region": "torso",
+      "hitbox_guard": "high",
+      "hitbox_index": 0,
+      "margin_m": -0.25,
+      "regions_touched": [
+        "torso"
+      ],
+      "guards_touched": [
+        "high"
+      ],
+      "max_step_m": 0.0,
+      "tunnel_risk": false
+    },
+    {
+      "kind": "contact",
+      "attacker": "panther_wraith",
+      "defender": "rhino_bastion",
+      "defender_stance": "stand",
+      "gap_m": 0.5,
+      "move": "S1",
+      "attacker_stance": "stand",
+      "contact": true,
+      "first_frame": 4.25,
+      "struck_part": "hull",
+      "struck_region": "torso",
+      "hitbox_guard": "mid",
+      "hitbox_index": 0,
+      "margin_m": -0.07,
+      "regions_touched": [
+        "torso"
+      ],
+      "guards_touched": [
+        "mid"
+      ],
+      "max_step_m": 0.0,
+      "tunnel_risk": false
+    },
+    {
+      "kind": "whiff",
+      "attacker": "panther_wraith",
+      "defender": "rhino_bastion",
+      "defender_stance": "stand",
+      "gap_m": 1.0,
+      "move": "C1",
+      "attacker_stance": "stand",
+      "contact": false
+    },
+    {
+      "kind": "guard_region",
+      "attacker": "panther_wraith",
+      "defender": "rhino_bastion",
+      "defender_stance": "stand",
+      "gap_m": 0.0,
+      "move": "S2",
+      "attacker_stance": "stand",
+      "contact": true,
+      "first_frame": 9.25,
+      "struck_part": "hull",
+      "struck_region": "torso",
+      "hitbox_guard": "high",
+      "hitbox_index": 0,
+      "margin_m": -0.07,
+      "regions_touched": [
+        "torso"
+      ],
+      "guards_touched": [
+        "high"
+      ],
+      "max_step_m": 0.0,
+      "tunnel_risk": false
+    },
+    {
+      "kind": "contact",
+      "attacker": "panther_wraith",
+      "defender": "forge_ape",
+      "defender_stance": "stand",
+      "gap_m": 0.5,
+      "move": "S1",
+      "attacker_stance": "stand",
+      "contact": true,
+      "first_frame": 4.25,
+      "struck_part": "hip_+1__knee_+1",
+      "struck_region": "torso",
+      "hitbox_guard": "mid",
+      "hitbox_index": 0,
+      "margin_m": -0.253,
+      "regions_touched": [
+        "torso"
+      ],
+      "guards_touched": [
+        "mid"
+      ],
+      "max_step_m": 0.0,
+      "tunnel_risk": false
+    },
+    {
+      "kind": "whiff",
+      "attacker": "panther_wraith",
+      "defender": "forge_ape",
+      "defender_stance": "stand",
+      "gap_m": 1.0,
+      "move": "C1",
+      "attacker_stance": "stand",
+      "contact": false
+    },
+    {
+      "kind": "guard_region",
+      "attacker": "panther_wraith",
+      "defender": "forge_ape",
+      "defender_stance": "stand",
+      "gap_m": 0.0,
+      "move": "S2",
+      "attacker_stance": "stand",
+      "contact": true,
+      "first_frame": 9.25,
+      "struck_part": "torso",
+      "struck_region": "torso",
+      "hitbox_guard": "high",
+      "hitbox_index": 0,
+      "margin_m": -0.07,
+      "regions_touched": [
+        "torso"
+      ],
+      "guards_touched": [
+        "high"
+      ],
+      "max_step_m": 0.0,
+      "tunnel_risk": false
+    },
+    {
+      "kind": "contact",
+      "attacker": "forge_ape",
+      "defender": "rhino_bastion",
+      "defender_stance": "stand",
+      "gap_m": 0.5,
+      "move": "S1",
+      "attacker_stance": "stand",
+      "contact": true,
+      "first_frame": 7.25,
+      "struck_part": "head",
+      "struck_region": "head",
+      "hitbox_guard": "mid",
+      "hitbox_index": 0,
+      "margin_m": -0.002,
+      "regions_touched": [
+        "head"
+      ],
+      "guards_touched": [
+        "mid"
+      ],
+      "max_step_m": 0.0,
+      "tunnel_risk": false
+    },
+    {
+      "kind": "whiff",
+      "attacker": "forge_ape",
+      "defender": "rhino_bastion",
+      "defender_stance": "stand",
+      "gap_m": 1.0,
+      "move": "C1",
+      "attacker_stance": "stand",
+      "contact": false
+    },
+    {
+      "kind": "guard_region",
+      "attacker": "forge_ape",
+      "defender": "rhino_bastion",
+      "defender_stance": "stand",
+      "gap_m": 0.0,
+      "move": "C1",
+      "attacker_stance": "stand",
+      "contact": true,
+      "first_frame": 8.25,
+      "struck_part": "front_root_+1__front_knee_+1",
+      "struck_region": "torso",
+      "hitbox_guard": "low",
+      "hitbox_index": 0,
+      "margin_m": -0.083,
+      "regions_touched": [
+        "arms",
+        "torso"
+      ],
+      "guards_touched": [
+        "low"
+      ],
+      "max_step_m": 0.0,
+      "tunnel_risk": false
+    },
+    {
+      "kind": "contact",
+      "attacker": "forge_ape",
+      "defender": "panther_wraith",
+      "defender_stance": "stand",
+      "gap_m": 0.5,
+      "move": "C1",
+      "attacker_stance": "stand",
+      "contact": true,
+      "first_frame": 8.25,
+      "struck_part": "knee_+1__ankle_+1",
+      "struck_region": "legs",
+      "hitbox_guard": "low",
+      "hitbox_index": 0,
+      "margin_m": -0.129,
+      "regions_touched": [
+        "legs",
+        "torso"
+      ],
+      "guards_touched": [
+        "low"
+      ],
+      "max_step_m": 0.0,
+      "tunnel_risk": false
+    },
+    {
+      "kind": "whiff",
+      "attacker": "forge_ape",
+      "defender": "panther_wraith",
+      "defender_stance": "stand",
+      "gap_m": 1.0,
+      "move": "S1",
+      "attacker_stance": "stand",
+      "contact": false
+    },
+    {
+      "kind": "guard_region",
+      "attacker": "forge_ape",
+      "defender": "panther_wraith",
+      "defender_stance": "stand",
+      "gap_m": 0.25,
+      "move": "cS1",
+      "attacker_stance": "crouch",
+      "contact": true,
+      "first_frame": 7.25,
+      "struck_part": "elbow_+1__wrist_+1",
+      "struck_region": "arms",
+      "hitbox_guard": "low",
+      "hitbox_index": 0,
+      "margin_m": -0.085,
+      "regions_touched": [
+        "arms",
+        "torso"
+      ],
+      "guards_touched": [
+        "low"
+      ],
+      "max_step_m": 0.0,
+      "tunnel_risk": false
+    }
+  ]
+}
