@@ -1,0 +1,414 @@
+{
+  "version": 1,
+  "schema_draft": 0,
+  "units": "metres (design team seed data, 2026-11-24); floor y = 0, root on it at the origin",
+  "axes": {
+    "up": "+y",
+    "front": "-z (the fighter faces the opponent along -z)",
+    "lateral": "x; the paired joints are suffixed -1 and +1"
+  },
+  "pose": "rest pose from the design team; clips rotate a joint about the axis given in its limits, radians",
+  "pairs": "a joint in the list below with the suffix _-1 or _+1 exists once per side with the x of its pivot mirrored",
+  "notes": "Viper Coil: seed data from the design team response of 2026-11-24 (docs/roster/RIG_DESIGN_TEAM_RESPONSE_2026-11-24.md), PROPOSED and NOT approved. Converted by script from their frame (+X forward, Z transverse) to ours (front -z, lateral x): their root became 'torso' and a new root sits at the origin; each joint has one axis, a reduced-DOF preliminary rig. Their constraints: 2.5 m = elevated fighting posture, not total body height. 16 axial modules with fixed partition. Appendages and sockets were derived by us (the response lists only terminal joints). Armour and exposure are unset (null in the response).",
+  "families": {
+    "serpent": [
+      "viper_coil"
+    ]
+  },
+  "joints": [
+    {
+      "name": "root",
+      "parent": null,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "torso",
+      "parent": "root",
+      "pivot": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.2094,
+        "max": 0.2094
+      }
+    },
+    {
+      "name": "segment_01",
+      "parent": "torso",
+      "pivot": [
+        0.05,
+        0.43,
+        1.29
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.4363,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "segment_02",
+      "parent": "segment_01",
+      "pivot": [
+        0.08,
+        0.47,
+        0.96
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.4363,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "segment_03",
+      "parent": "segment_02",
+      "pivot": [
+        0.1,
+        0.46,
+        0.63
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.4363,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "segment_04",
+      "parent": "segment_03",
+      "pivot": [
+        0.09,
+        0.4,
+        0.3
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.4363,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "segment_05",
+      "parent": "segment_04",
+      "pivot": [
+        0.06,
+        0.32,
+        -0.03
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.4363,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "segment_06",
+      "parent": "segment_05",
+      "pivot": [
+        0.01,
+        0.26,
+        -0.36
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.4363,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "segment_07",
+      "parent": "segment_06",
+      "pivot": [
+        -0.04,
+        0.25,
+        -0.69
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.4363,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "segment_08",
+      "parent": "segment_07",
+      "pivot": [
+        -0.08,
+        0.29,
+        -1.02
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.4363,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "segment_09",
+      "parent": "segment_08",
+      "pivot": [
+        -0.1,
+        0.36,
+        -1.35
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.4363,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "segment_10",
+      "parent": "segment_09",
+      "pivot": [
+        -0.1,
+        0.43,
+        -1.68
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.4363,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "segment_11",
+      "parent": "segment_10",
+      "pivot": [
+        -0.07,
+        0.47,
+        -2.01
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.4363,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "segment_12",
+      "parent": "segment_11",
+      "pivot": [
+        -0.03,
+        1.8,
+        -2.34
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.4363,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "segment_13",
+      "parent": "segment_12",
+      "pivot": [
+        0.02,
+        1.92,
+        -2.67
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.4363,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "segment_14",
+      "parent": "segment_13",
+      "pivot": [
+        0.07,
+        2.04,
+        -3.0
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.4363,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "segment_15",
+      "parent": "segment_14",
+      "pivot": [
+        0.09,
+        2.16,
+        -3.33
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.4363,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "segment_16",
+      "parent": "segment_15",
+      "pivot": [
+        0.1,
+        2.28,
+        -3.66
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.4363,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "fang_-1",
+      "parent": "segment_16",
+      "pivot": [
+        -0.17,
+        2.12,
+        -3.7
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.6109,
+        "max": 0.6109
+      }
+    },
+    {
+      "name": "fang_+1",
+      "parent": "segment_16",
+      "pivot": [
+        0.17,
+        2.12,
+        -3.7
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.6109,
+        "max": 0.6109
+      }
+    }
+  ],
+  "appendages": [
+    {
+      "type": "chain",
+      "attach": "torso",
+      "joints": [
+        "segment_01",
+        "segment_02",
+        "segment_03",
+        "segment_04",
+        "segment_05",
+        "segment_06",
+        "segment_07",
+        "segment_08",
+        "segment_09",
+        "segment_10",
+        "segment_11",
+        "segment_12",
+        "segment_13",
+        "segment_14",
+        "segment_15",
+        "segment_16"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "torso"
+    },
+    {
+      "type": "weapon_mount",
+      "attach": "segment_16",
+      "joints": [
+        "fang_-1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "arms"
+    },
+    {
+      "type": "weapon_mount",
+      "attach": "segment_16",
+      "joints": [
+        "fang_+1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "arms"
+    }
+  ],
+  "sockets": [
+    {
+      "name": "contact_fang_-1",
+      "kind": "contact",
+      "joint": "fang_-1"
+    },
+    {
+      "name": "contact_fang_+1",
+      "kind": "contact",
+      "joint": "fang_+1"
+    },
+    {
+      "name": "ground_segment_01",
+      "kind": "ground",
+      "joint": "segment_01"
+    },
+    {
+      "name": "ground_segment_08",
+      "kind": "ground",
+      "joint": "segment_08"
+    },
+    {
+      "name": "ground_segment_16",
+      "kind": "ground",
+      "joint": "segment_16"
+    }
+  ],
+  "target_regions": {
+    "arms": {
+      "name": "fang assembly",
+      "joints": [
+        "segment_12",
+        "segment_13",
+        "segment_14",
+        "segment_15",
+        "fang_-1",
+        "fang_+1"
+      ]
+    },
+    "legs": {
+      "name": "tail coils",
+      "joints": [
+        "segment_01",
+        "segment_02",
+        "segment_03",
+        "segment_04",
+        "segment_05"
+      ]
+    },
+    "torso": {
+      "name": "mid coils",
+      "joints": [
+        "root",
+        "torso",
+        "segment_06",
+        "segment_07",
+        "segment_08",
+        "segment_09",
+        "segment_10",
+        "segment_11"
+      ]
+    },
+    "head": {
+      "name": "armored head",
+      "joints": [
+        "segment_16"
+      ]
+    }
+  },
+  "tolerances": {
+    "pivot": 0.005,
+    "angle_deg": 0.5,
+    "limit_deg": 0.5,
+    "clearance": 0.025
+  }
+}

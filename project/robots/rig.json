@@ -171,5 +171,43 @@
         -0.02
       ]
     }
-  ]
+  ],
+  "target_regions": {
+    "arms": {
+      "name": "arms",
+      "joints": [
+        "shoulder_-1",
+        "shoulder_+1",
+        "elbow_-1",
+        "elbow_+1",
+        "wrist_-1",
+        "wrist_+1"
+      ]
+    },
+    "legs": {
+      "name": "legs",
+      "joints": [
+        "hip_-1",
+        "hip_+1",
+        "knee_-1",
+        "knee_+1",
+        "ankle_-1",
+        "ankle_+1"
+      ]
+    },
+    "torso": {
+      "name": "torso",
+      "joints": [
+        "root",
+        "torso",
+        "pelvis"
+      ]
+    },
+    "head": {
+      "name": "head",
+      "joints": [
+        "head"
+      ]
+    }
+  }
 }

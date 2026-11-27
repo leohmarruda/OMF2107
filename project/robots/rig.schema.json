@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ml2100/rig.schema.json",
+  "title": "ML2100 rig spec, schema v0 (draft, R16)",
+  "description": "Draft schema for robots/rig.json. Locked as v1 only after the all-HAR stress test (DEVPLAN R16). Required: version, units, axes, joints. Optional until R16 decides: appendages, sockets, target_regions (the former regions and components, merged), tolerances, limits. Appendage types extra_leg, wheel and shell were added for the 17-candidate roster (hexapod, octopod, monowheel, domed shell).",
+  "type": "object",
+  "required": ["version", "units", "axes", "joints"],
+  "additionalProperties": true,
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "schema_draft": { "const": 0 },
+    "families": {
+      "description": "Rig families: family name -> HAR ids sharing the same joints and hierarchy.",
+      "type": "object",
+      "additionalProperties": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+    },
+    "units": { "type": "string", "minLength": 1 },
+    "axes": {
+      "type": "object",
+      "required": ["up", "front", "lateral"],
+      "properties": {
+        "up": { "type": "string" },
+        "front": { "type": "string" },
+        "lateral": { "type": "string" }
+      }
+    },
+    "pose": { "type": "string" },
+    "pairs": { "type": "string" },
+    "mesh_groups": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "joints": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/joint" }
+    },
+    "appendages": {
+      "description": "Optional non-humanoid chains (rule 11). Joints of an appendage are listed in joints[] too.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/appendage" }
+    },
+    "sockets": {
+      "description": "Anchors on the rig: contact, ground, effect, swap.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/socket" }
+    },
+    "target_regions": {
+      "description": "R16/R27: the four fixed hit and damage slots (COMBAT_UPGRADE: arms, legs, torso, head), each named after the mecha's own anatomy and mapped to the joints it covers. Replaces the earlier separate 'regions' and 'components' sections. Every joint, the root included, belongs to exactly one target region (checked by validate_rig.py, since JSON Schema cannot express it). The region is fixed per joint and drives which component takes damage when the part is struck (approved 2026-11-24); it does not change with pose, attack or locomotion mode. Attack height (low, mid, high) is separate and only affects guarding. Armour and exposure are per-mecha tuning (higher armour = more hits before the state changes). Every slot stays operational in every state.",
+      "type": "object",
+      "required": ["arms", "legs", "torso", "head"],
+      "additionalProperties": false,
+      "properties": {
+        "arms": { "$ref": "#/$defs/target_region" },
+        "legs": { "$ref": "#/$defs/target_region" },
+        "torso": { "$ref": "#/$defs/target_region" },
+        "head": { "$ref": "#/$defs/target_region" }
+      }
+    },
+    "parts": {
+      "description": "Added 2026-11-26 (R16, draft): the blockout mesh as primitives that follow the joints. Each part is also a hurtbox for the target region of its joint (for a capsule or cylinder, of its 'from' joint). Shapes: box (joint, offset from the pivot, size x/y/z), sphere (joint, offset, radius), capsule and cylinder ('from' and 'to' joints, radius, cylinders may taper with radius_to). Segment counts for faceted rendering come from the blockout style brief, not from this file.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/part" }
+    },
+    "pushboxes": {
+      "description": "Added 2026-11-26 (R16, draft): the solid body in the fight plane per stance (stand, crouch, air): front and back along z (front is negative) and the height, metres, relative to the root. Arms, blades, horn and tail are omitted so appendages never block movement.",
+      "type": "object",
+      "properties": {
+        "note": { "type": "string" },
+        "stand": { "$ref": "#/$defs/pushbox" },
+        "crouch": { "$ref": "#/$defs/pushbox" },
+        "air": { "$ref": "#/$defs/pushbox" }
+      },
+      "additionalProperties": false
+    },
+    "mesh_dimensions": {
+      "description": "Added 2026-11-26: generated summary of the parts at the rest pose (bounding box, width, height, length, size per part). Never hand-edited.",
+      "type": "object"
+    },
+    "tolerances": {
+      "description": "Tolerances for har_check, in rig units unless stated.",
+      "type": "object",
+      "properties": {
+        "pivot": { "type": "number", "exclusiveMinimum": 0 },
+        "reach": { "type": "number", "exclusiveMinimum": 0 },
+        "proportion": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "additionalProperties": { "type": "number" }
+    }
+  },
+  "$defs": {
+    "vec3": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+    "joint": {
+      "type": "object",
+      "required": ["name", "parent", "pivot"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*(_[-+]1)?$" },
+        "parent": { "type": ["string", "null"] },
+        "pivot": { "$ref": "#/$defs/vec3" },
+        "limits": {
+          "description": "Rotation limits about one local axis (default X, the side-view plane), radians. 'axis' added after the hard-case stress test: a snake yaws about y, a wheel and a rotating core need their own axes.",
+          "type": "object",
+          "properties": { "axis": { "enum": ["x", "y", "z"] }, "min": { "type": "number" }, "max": { "type": "number" }, "continuous": { "type": "boolean", "description": "True for a joint that turns without a hard stop (wheel, rotating core); min and max then only wrap the angle." } },
+          "required": ["min", "max"]
+        },
+        "limits_extra": {
+          "description": "Added 2026-11-27 (R16, draft): further rotation axes for a joint that needs more than one (a shoulder or hip that must swing forward in the fight plane as well as sideways). Each entry is an axis with its own limits, radians. A pose names an extra axis as 'joint:axis' (for example 'shoulder_-1:x'). The primary axis in 'limits' rotates a child's point first, the extra axes after it, all about the joint pivot.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["axis", "min", "max"],
+            "properties": { "axis": { "enum": ["x", "y", "z"] }, "min": { "type": "number" }, "max": { "type": "number" } }
+          }
+        },
+        "target_region": { "$ref": "#/$defs/target_region_id" },
+        "optional": { "type": "boolean" }
+      }
+    },
+    "appendage": {
+      "type": "object",
+      "required": ["type", "attach", "joints", "behaviour"],
+      "properties": {
+        "type": { "enum": ["tail", "wing", "flail", "chain", "thruster", "extra_arm", "extra_leg", "weapon_mount", "wheel", "shell"] },
+        "attach": { "type": "string", "description": "Joint the chain hangs from." },
+        "joints": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "behaviour": { "enum": ["gameplay", "cosmetic"] },
+        "target_region": { "$ref": "#/$defs/target_region_id" }
+      }
+    },
+    "socket": {
+      "type": "object",
+      "required": ["name", "kind", "joint"],
+      "properties": {
+        "name": { "type": "string" },
+        "kind": { "enum": ["contact", "ground", "effect", "swap"] },
+        "joint": { "type": "string" },
+        "offset": { "$ref": "#/$defs/vec3" }
+      }
+    },
+    "part": {
+      "type": "object",
+      "required": ["name", "shape"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "shape": { "enum": ["box", "sphere", "capsule", "cylinder"] },
+        "joint": { "type": "string" },
+        "from": { "type": "string" },
+        "to": { "type": "string" },
+        "offset": { "$ref": "#/$defs/vec3" },
+        "size": { "$ref": "#/$defs/vec3" },
+        "radius": { "type": "number", "exclusiveMinimum": 0 },
+        "radius_to": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "pushbox": {
+      "type": "object",
+      "required": ["front", "back", "height"],
+      "properties": {
+        "front": { "type": "number", "maximum": 0 },
+        "back": { "type": "number", "minimum": 0 },
+        "height": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "target_region_id": { "enum": ["arms", "legs", "torso", "head"] },
+    "target_region": {
+      "type": "object",
+      "required": ["name", "joints"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "description": "Anatomy name for the slot, e.g. 'forelimbs', 'wing assembly'." },
+        "joints": { "type": "array", "items": { "type": "string" }, "minItems": 1, "uniqueItems": true },
+        "armour": { "type": "number", "minimum": 0 },
+        "exposure": { "type": "number", "minimum": 0 }
+      }
+    }
+  }
+}

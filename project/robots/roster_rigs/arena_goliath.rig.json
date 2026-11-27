@@ -1,0 +1,462 @@
+{
+  "version": 1,
+  "schema_draft": 0,
+  "units": "metres (design team seed data, 2026-11-24); floor y = 0, root on it at the origin",
+  "axes": {
+    "up": "+y",
+    "front": "-z (the fighter faces the opponent along -z)",
+    "lateral": "x; the paired joints are suffixed -1 and +1"
+  },
+  "pose": "rest pose from the design team; clips rotate a joint about the axis given in its limits, radians",
+  "pairs": "a joint in the list below with the suffix _-1 or _+1 exists once per side with the x of its pivot mirrored",
+  "notes": "Arena Goliath: seed data from the design team response of 2026-11-24 (docs/roster/RIG_DESIGN_TEAM_RESPONSE_2026-11-24.md), PROPOSED and NOT approved. Converted by script from their frame (+X forward, Z transverse) to ours (front -z, lateral x): their root became 'torso' and a new root sits at the origin; each joint has one axis, a reduced-DOF preliminary rig. Their constraints: All four arms map to Arms; avoid self-intersection between upper and lower pair. Appendages and sockets were derived by us (the response lists only terminal joints). Armour and exposure are unset (null in the response).",
+  "families": {
+    "humanoid_biped": [
+      "arena_goliath"
+    ]
+  },
+  "joints": [
+    {
+      "name": "root",
+      "parent": null,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "torso",
+      "parent": "root",
+      "pivot": [
+        0.0,
+        2.28,
+        0.0
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.2094,
+        "max": 0.2094
+      }
+    },
+    {
+      "name": "neck",
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        3.36,
+        0.0
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.4363,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "head",
+      "parent": "neck",
+      "pivot": [
+        0.0,
+        3.8,
+        0.0
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -1.2217,
+        "max": 1.2217
+      }
+    },
+    {
+      "name": "hip_-1",
+      "parent": "torso",
+      "pivot": [
+        -0.31,
+        1.96,
+        0.0
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.3142,
+        "max": 0.3142
+      }
+    },
+    {
+      "name": "knee_-1",
+      "parent": "hip_-1",
+      "pivot": [
+        -0.36,
+        1.0,
+        -0.32
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.4835,
+        "max": 1.1345
+      }
+    },
+    {
+      "name": "ankle_-1",
+      "parent": "knee_-1",
+      "pivot": [
+        -0.41,
+        0.26,
+        -0.16
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.6109,
+        "max": 0.6109
+      }
+    },
+    {
+      "name": "toe_-1",
+      "parent": "ankle_-1",
+      "pivot": [
+        -0.41,
+        0.08,
+        -0.52
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.4363,
+        "max": 0.6109
+      }
+    },
+    {
+      "name": "shoulder_-1",
+      "parent": "torso",
+      "pivot": [
+        -0.48,
+        3.12,
+        0.0
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -1.309,
+        "max": 1.1345
+      }
+    },
+    {
+      "name": "elbow_-1",
+      "parent": "shoulder_-1",
+      "pivot": [
+        -0.58,
+        2.32,
+        -0.64
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -2.2689,
+        "max": 0.5236
+      }
+    },
+    {
+      "name": "wrist_-1",
+      "parent": "elbow_-1",
+      "pivot": [
+        -0.58,
+        1.8,
+        -0.92
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.8727,
+        "max": 0.8727
+      }
+    },
+    {
+      "name": "hip_+1",
+      "parent": "torso",
+      "pivot": [
+        0.31,
+        1.96,
+        0.0
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.3142,
+        "max": 0.3142
+      }
+    },
+    {
+      "name": "knee_+1",
+      "parent": "hip_+1",
+      "pivot": [
+        0.36,
+        1.0,
+        -0.32
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.4835,
+        "max": 1.1345
+      }
+    },
+    {
+      "name": "ankle_+1",
+      "parent": "knee_+1",
+      "pivot": [
+        0.41,
+        0.26,
+        -0.16
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.6109,
+        "max": 0.6109
+      }
+    },
+    {
+      "name": "toe_+1",
+      "parent": "ankle_+1",
+      "pivot": [
+        0.41,
+        0.08,
+        -0.52
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.4363,
+        "max": 0.6109
+      }
+    },
+    {
+      "name": "shoulder_+1",
+      "parent": "torso",
+      "pivot": [
+        0.48,
+        3.12,
+        0.0
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -1.309,
+        "max": 1.1345
+      }
+    },
+    {
+      "name": "elbow_+1",
+      "parent": "shoulder_+1",
+      "pivot": [
+        0.58,
+        2.32,
+        -0.64
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -2.2689,
+        "max": 0.5236
+      }
+    },
+    {
+      "name": "wrist_+1",
+      "parent": "elbow_+1",
+      "pivot": [
+        0.58,
+        1.8,
+        -0.92
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.8727,
+        "max": 0.8727
+      }
+    },
+    {
+      "name": "lower_shoulder_-1",
+      "parent": "torso",
+      "pivot": [
+        -0.45,
+        2.4,
+        -0.03
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.9599,
+        "max": 0.9599
+      }
+    },
+    {
+      "name": "lower_elbow_-1",
+      "parent": "lower_shoulder_-1",
+      "pivot": [
+        -0.58,
+        1.93,
+        -0.33
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -2.0071,
+        "max": 0.8727
+      }
+    },
+    {
+      "name": "lower_gripper_-1",
+      "parent": "lower_elbow_-1",
+      "pivot": [
+        -0.6,
+        1.72,
+        -0.62
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.1345,
+        "max": 1.1345
+      }
+    },
+    {
+      "name": "lower_shoulder_+1",
+      "parent": "torso",
+      "pivot": [
+        0.45,
+        2.4,
+        -0.03
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.9599,
+        "max": 0.9599
+      }
+    },
+    {
+      "name": "lower_elbow_+1",
+      "parent": "lower_shoulder_+1",
+      "pivot": [
+        0.58,
+        1.93,
+        -0.33
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -2.0071,
+        "max": 0.8727
+      }
+    },
+    {
+      "name": "lower_gripper_+1",
+      "parent": "lower_elbow_+1",
+      "pivot": [
+        0.6,
+        1.72,
+        -0.62
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.1345,
+        "max": 1.1345
+      }
+    }
+  ],
+  "appendages": [
+    {
+      "type": "extra_arm",
+      "attach": "lower_shoulder_-1",
+      "joints": [
+        "lower_elbow_-1",
+        "lower_gripper_-1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "arms"
+    },
+    {
+      "type": "extra_arm",
+      "attach": "lower_shoulder_+1",
+      "joints": [
+        "lower_elbow_+1",
+        "lower_gripper_+1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "arms"
+    }
+  ],
+  "sockets": [
+    {
+      "name": "contact_head",
+      "kind": "contact",
+      "joint": "head"
+    },
+    {
+      "name": "ground_toe_-1",
+      "kind": "ground",
+      "joint": "toe_-1"
+    },
+    {
+      "name": "contact_wrist_-1",
+      "kind": "contact",
+      "joint": "wrist_-1"
+    },
+    {
+      "name": "ground_toe_+1",
+      "kind": "ground",
+      "joint": "toe_+1"
+    },
+    {
+      "name": "contact_wrist_+1",
+      "kind": "contact",
+      "joint": "wrist_+1"
+    },
+    {
+      "name": "contact_lower_gripper_-1",
+      "kind": "contact",
+      "joint": "lower_gripper_-1"
+    },
+    {
+      "name": "contact_lower_gripper_+1",
+      "kind": "contact",
+      "joint": "lower_gripper_+1"
+    }
+  ],
+  "target_regions": {
+    "arms": {
+      "name": "four arms",
+      "joints": [
+        "elbow_-1",
+        "wrist_-1",
+        "elbow_+1",
+        "wrist_+1",
+        "lower_elbow_-1",
+        "lower_gripper_-1",
+        "lower_elbow_+1",
+        "lower_gripper_+1"
+      ]
+    },
+    "legs": {
+      "name": "heavy legs",
+      "joints": [
+        "knee_-1",
+        "ankle_-1",
+        "toe_-1",
+        "knee_+1",
+        "ankle_+1",
+        "toe_+1"
+      ]
+    },
+    "torso": {
+      "name": "gladiator torso",
+      "joints": [
+        "root",
+        "torso",
+        "neck",
+        "hip_-1",
+        "shoulder_-1",
+        "hip_+1",
+        "shoulder_+1",
+        "lower_shoulder_-1",
+        "lower_shoulder_+1"
+      ]
+    },
+    "head": {
+      "name": "head",
+      "joints": [
+        "head"
+      ]
+    }
+  },
+  "tolerances": {
+    "pivot": 0.008,
+    "angle_deg": 0.5,
+    "limit_deg": 0.5,
+    "clearance": 0.04
+  }
+}

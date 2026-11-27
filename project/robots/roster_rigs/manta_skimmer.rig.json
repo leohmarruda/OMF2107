@@ -1,0 +1,275 @@
+{
+  "version": 1,
+  "schema_draft": 0,
+  "units": "metres (design team seed data, 2026-11-24); floor y = 0, root on it at the origin",
+  "axes": {
+    "up": "+y",
+    "front": "-z (the fighter faces the opponent along -z)",
+    "lateral": "x; the paired joints are suffixed -1 and +1"
+  },
+  "pose": "rest pose from the design team; clips rotate a joint about the axis given in its limits, radians",
+  "pairs": "a joint in the list below with the suffix _-1 or _+1 exists once per side with the x of its pivot mirrored",
+  "notes": "Manta Skimmer: seed data from the design team response of 2026-11-24 (docs/roster/RIG_DESIGN_TEAM_RESPONSE_2026-11-24.md), PROPOSED and NOT approved. Converted by script from their frame (+X forward, Z transverse) to ours (front -z, lateral x): their root became 'torso' and a new root sits at the origin; each joint has one axis, a reduced-DOF preliminary rig. Their constraints: Height measured with low hover; core depth .65 m; expanded fin span along Z. Hover drives Legs. Appendages and sockets were derived by us (the response lists only terminal joints). Armour and exposure are unset (null in the response).",
+  "families": {
+    "hover_wing": [
+      "manta_skimmer"
+    ]
+  },
+  "joints": [
+    {
+      "name": "root",
+      "parent": null,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "torso",
+      "parent": "root",
+      "pivot": [
+        0.0,
+        0.45,
+        0.0
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.2094,
+        "max": 0.2094
+      }
+    },
+    {
+      "name": "sensor_nose",
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        0.42,
+        -1.2
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.8727,
+        "max": 0.8727
+      }
+    },
+    {
+      "name": "fin_root_-1",
+      "parent": "torso",
+      "pivot": [
+        -0.4,
+        0.46,
+        0.05
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.8727,
+        "max": 0.8727
+      }
+    },
+    {
+      "name": "fin_mid_-1",
+      "parent": "fin_root_-1",
+      "pivot": [
+        -1.25,
+        0.39,
+        0.08
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -1.1345,
+        "max": 1.1345
+      }
+    },
+    {
+      "name": "fin_tip_-1",
+      "parent": "fin_mid_-1",
+      "pivot": [
+        -2.1,
+        0.31,
+        0.26
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -1.309,
+        "max": 1.309
+      }
+    },
+    {
+      "name": "thruster_-1",
+      "parent": "torso",
+      "pivot": [
+        -0.48,
+        0.19,
+        0.4
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.4363,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "fin_root_+1",
+      "parent": "torso",
+      "pivot": [
+        0.4,
+        0.46,
+        0.05
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.8727,
+        "max": 0.8727
+      }
+    },
+    {
+      "name": "fin_mid_+1",
+      "parent": "fin_root_+1",
+      "pivot": [
+        1.25,
+        0.39,
+        0.08
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -1.1345,
+        "max": 1.1345
+      }
+    },
+    {
+      "name": "fin_tip_+1",
+      "parent": "fin_mid_+1",
+      "pivot": [
+        2.1,
+        0.31,
+        0.26
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -1.309,
+        "max": 1.309
+      }
+    },
+    {
+      "name": "thruster_+1",
+      "parent": "torso",
+      "pivot": [
+        0.48,
+        0.19,
+        0.4
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.4363,
+        "max": 0.4363
+      }
+    }
+  ],
+  "appendages": [
+    {
+      "type": "wing",
+      "attach": "fin_root_-1",
+      "joints": [
+        "fin_mid_-1",
+        "fin_tip_-1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "arms"
+    },
+    {
+      "type": "wing",
+      "attach": "fin_root_+1",
+      "joints": [
+        "fin_mid_+1",
+        "fin_tip_+1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "arms"
+    },
+    {
+      "type": "thruster",
+      "attach": "torso",
+      "joints": [
+        "thruster_-1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "legs"
+    },
+    {
+      "type": "thruster",
+      "attach": "torso",
+      "joints": [
+        "thruster_+1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "legs"
+    }
+  ],
+  "sockets": [
+    {
+      "name": "contact_sensor_nose",
+      "kind": "contact",
+      "joint": "sensor_nose"
+    },
+    {
+      "name": "contact_fin_tip_-1",
+      "kind": "contact",
+      "joint": "fin_tip_-1"
+    },
+    {
+      "name": "ground_thruster_-1",
+      "kind": "ground",
+      "joint": "thruster_-1"
+    },
+    {
+      "name": "contact_fin_tip_+1",
+      "kind": "contact",
+      "joint": "fin_tip_+1"
+    },
+    {
+      "name": "ground_thruster_+1",
+      "kind": "ground",
+      "joint": "thruster_+1"
+    }
+  ],
+  "target_regions": {
+    "arms": {
+      "name": "fin blades",
+      "joints": [
+        "fin_mid_-1",
+        "fin_tip_-1",
+        "fin_mid_+1",
+        "fin_tip_+1"
+      ]
+    },
+    "legs": {
+      "name": "hover thrusters",
+      "joints": [
+        "thruster_-1",
+        "thruster_+1"
+      ]
+    },
+    "torso": {
+      "name": "protected core",
+      "joints": [
+        "root",
+        "torso",
+        "fin_root_-1",
+        "fin_root_+1"
+      ]
+    },
+    "head": {
+      "name": "sensor nose",
+      "joints": [
+        "sensor_nose"
+      ]
+    }
+  },
+  "tolerances": {
+    "pivot": 0.005,
+    "angle_deg": 0.5,
+    "limit_deg": 0.5,
+    "clearance": 0.015
+  }
+}

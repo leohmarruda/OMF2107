@@ -1,0 +1,422 @@
+{
+  "version": 1,
+  "schema_draft": 0,
+  "units": "metres (design team seed data, 2026-11-24); floor y = 0, root on it at the origin",
+  "axes": {
+    "up": "+y",
+    "front": "-z (the fighter faces the opponent along -z)",
+    "lateral": "x; the paired joints are suffixed -1 and +1"
+  },
+  "pose": "rest pose from the design team; clips rotate a joint about the axis given in its limits, radians",
+  "pairs": "a joint in the list below with the suffix _-1 or _+1 exists once per side with the x of its pivot mirrored",
+  "notes": "Mantis Reaver: seed data from the design team response of 2026-11-24 (docs/roster/RIG_DESIGN_TEAM_RESPONSE_2026-11-24.md), PROPOSED and NOT approved. Converted by script from their frame (+X forward, Z transverse) to ours (front -z, lateral x): their root became 'torso' and a new root sits at the origin; each joint has one axis, a reduced-DOF preliminary rig. Their constraints: Scythe folding is the primary critical articulation; verify bilateral clearance. Appendages and sockets were derived by us (the response lists only terminal joints). Armour and exposure are unset (null in the response).",
+  "families": {
+    "humanoid_biped": [
+      "mantis_reaver"
+    ]
+  },
+  "joints": [
+    {
+      "name": "root",
+      "parent": null,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "torso",
+      "parent": "root",
+      "pivot": [
+        0.0,
+        1.88,
+        0.0
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.2094,
+        "max": 0.2094
+      }
+    },
+    {
+      "name": "neck",
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        2.77,
+        0.0
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.4363,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "head",
+      "parent": "neck",
+      "pivot": [
+        0.0,
+        3.13,
+        0.0
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -1.2217,
+        "max": 1.2217
+      }
+    },
+    {
+      "name": "hip_-1",
+      "parent": "torso",
+      "pivot": [
+        -0.26,
+        1.62,
+        0.0
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.3142,
+        "max": 0.3142
+      }
+    },
+    {
+      "name": "knee_-1",
+      "parent": "hip_-1",
+      "pivot": [
+        -0.3,
+        0.82,
+        -0.26
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.4835,
+        "max": 1.1345
+      }
+    },
+    {
+      "name": "ankle_-1",
+      "parent": "knee_-1",
+      "pivot": [
+        -0.34,
+        0.21,
+        -0.13
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.6109,
+        "max": 0.6109
+      }
+    },
+    {
+      "name": "toe_-1",
+      "parent": "ankle_-1",
+      "pivot": [
+        -0.34,
+        0.07,
+        -0.43
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.4363,
+        "max": 0.6109
+      }
+    },
+    {
+      "name": "shoulder_-1",
+      "parent": "torso",
+      "pivot": [
+        -0.41,
+        2.57,
+        0.0
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -1.309,
+        "max": 1.1345
+      }
+    },
+    {
+      "name": "elbow_-1",
+      "parent": "shoulder_-1",
+      "pivot": [
+        -0.49,
+        1.91,
+        -0.53
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -2.2689,
+        "max": 0.5236
+      }
+    },
+    {
+      "name": "wrist_-1",
+      "parent": "elbow_-1",
+      "pivot": [
+        -0.49,
+        1.49,
+        -0.76
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.2217,
+        "max": 1.4835
+      }
+    },
+    {
+      "name": "scythe_hinge_-1",
+      "parent": "wrist_-1",
+      "pivot": [
+        -0.49,
+        1.75,
+        -0.99
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -2.7053,
+        "max": 0.0873
+      }
+    },
+    {
+      "name": "scythe_tip_-1",
+      "parent": "scythe_hinge_-1",
+      "pivot": [
+        -0.49,
+        1.55,
+        -1.39
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.2618,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "hip_+1",
+      "parent": "torso",
+      "pivot": [
+        0.26,
+        1.62,
+        0.0
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.3142,
+        "max": 0.3142
+      }
+    },
+    {
+      "name": "knee_+1",
+      "parent": "hip_+1",
+      "pivot": [
+        0.3,
+        0.82,
+        -0.26
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.4835,
+        "max": 1.1345
+      }
+    },
+    {
+      "name": "ankle_+1",
+      "parent": "knee_+1",
+      "pivot": [
+        0.34,
+        0.21,
+        -0.13
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.6109,
+        "max": 0.6109
+      }
+    },
+    {
+      "name": "toe_+1",
+      "parent": "ankle_+1",
+      "pivot": [
+        0.34,
+        0.07,
+        -0.43
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.4363,
+        "max": 0.6109
+      }
+    },
+    {
+      "name": "shoulder_+1",
+      "parent": "torso",
+      "pivot": [
+        0.41,
+        2.57,
+        0.0
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -1.309,
+        "max": 1.1345
+      }
+    },
+    {
+      "name": "elbow_+1",
+      "parent": "shoulder_+1",
+      "pivot": [
+        0.49,
+        1.91,
+        -0.53
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -2.2689,
+        "max": 0.5236
+      }
+    },
+    {
+      "name": "wrist_+1",
+      "parent": "elbow_+1",
+      "pivot": [
+        0.49,
+        1.49,
+        -0.76
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.2217,
+        "max": 1.4835
+      }
+    },
+    {
+      "name": "scythe_hinge_+1",
+      "parent": "wrist_+1",
+      "pivot": [
+        0.49,
+        1.75,
+        -0.99
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -2.7053,
+        "max": 0.0873
+      }
+    },
+    {
+      "name": "scythe_tip_+1",
+      "parent": "scythe_hinge_+1",
+      "pivot": [
+        0.49,
+        1.55,
+        -1.39
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.2618,
+        "max": 0.4363
+      }
+    }
+  ],
+  "appendages": [
+    {
+      "type": "weapon_mount",
+      "attach": "wrist_-1",
+      "joints": [
+        "scythe_hinge_-1",
+        "scythe_tip_-1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "arms"
+    },
+    {
+      "type": "weapon_mount",
+      "attach": "wrist_+1",
+      "joints": [
+        "scythe_hinge_+1",
+        "scythe_tip_+1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "arms"
+    }
+  ],
+  "sockets": [
+    {
+      "name": "contact_head",
+      "kind": "contact",
+      "joint": "head"
+    },
+    {
+      "name": "ground_toe_-1",
+      "kind": "ground",
+      "joint": "toe_-1"
+    },
+    {
+      "name": "contact_scythe_tip_-1",
+      "kind": "contact",
+      "joint": "scythe_tip_-1"
+    },
+    {
+      "name": "ground_toe_+1",
+      "kind": "ground",
+      "joint": "toe_+1"
+    },
+    {
+      "name": "contact_scythe_tip_+1",
+      "kind": "contact",
+      "joint": "scythe_tip_+1"
+    }
+  ],
+  "target_regions": {
+    "arms": {
+      "name": "scythe arms",
+      "joints": [
+        "elbow_-1",
+        "wrist_-1",
+        "scythe_hinge_-1",
+        "scythe_tip_-1",
+        "elbow_+1",
+        "wrist_+1",
+        "scythe_hinge_+1",
+        "scythe_tip_+1"
+      ]
+    },
+    "legs": {
+      "name": "legs",
+      "joints": [
+        "knee_-1",
+        "ankle_-1",
+        "toe_-1",
+        "knee_+1",
+        "ankle_+1",
+        "toe_+1"
+      ]
+    },
+    "torso": {
+      "name": "narrow thorax",
+      "joints": [
+        "root",
+        "torso",
+        "neck",
+        "hip_-1",
+        "shoulder_-1",
+        "hip_+1",
+        "shoulder_+1"
+      ]
+    },
+    "head": {
+      "name": "head",
+      "joints": [
+        "head"
+      ]
+    }
+  },
+  "tolerances": {
+    "pivot": 0.0066,
+    "angle_deg": 0.5,
+    "limit_deg": 0.5,
+    "clearance": 0.033
+  }
+}

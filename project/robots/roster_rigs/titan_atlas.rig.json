@@ -1,0 +1,340 @@
+{
+  "version": 1,
+  "schema_draft": 0,
+  "units": "metres (design team seed data, 2026-11-24); floor y = 0, root on it at the origin",
+  "axes": {
+    "up": "+y",
+    "front": "-z (the fighter faces the opponent along -z)",
+    "lateral": "x; the paired joints are suffixed -1 and +1"
+  },
+  "pose": "rest pose from the design team; clips rotate a joint about the axis given in its limits, radians",
+  "pairs": "a joint in the list below with the suffix _-1 or _+1 exists once per side with the x of its pivot mirrored",
+  "notes": "Titan Atlas: seed data from the design team response of 2026-11-24 (docs/roster/RIG_DESIGN_TEAM_RESPONSE_2026-11-24.md), PROPOSED and NOT approved. Converted by script from their frame (+X forward, Z transverse) to ours (front -z, lateral x): their root became 'torso' and a new root sits at the origin; each joint has one axis, a reduced-DOF preliminary rig. Their constraints: Reach down to small opponents must be checked in gameplay. Appendages and sockets were derived by us (the response lists only terminal joints). Armour and exposure are unset (null in the response).",
+  "families": {
+    "humanoid_biped": [
+      "titan_atlas"
+    ]
+  },
+  "joints": [
+    {
+      "name": "root",
+      "parent": null,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "torso",
+      "parent": "root",
+      "pivot": [
+        0.0,
+        4.1,
+        0.0
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.2094,
+        "max": 0.2094
+      }
+    },
+    {
+      "name": "neck",
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        6.05,
+        0.0
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.4363,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "head",
+      "parent": "neck",
+      "pivot": [
+        0.0,
+        6.84,
+        0.0
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -1.2217,
+        "max": 1.2217
+      }
+    },
+    {
+      "name": "hip_-1",
+      "parent": "torso",
+      "pivot": [
+        -0.31,
+        3.53,
+        0.0
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.3142,
+        "max": 0.3142
+      }
+    },
+    {
+      "name": "knee_-1",
+      "parent": "hip_-1",
+      "pivot": [
+        -0.36,
+        1.8,
+        -0.58
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.4835,
+        "max": 1.1345
+      }
+    },
+    {
+      "name": "ankle_-1",
+      "parent": "knee_-1",
+      "pivot": [
+        -0.41,
+        0.47,
+        -0.29
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.6109,
+        "max": 0.6109
+      }
+    },
+    {
+      "name": "toe_-1",
+      "parent": "ankle_-1",
+      "pivot": [
+        -0.41,
+        0.14,
+        -0.94
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.4363,
+        "max": 0.6109
+      }
+    },
+    {
+      "name": "shoulder_-1",
+      "parent": "torso",
+      "pivot": [
+        -0.48,
+        5.62,
+        0.0
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -1.309,
+        "max": 1.1345
+      }
+    },
+    {
+      "name": "elbow_-1",
+      "parent": "shoulder_-1",
+      "pivot": [
+        -0.58,
+        4.18,
+        -1.15
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -2.2689,
+        "max": 0.5236
+      }
+    },
+    {
+      "name": "wrist_-1",
+      "parent": "elbow_-1",
+      "pivot": [
+        -0.58,
+        3.24,
+        -1.66
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.8727,
+        "max": 0.8727
+      }
+    },
+    {
+      "name": "hip_+1",
+      "parent": "torso",
+      "pivot": [
+        0.31,
+        3.53,
+        0.0
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.3142,
+        "max": 0.3142
+      }
+    },
+    {
+      "name": "knee_+1",
+      "parent": "hip_+1",
+      "pivot": [
+        0.36,
+        1.8,
+        -0.58
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.4835,
+        "max": 1.1345
+      }
+    },
+    {
+      "name": "ankle_+1",
+      "parent": "knee_+1",
+      "pivot": [
+        0.41,
+        0.47,
+        -0.29
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.6109,
+        "max": 0.6109
+      }
+    },
+    {
+      "name": "toe_+1",
+      "parent": "ankle_+1",
+      "pivot": [
+        0.41,
+        0.14,
+        -0.94
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.4363,
+        "max": 0.6109
+      }
+    },
+    {
+      "name": "shoulder_+1",
+      "parent": "torso",
+      "pivot": [
+        0.48,
+        5.62,
+        0.0
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -1.309,
+        "max": 1.1345
+      }
+    },
+    {
+      "name": "elbow_+1",
+      "parent": "shoulder_+1",
+      "pivot": [
+        0.58,
+        4.18,
+        -1.15
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -2.2689,
+        "max": 0.5236
+      }
+    },
+    {
+      "name": "wrist_+1",
+      "parent": "elbow_+1",
+      "pivot": [
+        0.58,
+        3.24,
+        -1.66
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.8727,
+        "max": 0.8727
+      }
+    }
+  ],
+  "sockets": [
+    {
+      "name": "contact_head",
+      "kind": "contact",
+      "joint": "head"
+    },
+    {
+      "name": "ground_toe_-1",
+      "kind": "ground",
+      "joint": "toe_-1"
+    },
+    {
+      "name": "contact_wrist_-1",
+      "kind": "contact",
+      "joint": "wrist_-1"
+    },
+    {
+      "name": "ground_toe_+1",
+      "kind": "ground",
+      "joint": "toe_+1"
+    },
+    {
+      "name": "contact_wrist_+1",
+      "kind": "contact",
+      "joint": "wrist_+1"
+    }
+  ],
+  "target_regions": {
+    "arms": {
+      "name": "strong arms",
+      "joints": [
+        "elbow_-1",
+        "wrist_-1",
+        "elbow_+1",
+        "wrist_+1"
+      ]
+    },
+    "legs": {
+      "name": "pillar legs",
+      "joints": [
+        "knee_-1",
+        "ankle_-1",
+        "toe_-1",
+        "knee_+1",
+        "ankle_+1",
+        "toe_+1"
+      ]
+    },
+    "torso": {
+      "name": "structural torso",
+      "joints": [
+        "root",
+        "torso",
+        "neck",
+        "hip_-1",
+        "shoulder_-1",
+        "hip_+1",
+        "shoulder_+1"
+      ]
+    },
+    "head": {
+      "name": "head",
+      "joints": [
+        "head"
+      ]
+    }
+  },
+  "tolerances": {
+    "pivot": 0.0144,
+    "angle_deg": 0.5,
+    "limit_deg": 0.5,
+    "clearance": 0.05
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "schema_draft": 0,
+  "units": "metres (design team seed data, 2026-11-24); floor y = 0, root on it at the origin",
+  "axes": {
+    "up": "+y",
+    "front": "-z (the fighter faces the opponent along -z)",
+    "lateral": "x; the paired joints are suffixed -1 and +1"
+  },
+  "pose": "rest pose from the design team; clips rotate a joint about the axis given in its limits, radians",
+  "pairs": "a joint in the list below with the suffix _-1 or _+1 exists once per side with the x of its pivot mirrored",
+  "notes": "Monowheel Striker: seed data from the design team response of 2026-11-24 (docs/roster/RIG_DESIGN_TEAM_RESPONSE_2026-11-24.md), PROPOSED and NOT approved. Converted by script from their frame (+X forward, Z transverse) to ours (front -z, lateral x): their root became 'torso' and a new root sits at the origin; each joint has one axis, a reduced-DOF preliminary rig. Their constraints: Large 3.0 m central drive ring and suspended core; wheel assigned Legs; rolling about Z. Appendages and sockets were derived by us (the response lists only terminal joints). Armour and exposure are unset (null in the response).",
+  "families": {
+    "wheeled": [
+      "monowheel_striker"
+    ]
+  },
+  "joints": [
+    {
+      "name": "root",
+      "parent": null,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "torso",
+      "parent": "root",
+      "pivot": [
+        0.0,
+        1.56,
+        0.0
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.2094,
+        "max": 0.2094
+      }
+    },
+    {
+      "name": "wheel_axle",
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -3.1416,
+        "max": 3.1416,
+        "continuous": true
+      }
+    },
+    {
+      "name": "wheel_rim",
+      "parent": "wheel_axle",
+      "pivot": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -3.1416,
+        "max": 3.1416,
+        "continuous": true
+      }
+    },
+    {
+      "name": "sensor_head",
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        2.37,
+        -0.2
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -1.0472,
+        "max": 1.0472
+      }
+    },
+    {
+      "name": "arm_mount_-1",
+      "parent": "torso",
+      "pivot": [
+        -0.23,
+        1.91,
+        -0.35
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -1.1345,
+        "max": 1.1345
+      }
+    },
+    {
+      "name": "arm_elbow_-1",
+      "parent": "arm_mount_-1",
+      "pivot": [
+        -0.35,
+        1.79,
+        -1.01
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.7453,
+        "max": 1.1345
+      }
+    },
+    {
+      "name": "striker_-1",
+      "parent": "arm_elbow_-1",
+      "pivot": [
+        -0.36,
+        1.48,
+        -1.46
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.8727,
+        "max": 0.9599
+      }
+    },
+    {
+      "name": "arm_mount_+1",
+      "parent": "torso",
+      "pivot": [
+        0.23,
+        1.91,
+        -0.35
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -1.1345,
+        "max": 1.1345
+      }
+    },
+    {
+      "name": "arm_elbow_+1",
+      "parent": "arm_mount_+1",
+      "pivot": [
+        0.35,
+        1.79,
+        -1.01
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.7453,
+        "max": 1.1345
+      }
+    },
+    {
+      "name": "striker_+1",
+      "parent": "arm_elbow_+1",
+      "pivot": [
+        0.36,
+        1.48,
+        -1.46
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.8727,
+        "max": 0.9599
+      }
+    }
+  ],
+  "appendages": [
+    {
+      "type": "wheel",
+      "attach": "torso",
+      "joints": [
+        "wheel_axle",
+        "wheel_rim"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "legs"
+    },
+    {
+      "type": "weapon_mount",
+      "attach": "arm_elbow_-1",
+      "joints": [
+        "striker_-1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "arms"
+    },
+    {
+      "type": "weapon_mount",
+      "attach": "arm_elbow_+1",
+      "joints": [
+        "striker_+1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "arms"
+    }
+  ],
+  "sockets": [
+    {
+      "name": "contact_sensor_head",
+      "kind": "contact",
+      "joint": "sensor_head"
+    },
+    {
+      "name": "contact_striker_-1",
+      "kind": "contact",
+      "joint": "striker_-1"
+    },
+    {
+      "name": "contact_striker_+1",
+      "kind": "contact",
+      "joint": "striker_+1"
+    },
+    {
+      "name": "ground_wheel",
+      "kind": "ground",
+      "joint": "wheel_rim",
+      "offset": [
+        0,
+        -1.5,
+        0
+      ]
+    }
+  ],
+  "target_regions": {
+    "arms": {
+      "name": "strike arms",
+      "joints": [
+        "arm_elbow_-1",
+        "striker_-1",
+        "arm_elbow_+1",
+        "striker_+1"
+      ]
+    },
+    "legs": {
+      "name": "drive wheel",
+      "joints": [
+        "wheel_axle",
+        "wheel_rim"
+      ]
+    },
+    "torso": {
+      "name": "suspended body",
+      "joints": [
+        "root",
+        "torso",
+        "arm_mount_-1",
+        "arm_mount_+1"
+      ]
+    },
+    "head": {
+      "name": "sensor head",
+      "joints": [
+        "sensor_head"
+      ]
+    }
+  },
+  "tolerances": {
+    "pivot": 0.0064,
+    "angle_deg": 0.5,
+    "limit_deg": 0.5,
+    "clearance": 0.032
+  }
+}

@@ -1,0 +1,584 @@
+{
+  "version": 1,
+  "schema_draft": 0,
+  "units": "metres (design team seed data, 2026-11-24); floor y = 0, root on it at the origin",
+  "axes": {
+    "up": "+y",
+    "front": "-z (the fighter faces the opponent along -z)",
+    "lateral": "x; the paired joints are suffixed -1 and +1"
+  },
+  "pose": "rest pose from the design team; clips rotate a joint about the axis given in its limits, radians",
+  "pairs": "a joint in the list below with the suffix _-1 or _+1 exists once per side with the x of its pivot mirrored",
+  "notes": "Siege Scarab: seed data from the design team response of 2026-11-24 (docs/roster/RIG_DESIGN_TEAM_RESPONSE_2026-11-24.md), PROPOSED and NOT approved. Converted by script from their frame (+X forward, Z transverse) to ours (front -z, lateral x): their root became 'torso' and a new root sits at the origin; each joint has one axis, a reduced-DOF preliminary rig. Their constraints: Six support legs all Legs; separate front manipulators Arms; carapace Torso. Appendages and sockets were derived by us (the response lists only terminal joints). Armour and exposure are unset (null in the response).",
+  "families": {
+    "hexapod": [
+      "siege_scarab"
+    ]
+  },
+  "joints": [
+    {
+      "name": "root",
+      "parent": null,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "torso",
+      "parent": "root",
+      "pivot": [
+        0.0,
+        1.36,
+        0.0
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.2094,
+        "max": 0.2094
+      }
+    },
+    {
+      "name": "sensor_root",
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        1.52,
+        -1.15
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.6981,
+        "max": 0.6981
+      }
+    },
+    {
+      "name": "sensor_head",
+      "parent": "sensor_root",
+      "pivot": [
+        0.0,
+        1.65,
+        -1.55
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -1.1345,
+        "max": 1.1345
+      }
+    },
+    {
+      "name": "abdomen",
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        1.45,
+        1.04
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.3142,
+        "max": 0.3142
+      }
+    },
+    {
+      "name": "leg1_mount_-1",
+      "parent": "torso",
+      "pivot": [
+        -0.49,
+        1.36,
+        -1.08
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -1.0472,
+        "max": 1.0472
+      }
+    },
+    {
+      "name": "leg1_elbow_-1",
+      "parent": "leg1_mount_-1",
+      "pivot": [
+        -1.03,
+        1.03,
+        -1.37
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.3963,
+        "max": 1.4835
+      }
+    },
+    {
+      "name": "leg1_foot_-1",
+      "parent": "leg1_elbow_-1",
+      "pivot": [
+        -1.27,
+        0.0,
+        -1.51
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.7854,
+        "max": 0.7854
+      }
+    },
+    {
+      "name": "leg2_mount_-1",
+      "parent": "torso",
+      "pivot": [
+        -0.49,
+        1.36,
+        0.0
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -1.0472,
+        "max": 1.0472
+      }
+    },
+    {
+      "name": "leg2_elbow_-1",
+      "parent": "leg2_mount_-1",
+      "pivot": [
+        -1.03,
+        1.03,
+        -0.2
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.3963,
+        "max": 1.4835
+      }
+    },
+    {
+      "name": "leg2_foot_-1",
+      "parent": "leg2_elbow_-1",
+      "pivot": [
+        -1.27,
+        0.0,
+        -0.31
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.7854,
+        "max": 0.7854
+      }
+    },
+    {
+      "name": "leg3_mount_-1",
+      "parent": "torso",
+      "pivot": [
+        -0.49,
+        1.36,
+        1.08
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -1.0472,
+        "max": 1.0472
+      }
+    },
+    {
+      "name": "leg3_elbow_-1",
+      "parent": "leg3_mount_-1",
+      "pivot": [
+        -1.03,
+        1.03,
+        0.97
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.3963,
+        "max": 1.4835
+      }
+    },
+    {
+      "name": "leg3_foot_-1",
+      "parent": "leg3_elbow_-1",
+      "pivot": [
+        -1.27,
+        0.0,
+        0.9
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.7854,
+        "max": 0.7854
+      }
+    },
+    {
+      "name": "tool_mount_-1",
+      "parent": "torso",
+      "pivot": [
+        -0.35,
+        1.3,
+        -1.08
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -1.2217,
+        "max": 1.2217
+      }
+    },
+    {
+      "name": "tool_-1",
+      "parent": "tool_mount_-1",
+      "pivot": [
+        -0.43,
+        0.92,
+        -1.84
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -2.1817,
+        "max": 1.0472
+      }
+    },
+    {
+      "name": "leg1_mount_+1",
+      "parent": "torso",
+      "pivot": [
+        0.49,
+        1.36,
+        -1.08
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -1.0472,
+        "max": 1.0472
+      }
+    },
+    {
+      "name": "leg1_elbow_+1",
+      "parent": "leg1_mount_+1",
+      "pivot": [
+        1.03,
+        1.03,
+        -1.37
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.3963,
+        "max": 1.4835
+      }
+    },
+    {
+      "name": "leg1_foot_+1",
+      "parent": "leg1_elbow_+1",
+      "pivot": [
+        1.27,
+        0.0,
+        -1.51
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.7854,
+        "max": 0.7854
+      }
+    },
+    {
+      "name": "leg2_mount_+1",
+      "parent": "torso",
+      "pivot": [
+        0.49,
+        1.36,
+        0.0
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -1.0472,
+        "max": 1.0472
+      }
+    },
+    {
+      "name": "leg2_elbow_+1",
+      "parent": "leg2_mount_+1",
+      "pivot": [
+        1.03,
+        1.03,
+        -0.2
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.3963,
+        "max": 1.4835
+      }
+    },
+    {
+      "name": "leg2_foot_+1",
+      "parent": "leg2_elbow_+1",
+      "pivot": [
+        1.27,
+        0.0,
+        -0.31
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.7854,
+        "max": 0.7854
+      }
+    },
+    {
+      "name": "leg3_mount_+1",
+      "parent": "torso",
+      "pivot": [
+        0.49,
+        1.36,
+        1.08
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -1.0472,
+        "max": 1.0472
+      }
+    },
+    {
+      "name": "leg3_elbow_+1",
+      "parent": "leg3_mount_+1",
+      "pivot": [
+        1.03,
+        1.03,
+        0.97
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.3963,
+        "max": 1.4835
+      }
+    },
+    {
+      "name": "leg3_foot_+1",
+      "parent": "leg3_elbow_+1",
+      "pivot": [
+        1.27,
+        0.0,
+        0.9
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.7854,
+        "max": 0.7854
+      }
+    },
+    {
+      "name": "tool_mount_+1",
+      "parent": "torso",
+      "pivot": [
+        0.35,
+        1.3,
+        -1.08
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -1.2217,
+        "max": 1.2217
+      }
+    },
+    {
+      "name": "tool_+1",
+      "parent": "tool_mount_+1",
+      "pivot": [
+        0.43,
+        0.92,
+        -1.84
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -2.1817,
+        "max": 1.0472
+      }
+    }
+  ],
+  "appendages": [
+    {
+      "type": "shell",
+      "attach": "torso",
+      "joints": [
+        "abdomen"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "torso"
+    },
+    {
+      "type": "extra_leg",
+      "attach": "leg1_mount_-1",
+      "joints": [
+        "leg1_elbow_-1",
+        "leg1_foot_-1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "legs"
+    },
+    {
+      "type": "extra_leg",
+      "attach": "leg1_mount_+1",
+      "joints": [
+        "leg1_elbow_+1",
+        "leg1_foot_+1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "legs"
+    },
+    {
+      "type": "extra_leg",
+      "attach": "leg2_mount_-1",
+      "joints": [
+        "leg2_elbow_-1",
+        "leg2_foot_-1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "legs"
+    },
+    {
+      "type": "extra_leg",
+      "attach": "leg2_mount_+1",
+      "joints": [
+        "leg2_elbow_+1",
+        "leg2_foot_+1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "legs"
+    },
+    {
+      "type": "extra_leg",
+      "attach": "leg3_mount_-1",
+      "joints": [
+        "leg3_elbow_-1",
+        "leg3_foot_-1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "legs"
+    },
+    {
+      "type": "extra_leg",
+      "attach": "leg3_mount_+1",
+      "joints": [
+        "leg3_elbow_+1",
+        "leg3_foot_+1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "legs"
+    },
+    {
+      "type": "weapon_mount",
+      "attach": "tool_mount_-1",
+      "joints": [
+        "tool_-1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "arms"
+    },
+    {
+      "type": "weapon_mount",
+      "attach": "tool_mount_+1",
+      "joints": [
+        "tool_+1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "arms"
+    }
+  ],
+  "sockets": [
+    {
+      "name": "contact_sensor_head",
+      "kind": "contact",
+      "joint": "sensor_head"
+    },
+    {
+      "name": "ground_leg1_foot_-1",
+      "kind": "ground",
+      "joint": "leg1_foot_-1"
+    },
+    {
+      "name": "ground_leg2_foot_-1",
+      "kind": "ground",
+      "joint": "leg2_foot_-1"
+    },
+    {
+      "name": "ground_leg3_foot_-1",
+      "kind": "ground",
+      "joint": "leg3_foot_-1"
+    },
+    {
+      "name": "contact_tool_-1",
+      "kind": "contact",
+      "joint": "tool_-1"
+    },
+    {
+      "name": "ground_leg1_foot_+1",
+      "kind": "ground",
+      "joint": "leg1_foot_+1"
+    },
+    {
+      "name": "ground_leg2_foot_+1",
+      "kind": "ground",
+      "joint": "leg2_foot_+1"
+    },
+    {
+      "name": "ground_leg3_foot_+1",
+      "kind": "ground",
+      "joint": "leg3_foot_+1"
+    },
+    {
+      "name": "contact_tool_+1",
+      "kind": "contact",
+      "joint": "tool_+1"
+    }
+  ],
+  "target_regions": {
+    "arms": {
+      "name": "foreclaws (front legs)",
+      "joints": [
+        "tool_-1",
+        "tool_+1"
+      ]
+    },
+    "legs": {
+      "name": "walking legs",
+      "joints": [
+        "leg1_elbow_-1",
+        "leg1_foot_-1",
+        "leg2_elbow_-1",
+        "leg2_foot_-1",
+        "leg3_elbow_-1",
+        "leg3_foot_-1",
+        "leg1_elbow_+1",
+        "leg1_foot_+1",
+        "leg2_elbow_+1",
+        "leg2_foot_+1",
+        "leg3_elbow_+1",
+        "leg3_foot_+1"
+      ]
+    },
+    "torso": {
+      "name": "domed shell",
+      "joints": [
+        "root",
+        "torso",
+        "sensor_root",
+        "abdomen",
+        "leg1_mount_-1",
+        "leg2_mount_-1",
+        "leg3_mount_-1",
+        "tool_mount_-1",
+        "leg1_mount_+1",
+        "leg2_mount_+1",
+        "leg3_mount_+1",
+        "tool_mount_+1"
+      ]
+    },
+    "head": {
+      "name": "horned head",
+      "joints": [
+        "sensor_head"
+      ]
+    }
+  },
+  "tolerances": {
+    "pivot": 0.005,
+    "angle_deg": 0.5,
+    "limit_deg": 0.5,
+    "clearance": 0.022
+  }
+}

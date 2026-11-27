@@ -1,0 +1,406 @@
+{
+  "version": 1,
+  "schema_draft": 0,
+  "units": "metres (design team seed data, 2026-11-24); floor y = 0, root on it at the origin",
+  "axes": {
+    "up": "+y",
+    "front": "-z (the fighter faces the opponent along -z)",
+    "lateral": "x; the paired joints are suffixed -1 and +1"
+  },
+  "pose": "rest pose from the design team; clips rotate a joint about the axis given in its limits, radians",
+  "pairs": "a joint in the list below with the suffix _-1 or _+1 exists once per side with the x of its pivot mirrored",
+  "notes": "Pterosaur Striker: seed data from the design team response of 2026-11-24 (docs/roster/RIG_DESIGN_TEAM_RESPONSE_2026-11-24.md), PROPOSED and NOT approved. Converted by script from their frame (+X forward, Z transverse) to ours (front -z, lateral x): their root became 'torso' and a new root sits at the origin; each joint has one axis, a reduced-DOF preliminary rig. Their constraints: Whole wing-forelimb including ground contact stays Arms; no wing damage flight penalty. Appendages and sockets were derived by us (the response lists only terminal joints). Armour and exposure are unset (null in the response).",
+  "families": {
+    "quadruped": [
+      "pterosaur_striker"
+    ]
+  },
+  "joints": [
+    {
+      "name": "root",
+      "parent": null,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "torso",
+      "parent": "root",
+      "pivot": [
+        0.0,
+        1.6,
+        0.0
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.2094,
+        "max": 0.2094
+      }
+    },
+    {
+      "name": "neck",
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        2.23,
+        0.0
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.4363,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "head",
+      "parent": "neck",
+      "pivot": [
+        0.0,
+        2.68,
+        0.0
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -1.2217,
+        "max": 1.2217
+      }
+    },
+    {
+      "name": "ram",
+      "parent": "head",
+      "pivot": [
+        0.0,
+        2.42,
+        -1.52
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.2094,
+        "max": 0.2094
+      }
+    },
+    {
+      "name": "rear_hip_-1",
+      "parent": "torso",
+      "pivot": [
+        -0.45,
+        1.25,
+        0.85
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.4363,
+        "max": 0.384
+      }
+    },
+    {
+      "name": "rear_knee_-1",
+      "parent": "rear_hip_-1",
+      "pivot": [
+        -0.55,
+        0.65,
+        0.85
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.309,
+        "max": 1.309
+      }
+    },
+    {
+      "name": "rear_foot_-1",
+      "parent": "rear_knee_-1",
+      "pivot": [
+        -0.63,
+        0.0,
+        0.55
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.6981,
+        "max": 0.6109
+      }
+    },
+    {
+      "name": "wing_root_-1",
+      "parent": "torso",
+      "pivot": [
+        -0.48,
+        1.95,
+        0.0
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -1.6581,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "wing_elbow_-1",
+      "parent": "wing_root_-1",
+      "pivot": [
+        -1.2,
+        1.28,
+        -0.35
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.4363,
+        "max": 2.0944
+      }
+    },
+    {
+      "name": "wing_outer_-1",
+      "parent": "wing_elbow_-1",
+      "pivot": [
+        -3.0,
+        1.6,
+        -0.1
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.4363,
+        "max": 1.7453
+      }
+    },
+    {
+      "name": "wing_foot_-1",
+      "parent": "wing_elbow_-1",
+      "pivot": [
+        -0.95,
+        0.0,
+        -0.73
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.0472,
+        "max": 1.2217
+      }
+    },
+    {
+      "name": "rear_hip_+1",
+      "parent": "torso",
+      "pivot": [
+        0.45,
+        1.25,
+        0.85
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.4363,
+        "max": 0.384
+      }
+    },
+    {
+      "name": "rear_knee_+1",
+      "parent": "rear_hip_+1",
+      "pivot": [
+        0.55,
+        0.65,
+        0.85
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.309,
+        "max": 1.309
+      }
+    },
+    {
+      "name": "rear_foot_+1",
+      "parent": "rear_knee_+1",
+      "pivot": [
+        0.63,
+        0.0,
+        0.55
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.6981,
+        "max": 0.6109
+      }
+    },
+    {
+      "name": "wing_root_+1",
+      "parent": "torso",
+      "pivot": [
+        0.48,
+        1.95,
+        0.0
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -1.6581,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "wing_elbow_+1",
+      "parent": "wing_root_+1",
+      "pivot": [
+        1.2,
+        1.28,
+        -0.35
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.4363,
+        "max": 2.0944
+      }
+    },
+    {
+      "name": "wing_outer_+1",
+      "parent": "wing_elbow_+1",
+      "pivot": [
+        3.0,
+        1.6,
+        -0.1
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.4363,
+        "max": 1.7453
+      }
+    },
+    {
+      "name": "wing_foot_+1",
+      "parent": "wing_elbow_+1",
+      "pivot": [
+        0.95,
+        0.0,
+        -0.73
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.0472,
+        "max": 1.2217
+      }
+    }
+  ],
+  "appendages": [
+    {
+      "type": "wing",
+      "attach": "wing_root_-1",
+      "joints": [
+        "wing_elbow_-1",
+        "wing_outer_-1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "arms"
+    },
+    {
+      "type": "wing",
+      "attach": "wing_root_+1",
+      "joints": [
+        "wing_elbow_+1",
+        "wing_outer_+1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "arms"
+    },
+    {
+      "type": "weapon_mount",
+      "attach": "head",
+      "joints": [
+        "ram"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "head"
+    }
+  ],
+  "sockets": [
+    {
+      "name": "contact_ram",
+      "kind": "contact",
+      "joint": "ram"
+    },
+    {
+      "name": "ground_rear_foot_-1",
+      "kind": "ground",
+      "joint": "rear_foot_-1"
+    },
+    {
+      "name": "contact_wing_outer_-1",
+      "kind": "contact",
+      "joint": "wing_outer_-1"
+    },
+    {
+      "name": "contact_wing_foot_-1",
+      "kind": "contact",
+      "joint": "wing_foot_-1"
+    },
+    {
+      "name": "ground_wing_foot_-1",
+      "kind": "ground",
+      "joint": "wing_foot_-1"
+    },
+    {
+      "name": "ground_rear_foot_+1",
+      "kind": "ground",
+      "joint": "rear_foot_+1"
+    },
+    {
+      "name": "contact_wing_outer_+1",
+      "kind": "contact",
+      "joint": "wing_outer_+1"
+    },
+    {
+      "name": "contact_wing_foot_+1",
+      "kind": "contact",
+      "joint": "wing_foot_+1"
+    },
+    {
+      "name": "ground_wing_foot_+1",
+      "kind": "ground",
+      "joint": "wing_foot_+1"
+    }
+  ],
+  "target_regions": {
+    "arms": {
+      "name": "wing-forelimbs",
+      "joints": [
+        "wing_elbow_-1",
+        "wing_outer_-1",
+        "wing_foot_-1",
+        "wing_elbow_+1",
+        "wing_outer_+1",
+        "wing_foot_+1"
+      ]
+    },
+    "legs": {
+      "name": "hind legs",
+      "joints": [
+        "rear_knee_-1",
+        "rear_foot_-1",
+        "rear_knee_+1",
+        "rear_foot_+1"
+      ]
+    },
+    "torso": {
+      "name": "body",
+      "joints": [
+        "root",
+        "torso",
+        "neck",
+        "rear_hip_-1",
+        "wing_root_-1",
+        "rear_hip_+1",
+        "wing_root_+1"
+      ]
+    },
+    "head": {
+      "name": "ram head",
+      "joints": [
+        "head",
+        "ram"
+      ]
+    }
+  },
+  "tolerances": {
+    "pivot": 0.0056,
+    "angle_deg": 0.5,
+    "limit_deg": 0.5,
+    "clearance": 0.028
+  }
+}

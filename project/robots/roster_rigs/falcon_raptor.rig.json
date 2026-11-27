@@ -1,0 +1,332 @@
+{
+  "version": 1,
+  "schema_draft": 0,
+  "units": "metres (design team seed data, 2026-11-24); floor y = 0, root on it at the origin",
+  "axes": {
+    "up": "+y",
+    "front": "-z (the fighter faces the opponent along -z)",
+    "lateral": "x; the paired joints are suffixed -1 and +1"
+  },
+  "pose": "rest pose from the design team; clips rotate a joint about the axis given in its limits, radians",
+  "pairs": "a joint in the list below with the suffix _-1 or _+1 exists once per side with the x of its pivot mirrored",
+  "notes": "Falcon Raptor: seed data from the design team response of 2026-11-24 (docs/roster/RIG_DESIGN_TEAM_RESPONSE_2026-11-24.md), PROPOSED and NOT approved. Converted by script from their frame (+X forward, Z transverse) to ours (front -z, lateral x): their root became 'torso' and a new root sits at the origin; each joint has one axis, a reduced-DOF preliminary rig. Their constraints: 5.5 m is expanded Z span, not automatic X attack range. Appendages and sockets were derived by us (the response lists only terminal joints). Armour and exposure are unset (null in the response).",
+  "families": {
+    "avian": [
+      "falcon_raptor"
+    ]
+  },
+  "joints": [
+    {
+      "name": "root",
+      "parent": null,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "torso",
+      "parent": "root",
+      "pivot": [
+        0.0,
+        1.32,
+        0.0
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -0.2094,
+        "max": 0.2094
+      }
+    },
+    {
+      "name": "neck",
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        1.96,
+        0.0
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.4363,
+        "max": 0.4363
+      }
+    },
+    {
+      "name": "head",
+      "parent": "neck",
+      "pivot": [
+        0.0,
+        2.36,
+        0.0
+      ],
+      "limits": {
+        "axis": "y",
+        "min": -1.2217,
+        "max": 1.2217
+      }
+    },
+    {
+      "name": "hip_-1",
+      "parent": "torso",
+      "pivot": [
+        -0.28,
+        1.12,
+        0.2
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.5236,
+        "max": 0.5236
+      }
+    },
+    {
+      "name": "knee_-1",
+      "parent": "hip_-1",
+      "pivot": [
+        -0.37,
+        0.62,
+        0.12
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.6581,
+        "max": 1.2217
+      }
+    },
+    {
+      "name": "talon_-1",
+      "parent": "knee_-1",
+      "pivot": [
+        -0.38,
+        0.06,
+        -0.18
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.6981,
+        "max": 0.7854
+      }
+    },
+    {
+      "name": "wing_root_-1",
+      "parent": "torso",
+      "pivot": [
+        -0.34,
+        1.85,
+        0.02
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -1.9199,
+        "max": 0.2618
+      }
+    },
+    {
+      "name": "wing_mid_-1",
+      "parent": "wing_root_-1",
+      "pivot": [
+        -1.1,
+        1.77,
+        0.04
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.5236,
+        "max": 1.8326
+      }
+    },
+    {
+      "name": "wing_tip_-1",
+      "parent": "wing_mid_-1",
+      "pivot": [
+        -2.7,
+        1.6,
+        0.18
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.6109,
+        "max": 2.0071
+      }
+    },
+    {
+      "name": "hip_+1",
+      "parent": "torso",
+      "pivot": [
+        0.28,
+        1.12,
+        0.2
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.5236,
+        "max": 0.5236
+      }
+    },
+    {
+      "name": "knee_+1",
+      "parent": "hip_+1",
+      "pivot": [
+        0.37,
+        0.62,
+        0.12
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -1.6581,
+        "max": 1.2217
+      }
+    },
+    {
+      "name": "talon_+1",
+      "parent": "knee_+1",
+      "pivot": [
+        0.38,
+        0.06,
+        -0.18
+      ],
+      "limits": {
+        "axis": "x",
+        "min": -0.6981,
+        "max": 0.7854
+      }
+    },
+    {
+      "name": "wing_root_+1",
+      "parent": "torso",
+      "pivot": [
+        0.34,
+        1.85,
+        0.02
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -1.9199,
+        "max": 0.2618
+      }
+    },
+    {
+      "name": "wing_mid_+1",
+      "parent": "wing_root_+1",
+      "pivot": [
+        1.1,
+        1.77,
+        0.04
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.5236,
+        "max": 1.8326
+      }
+    },
+    {
+      "name": "wing_tip_+1",
+      "parent": "wing_mid_+1",
+      "pivot": [
+        2.7,
+        1.6,
+        0.18
+      ],
+      "limits": {
+        "axis": "z",
+        "min": -0.6109,
+        "max": 2.0071
+      }
+    }
+  ],
+  "appendages": [
+    {
+      "type": "wing",
+      "attach": "wing_root_-1",
+      "joints": [
+        "wing_mid_-1",
+        "wing_tip_-1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "arms"
+    },
+    {
+      "type": "wing",
+      "attach": "wing_root_+1",
+      "joints": [
+        "wing_mid_+1",
+        "wing_tip_+1"
+      ],
+      "behaviour": "gameplay",
+      "target_region": "arms"
+    }
+  ],
+  "sockets": [
+    {
+      "name": "contact_head",
+      "kind": "contact",
+      "joint": "head"
+    },
+    {
+      "name": "ground_talon_-1",
+      "kind": "ground",
+      "joint": "talon_-1"
+    },
+    {
+      "name": "contact_wing_tip_-1",
+      "kind": "contact",
+      "joint": "wing_tip_-1"
+    },
+    {
+      "name": "ground_talon_+1",
+      "kind": "ground",
+      "joint": "talon_+1"
+    },
+    {
+      "name": "contact_wing_tip_+1",
+      "kind": "contact",
+      "joint": "wing_tip_+1"
+    }
+  ],
+  "target_regions": {
+    "arms": {
+      "name": "wing assembly",
+      "joints": [
+        "wing_mid_-1",
+        "wing_tip_-1",
+        "wing_mid_+1",
+        "wing_tip_+1"
+      ]
+    },
+    "legs": {
+      "name": "talon legs",
+      "joints": [
+        "knee_-1",
+        "talon_-1",
+        "knee_+1",
+        "talon_+1"
+      ]
+    },
+    "torso": {
+      "name": "keel and chest",
+      "joints": [
+        "root",
+        "torso",
+        "neck",
+        "hip_-1",
+        "wing_root_-1",
+        "hip_+1",
+        "wing_root_+1"
+      ]
+    },
+    "head": {
+      "name": "beaked head",
+      "joints": [
+        "head"
+      ]
+    }
+  },
+  "tolerances": {
+    "pivot": 0.005,
+    "angle_deg": 0.5,
+    "limit_deg": 0.5,
+    "clearance": 0.025
+  }
+}
