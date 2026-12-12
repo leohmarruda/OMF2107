@@ -1,0 +1,2 @@
+# Defender (side B): crouch for the whole drill. Add "guard" to the line to test a crouching guard.
+1-140 crouch

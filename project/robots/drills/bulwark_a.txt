@@ -1,0 +1,4 @@
+# Rhino Bastion (side A): walk in, then Bulwark slam. Pair with crouch_b.txt against Forge Ape.
+# Reproduces the mixed-class overlap: the ram (high) and both forelimbs (low) touch on the first contacting sub-frame.
+1-80 forward
+81 special:SP1_signature

@@ -468,7 +468,8 @@ Compared with the plan of 2026-11-06, the career core adds one phase and moves t
     move's `guards` list is a summary. Decided by the project owner.
   - **Forward-swing axis (R16 multi-axis joints, first step):** `limits_extra` in the rig schema adds a second rotation
     axis per joint. The three mechas' shoulders, hips and Rhino front roots get an x axis (proposed limits: shoulders
-    -0.7 to 1.75 rad, hips -0.5 to 1.2 rad, Rhino front roots -0.5 to 1.0 rad). Needs design-team and mechanical review.
+    -0.7 to 1.75 rad, hips -0.5 to 1.2 rad, Rhino front roots -0.5 to 1.0 rad; narrowed 2026-12-10, see below). Needs
+    design-team and mechanical review.
   - **Joint-correct stances (M1.24 item 2):** crouch is a pelvis drop (`translate:y` pose key) with two-joint IK on every
     leg so the feet stay planted; air is a whole-body lift with the legs unchanged. The seed leg limits cap the crouch
     drop at 0.22 m (Rhino), 0.46 m (Panther) and 0.56 m (Forge), shallower than the first draft assumed; deeper needs
@@ -478,8 +479,87 @@ Compared with the plan of 2026-11-06, the career core adds one phase and moves t
     `contact_probe.py` runs 1,152 swept cases in true 3D (3 defender stances, 4 spacings) into
     `roster_moves/contact_matrix_3d.csv`; `golden_fixtures.json` holds 18 fixtures (contact, whiff, guard-region per
     directed pairing) checked by `test_contact.py`. Defender is static; the strike is not swept during startup.
-  - Still open from M1.24: jump arcs, walls, grab contacts, hitstop (G4), self-collision (G1), a moving defender.
+  - Still open from M1.24: jump arcs, walls, grab contacts, hitstop (G4), a moving defender.
     `playtest_reach.py` still samples only primary axes, so it ignores the new `limits_extra`.
+- 2026-12-10: **Self-collision check (M1.24 gate G1), first run: all three mechas fail.** `robots/self_collision.py`
+  checks every non-adjacent pair of hurtbox parts on one mecha over the stances, every frame of every move (startup and
+  recovery included) and the joint-limit extremes, including the proposed forward-swing corners; results in
+  `roster_moves/self_collision.csv`, tests in `test_self_collision.py`. Authored motion interpenetrates: Rhino 4 pairs
+  (knees into the hull box in crouch, `cC1`, `aS1`, up to 0.28 m), Panther 9 (arms and blades into the legs in `cS2`
+  and `cC2`, up to 0.07 m), Forge 13 (fists and forearms into the legs in `cS2` and `cC2`, forearms into the torso in
+  `S1`, `S2` and `SP1`, up to 0.26 m). Joint-limit extremes add more (Rhino 6, Panther 32, Forge 38 pairs, up to
+  0.44 m); most of the Panther and Forge ones need the new forward-swing axis, so the proposed `limits_extra` ranges
+  are too wide as they stand. Part of Rhino's result comes from the single hull box hanging over the leg roots.
+- 2026-12-10: **Gate G1 passes for the authored motion** (`self_collision.py --strict`). Fixes: Rhino's hull split into
+  an upper hull and a keel between the legs; Forge's crouch lifts the arms 0.12 rad; `author_three_mechas.py` now keeps
+  only strike poses whose whole timeline is collision-free (most reaches within a few cm; Forge kicks lose up to
+  0.2 m); forward-swing ranges narrowed to where the limb meets the body (`clear_swing_ranges.py`): Rhino front roots
+  max 0.9, rear roots 0.85, Panther shoulders min -0.25, Forge shoulders min -0.05 rad. Contact probe and golden
+  fixtures regenerated (664 of 1,152 cases touch). Limb-against-limb pairs at combined extremes (10, 34, 35) are left to
+  the animation and listed for the design team.
+- 2026-12-11: **Design rulings for the first playable build** (cover note `roster/07_DESIGN_TEAM_PACK_2026-12-11.md`,
+  match plan `ML2100_FIRST_PLAYABLE_MATCH.md`; design pack built by `robots/build_design_pack.py`). Roster for the first
+  build: Rhino Bastion, Panther Wraith, Forge Ape. Rhino's split hull approved for blockout; narrowed limits, current
+  crouch depths and timing bands used; a move that loses range is revised before a limit is widened; Forge `C2`, `cC1`,
+  `cC2` to be playtested and one kick redesigned if two serve the same role. Guard class stays per hitbox; Bulwark
+  resolves the first contacting frame once per defender and impact, ties go to authored hitbox order, mixed-class
+  overlaps are surfaced for review. Projectiles: one pool of 6 charges shared by all eligible weapons, 1 s recovery
+  per charge, empty pool rejects the shot, weapon swaps keep counts and timers. Dedicated Explosive and Energy damage
+  categories deferred (the explosive and continuous-energy restrictions still apply); final armour and exposure
+  values deferred. First match plan: flat Earth arena at 1 g and 1 atm, a 100-point test integrity pool, 60 s rounds,
+  12 scored rounds per session, Bulwark and Forge drills; it reads interactions and cannot establish balance. Still
+  open: roster beyond the first three, armour and exposure, multi-axis joints, height/feet span/arm reach definitions,
+  final timings and crouch depths, dev and QA owners, moves to drop or rename.
+- 2026-12-11: **Headless test build for the first playable match: `robots/fight_sim.py`** (tests in `test_fight_sim.py`,
+  19 passing). Python, deterministic, 60 Hz, reads the draft rigs and moves, no rendering. Implements the 100-point
+  integrity pool, the 3,600-tick round with timeout and double-KO draws, mirrored spawn (header records spawn distance,
+  arena bounds, build id), the shared 6-charge projectile pool (60 ticks per charge, empty pool rejects, weapon swaps keep
+  timers, one pool per mecha), one resolution per defender and impact with a 4-sample sub-frame sweep, the authored-order
+  same-frame tie-break with a `mixed_class_overlap` event, per-hitbox guard, and a JSON event log whose SHA-256 digest a
+  saved replay must reproduce (`fight_sim.py demo`, `fight_sim.py replay <file>`). The explorer found no other fight
+  simulation in the repo (the C sandbox hardcodes its moves and has no pool, timer or replay), so this is the first
+  place the rulings exist as code. Placeholders the rulings did not fix, all in `RULES`: guard blocks high and mid
+  standing and low and mid crouching, walk speed 2.0 m/s, no jump or air stance, no hitstun or knockback, move travel
+  applied at move end, grabs resolved like other hitboxes. **First finding:** Rhino's Bulwark slam produces a mixed-class
+  overlap with a static defender. On the first contacting sub-frame (20.25) the ram (high) and both forelimbs (low)
+  touch a crouching Forge at gaps up to 0.75 m, and the mirror-match Rhino at gaps up to 0.5 m; the ram is first in
+  authored order so the high class decides, a crouching guard (blocks low and mid) fails and a standing guard blocks it,
+  although the forelimbs visibly hit low. Against Panther only the ram touches (its body is narrower than the
+  forelimb spacing). This is the case the Bulwark drill should start with. Not yet in the sim: four-button input as the
+  engine will see it (R24), jump and air moves, grab contacts, projectile flight and damage, a human or scripted pilot
+  layer, hitstun; the C prototype does not use it yet.
+- 2026-12-11: **Pilot input layer: `robots/pilot.py`** (tests in `test_pilot.py`; 36 tests pass with the sim's). One
+  shared control scheme for every mecha: S1, S2, C1, C2, forward, back (relative to facing), crouch, jump, guard.
+  Strikes and jump act on the press; a strike pressed while busy is buffered for 4 ticks (placeholder; 0 turns it
+  off) and is dropped if guard is held; jump is passed to the sim, which logs `input_unsupported`; special moves use a
+  `special:<move id>` key until the input sequences exist (R24). Pilots: scripted drills (`start[-end] keys` per tick),
+  recorded key sets, deterministic seeded bots (`pressure`, `poker`, `guarder`) and a Windows keyboard pilot (a terminal
+  reports key presses only, so movement, crouch and guard count as held for 10 ticks and refresh on repeat). `play_round`
+  returns a replay that `pilot.py verify` re-runs and checks against the log digest. The real-time `play` mode is
+  written but has not been run by a person yet. A scripted Bulwark drill against a crouching Forge reproduces the
+  mixed-class overlap in a test.
+  Run it with `scripts/run-fightsim.ps1` (modes Play, Bots, Script, Verify, Test; replays go to the git-ignored
+  `project/dist/fightsim/`; the Bulwark drill scripts are in `robots/drills/`).
+  **Game window: `robots/viewer.py`** (tests in `test_viewer.py`; 73 tests pass in all). Tk side view of both mechas: hurtbox
+  parts in the current pose, live hitboxes as rings coloured by guard class, pushboxes, integrity bars, timer, projectile
+  charges, guard and crouch state, an event ticker. Real key-down and key-up events; P or Space pauses; `watch` replays a
+  saved round (step and speed keys); `shot` renders any replay tick to a PNG. The old prototype viewer cannot show these
+  matches (it draws only Jaguar and Shadow from compiled-in meshes and reads OpenOMF trace CSVs); choice made
+  2026-12-11: a small separate window, not changes to the C prototype.
+  Readability pass after the first look (Rhino's blockout, a 4 m hull box with a small head, was hard to read): the
+  striking fighter is drawn on top, limbs and the ram horn are tapered shapes, the parts a move strikes with are outlined in
+  gold for the whole move, the move phase is shown (startup n/m, ACTIVE, recovery), the struck part is outlined in white
+  and a floating marker shows `-1` or `BLOCKED` with the move, guard class and part for 45 ticks. The model itself is still
+  the draft blockout; a better Rhino belongs to the blockout style brief (awaiting approval), not to the viewer.
+  Second look: no head movement. Cause in the data: the neck is one pitch joint and the level head reaches furthest, so the
+  pose search chose no motion for seven Rhino ram moves (S2, cS2, cC2, aS2, aC2, GRAB, SP2). `author_three_mechas.py`
+  now takes an authored head nod per ram move (`NOD(strike, wind)`: neck wind-up at half of startup, strike angle at the
+  end of startup, checked against the neck limits, the height band and self-collision). Reach changed 0.02 to 0.10 m;
+  contact matrix (655 of 1,152 touch), golden fixtures, move tables and the design pack rebuilt.
+
+- 2026-12-11 viewer look polish (`robots/viewer.py` only, no data change): gradient backdrop, floor highlight, fighter
+  shadows, lit top edges on boxes, impact bursts (red hit, green guard, 12 ticks), health bars with tick marks, round
+  charge pips, timer pill, floor gap dimension line, ticker panel. 76 tests pass.
 
 ## Phase 0: decisions and spikes (2026-11-09 to 2026-11-20)
 
@@ -601,7 +681,7 @@ evidence and actual effort.
 
 | ID | Task | Pri | Phase | Acceptance |
 | --- | --- | --- | --- | --- |
-| R01 | Reimagined scope and ruleset note: `classic` and `career`, mode mapping, feature tiers. **Written 2026-11-24:** [SCOPE_AND_RULESETS.md](SCOPE_AND_RULESETS.md) (not yet committed) | P0 | 0 | Committed; no contradiction with this plan |
+| R01 | Reimagined scope and ruleset note: `classic` and `career`, mode mapping, feature tiers. **Written 2026-11-24:** [SCOPE_AND_RULESETS.md](SCOPE_AND_RULESETS.md) (committed 2026-11-27, c8ad2ec8; open points in its lines 48-52) | P0 | 0 | Committed; no contradiction with this plan |
 | R02 | Region damage model: 4 regions, 3 states, carried between rounds and matches, thresholds and effects as data (table in "Rulesets") | P0 | 3 | Every effect has a HUD signal and a counterplay; validator rejects missing entries |
 | R03 | Hit-to-region mapping by the struck part's fixed joint region (approved 2026-11-24; attack height only drives guarding); pre-match scouting of opponent regions. **Spike 2026-11-24:** `robots/region_resolve.py` (forward kinematics, nearest bone, deeper joint wins ties) and `robots/test_region_resolve.py` (8 tests, all pass) show the rule works on the rigs: the six R03 cases below that concern regions pass, and every joint of all 18 rigs resolves to its own region. Not yet possible in the code: the prototype's hit record has only a per-attack constant height (`main.c:248-250`, logged and read back for story scratches only), its live sim checks horizontal reach and a y gap, and the engine's sprite contact point is a screen pixel with no joint. So the resolver needs per-frame joint positions (forward kinematics from `rig.json` plus the pose catalog) and a contact point per attack, or a struck-part field authored per move in the data pack as a fallback. Move height categories live only in binary `.AF` files, not in text data. Open: bone radii, wide torso and pelvis volumes, hits exactly at a joint | P0 | 3 | Same inputs give the same regions in replay; testers can predict where damage goes and aim for a region on purpose. Tests: a low strike on an arms part (lowered Mantis scythe) damages arms and obeys low guard; four arms share one region; eight legs share one region; Raptor Fang tail contact damages legs; hover, roll and slither slow under legs damage; Viper Coil region ids stay fixed while coiling |
 | R04 | (HAR_PIPELINE P10) Damage parts per "Damage parts": frame and plates, generated blockout variants, authored mesh plates with inner frame and patch variants, debris, sparks and smoke, both looks | P0 | 1 (spike), 3 | All 12 region states plus patched; no hole when a plate is removed; masks unchanged across states; meets the engine table; readable at fight-camera distance |
@@ -777,10 +857,19 @@ concerns about mechanics are unverified (spec §12); get advice before shipping 
 
 ## Next three actions
 
-1. Run the clearance for *Mecha Link 2100* (checklist D1); plan the mecha roster (D2). The code name `ML2100` is decided, so the R22 renames can start once the title clears.
-2. Bring the other live docs in line with the independent scope (R14: `FEATURES.md`, `CORE_LOOP.md`, `ARCADE_MODE.md`,
-   `README.md` files, `ASSET_LEDGER.md`); write the Reimagined scope and ruleset note (R01).
-3. Plan the roster and write the remaining robot briefs; draft rig schema v0 and the blockout style brief for R16.
+Updated 2026-12-10. Done since the last list: the scope and ruleset note (R01), the R14 doc sweep (two decisions
+left), rig schema v0 and the 17 draft rigs, the blockout style brief, the three-mecha data package and the questions
+to the design team (`roster/05_CANDIDATE_ISSUES_FOR_DESIGN_TEAM.md`, `roster/06_THREE_MECHA_DATA_PACKAGE.md`).
+
+1. Still needed from the design team (the 2026-12-11 rulings settled the first three mechas, the Explosive/Energy
+   deferral and the data package questions 1 to 4 for the first build): keep or cut for the other 14 candidates,
+   armour and exposure values, multi-axis joints, the height/feet span/arm reach definitions, and moves to drop or
+   rename. R16, R25, R27 and R28 wait on them. Run the title clearance for *Mecha Link 2100* (D1) and the names
+   clearance (D10) for R22.
+2. Send the G1 results to the design team: the narrowed forward-swing limits and the split Rhino hull (question 2 of
+   the data package). Gate G1 passes for the authored motion as of 2026-12-10.
+3. Start the P0 engineering tasks that wait on no decision (R02 to R07, R11a, R12, R17 to R19); R03 needs only bone
+   radii and torso volumes.
 
 Still open from before: the live playtest of Ari's route (`run-story-ari.ps1`) and of the Arcade ladder.
 

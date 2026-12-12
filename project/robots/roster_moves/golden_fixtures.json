@@ -50,8 +50,9 @@
       "struck_region": "torso",
       "hitbox_guard": "high",
       "hitbox_index": 0,
-      "margin_m": -0.109,
+      "margin_m": -0.199,
       "regions_touched": [
+        "head",
         "torso"
       ],
       "guards_touched": [
@@ -148,7 +149,7 @@
       "defender": "rhino_bastion",
       "defender_stance": "stand",
       "gap_m": 1.0,
-      "move": "C1",
+      "move": "S2",
       "attacker_stance": "stand",
       "contact": false
     },
@@ -158,20 +159,20 @@
       "defender": "rhino_bastion",
       "defender_stance": "stand",
       "gap_m": 0.0,
-      "move": "S2",
-      "attacker_stance": "stand",
+      "move": "cS1",
+      "attacker_stance": "crouch",
       "contact": true,
-      "first_frame": 9.25,
-      "struck_part": "hull",
+      "first_frame": 4.25,
+      "struck_part": "keel",
       "struck_region": "torso",
-      "hitbox_guard": "high",
+      "hitbox_guard": "low",
       "hitbox_index": 0,
       "margin_m": -0.07,
       "regions_touched": [
         "torso"
       ],
       "guards_touched": [
-        "high"
+        "low"
       ],
       "max_step_m": 0.0,
       "tunnel_risk": false
@@ -248,9 +249,10 @@
       "struck_region": "head",
       "hitbox_guard": "mid",
       "hitbox_index": 0,
-      "margin_m": -0.002,
+      "margin_m": -0.05,
       "regions_touched": [
-        "head"
+        "head",
+        "torso"
       ],
       "guards_touched": [
         "mid"
@@ -299,21 +301,20 @@
       "defender": "panther_wraith",
       "defender_stance": "stand",
       "gap_m": 0.5,
-      "move": "C1",
+      "move": "S1",
       "attacker_stance": "stand",
       "contact": true,
-      "first_frame": 8.25,
-      "struck_part": "knee_+1__ankle_+1",
-      "struck_region": "legs",
-      "hitbox_guard": "low",
+      "first_frame": 7.25,
+      "struck_part": "shoulder_+1__elbow_+1",
+      "struck_region": "torso",
+      "hitbox_guard": "mid",
       "hitbox_index": 0,
-      "margin_m": -0.129,
+      "margin_m": -0.011,
       "regions_touched": [
-        "legs",
         "torso"
       ],
       "guards_touched": [
-        "low"
+        "mid"
       ],
       "max_step_m": 0.0,
       "tunnel_risk": false
@@ -338,11 +339,11 @@
       "attacker_stance": "crouch",
       "contact": true,
       "first_frame": 7.25,
-      "struck_part": "elbow_+1__wrist_+1",
-      "struck_region": "arms",
+      "struck_part": "shoulder_+1__elbow_+1",
+      "struck_region": "torso",
       "hitbox_guard": "low",
       "hitbox_index": 0,
-      "margin_m": -0.085,
+      "margin_m": -0.079,
       "regions_touched": [
         "arms",
         "torso"

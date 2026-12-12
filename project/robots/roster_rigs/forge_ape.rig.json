@@ -146,7 +146,7 @@
       "limits_extra": [
         {
           "axis": "x",
-          "min": -0.7,
+          "min": -0.05,
           "max": 1.75
         }
       ]
@@ -258,7 +258,7 @@
       "limits_extra": [
         {
           "axis": "x",
-          "min": -0.7,
+          "min": -0.05,
           "max": 1.75
         }
       ]
